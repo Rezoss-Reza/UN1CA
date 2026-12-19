@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_description">Fills in a photo and prompt in your Gemini app, starts video generation, and saves the finished video. It only acts on the Gemini (Google app) screen, and only when you start a generation.</string>
+</resources>

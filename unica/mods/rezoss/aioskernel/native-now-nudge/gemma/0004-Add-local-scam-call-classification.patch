@@ -1,0 +1,112 @@
+From: @rezoss_reza <rezoss@local>
+Date: Sat, 19 Dec 2026 14:31:51 +0100
+Subject: [PATCH] Add local-only scam call classification task
+
+AASAservice ScamCallDetector (android.uid.system, platform signature) may
+request task=scam. Transcripts are classified on the local Gemma engine only,
+never routed to an API provider, and never logged.
+
+diff --git a/backend/java/io/mesalabs/rezoss/nudge/LocalInferenceService.java b/backend/java/io/mesalabs/rezoss/nudge/LocalInferenceService.java
+index cc8321d..d50755f 100644
+--- a/backend/java/io/mesalabs/rezoss/nudge/LocalInferenceService.java
++++ b/backend/java/io/mesalabs/rezoss/nudge/LocalInferenceService.java
+@@ -17,9 +17,9 @@ public final class LocalInferenceService extends Service {
+     private TextBackend backend;
+     private Messenger endpoint;
+     private final class Job implements Runnable,TextBackend.Control,IBinder.DeathRecipient {
+-        final Messenger callback;final int uid;final String input;final boolean summary,recall,diagnostic,chat,memory,consent;final String destination;final long deadline,submitted=SystemClock.elapsedRealtime();
++        final Messenger callback;final int uid;final String input;final boolean summary,recall,diagnostic,chat,memory,consent,scam,warmup;final String destination;final long deadline,submitted=SystemClock.elapsedRealtime();
+         volatile Process process;volatile String cancellation;volatile String requestId;volatile Thread thread;
+-        Job(Message m){callback=m.replyTo;uid=m.sendingUid;Bundle b=m.getData();input=b.getString("input","");summary=b.getBoolean("summary");recall="recall".equals(b.getString("task"));diagnostic="diagnostic".equals(b.getString("task"));chat="diagnostic_chat".equals(b.getString("task"));memory="memory".equals(b.getString("task"));consent=b.getBoolean("online_consent");destination=b.getString("destination","");deadline=Math.min(b.getLong("deadline",0),SystemClock.elapsedRealtime()+(memory?120000:recall?8000:45000));}
++        Job(Message m){callback=m.replyTo;uid=m.sendingUid;Bundle b=m.getData();input=b.getString("input","");summary=b.getBoolean("summary");recall="recall".equals(b.getString("task"));diagnostic="diagnostic".equals(b.getString("task"));chat="diagnostic_chat".equals(b.getString("task"));memory="memory".equals(b.getString("task"));scam=ScamContract.TASK.equals(b.getString("task"));warmup=scam&&b.getBoolean("warmup");consent=b.getBoolean("online_consent");destination=b.getString("destination","");deadline=Math.min(b.getLong("deadline",0),SystemClock.elapsedRealtime()+(scam?(warmup?ScamContract.WARMUP_DEADLINE_MS:ScamContract.MAX_DEADLINE_MS):memory?120000:recall?8000:45000));}
+         public boolean cancelled(){return cancellation!=null;}
+         public long deadline(){return deadline;}
+         public void process(Process p){process=p;if(p!=null&&cancelled())p.destroyForcibly();}
+@@ -28,8 +28,8 @@ public final class LocalInferenceService extends Service {
+         public void binderDied(){main.post(()->cancel("client_died"));}
+         public void run(){
+             thread=Thread.currentThread();long started=SystemClock.elapsedRealtime();String value=null,status="unavailable";
+-            Log.i("RezossV73Local","task="+(memory?"memory":recall?"recall":summary?"summary":"replies")+" queueMs="+(started-submitted)+" remainingMs="+(deadline-started));
+-            try{if(!cancelled()){value=memory?backend.generateMemory(input,this):chat?backend.generateChat(input,destination,consent,this):diagnostic?backend.generateDiagnostic(input,destination,consent,this):recall?backend.generateRecall(input,this):backend.generateLocal(input,summary,this);status="generated";}}
++            Log.i("RezossV73Local","task="+(scam?(warmup?"scam_warmup":"scam"):memory?"memory":recall?"recall":summary?"summary":"replies")+" queueMs="+(started-submitted)+" remainingMs="+(deadline-started));
++            try{if(!cancelled()){value=scam?backend.generateScam(input,warmup,this):memory?backend.generateMemory(input,this):chat?backend.generateChat(input,destination,consent,this):diagnostic?backend.generateDiagnostic(input,destination,consent,this):recall?backend.generateRecall(input,this):backend.generateLocal(input,summary,this);status="generated";}}
+             catch(Exception e){
+                 if(SystemClock.elapsedRealtime()>=deadline)status="deadline";
+                 else if(e instanceof IOException && "deadline".equals(e.getMessage()))status="deadline";
+@@ -58,7 +58,8 @@ public final class LocalInferenceService extends Service {
+                     boolean memoryCaller=trusted(message.sendingUid,"com.samsung.android.app.memory");
+                     boolean recallCaller=trusted(message.sendingUid,"com.samsung.android.ssco");
+                     boolean diagnosticCaller=message.sendingUid==1000 && getPackageManager().checkSignatures("android","com.android.settings")==android.content.pm.PackageManager.SIGNATURE_MATCH;
+-                    if(!summaryCaller&&!recallCaller&&!diagnosticCaller&&!memoryCaller)throw new SecurityException("caller_denied");
++                    boolean scamCaller=scamCaller(message.sendingUid);
++                    if(!summaryCaller&&!recallCaller&&!diagnosticCaller&&!memoryCaller&&!scamCaller)throw new SecurityException("caller_denied");
+                     IBinder key=message.replyTo.getBinder();
+                     if(message.what==2){Job job=jobs.get(key);if(job!=null&&job.uid==message.sendingUid)job.cancel("client_cancelled");return;}
+                     if(message.what==3){
+@@ -67,18 +68,21 @@ public final class LocalInferenceService extends Service {
+                         info.putBoolean("ready",backend.configured());reply.setData(info);message.replyTo.send(reply);return;
+                     }
+                     if(message.what!=1)return;
+-                    Bundle request=message.getData();boolean recall="recall".equals(request.getString("task"));
+-                    if("memory".equals(request.getString("task"))){
++                    Bundle request=message.getData();boolean recall="recall".equals(request.getString("task"));boolean scam=ScamContract.TASK.equals(request.getString("task"));
++                    if(scam){
++                        // Call transcripts are local-only: never routed to an API provider.
++                        if(!scamCaller||request.getBoolean("summary"))throw new SecurityException("task_denied");
++                    }else if("memory".equals(request.getString("task"))){
+                         if(!memoryCaller||request.getBoolean("summary"))throw new SecurityException("task_denied");
+                     }else if("diagnostic".equals(request.getString("task"))||"diagnostic_chat".equals(request.getString("task"))){
+                         if(!diagnosticCaller||request.getBoolean("summary"))throw new SecurityException("task_denied");
+                     }else if(recall){
+                         if(!recallCaller||request.getBoolean("summary"))throw new SecurityException("task_denied");
+                     }else if(!summaryCaller||request.containsKey("task"))throw new SecurityException("task_denied");
+-                    if(backend==null||!("memory".equals(request.getString("task"))?backend.memoryConfigured():backend.configured())){respond(message.replyTo,null,"backend_unavailable");return;}
++                    if(backend==null||!(scam?backend.filesPresent():"memory".equals(request.getString("task"))?backend.memoryConfigured():backend.configured())){respond(message.replyTo,null,"backend_unavailable");return;}
+                     if(!jobs.isEmpty()){respond(message.replyTo,null,"busy");return;}
+                     Job job=new Job(message);
+-                    if(job.input.isEmpty()||job.input.length()>(job.memory?MemoryContract.MAX_INPUT_CHARS:job.diagnostic?1400:12000)||job.deadline<=SystemClock.elapsedRealtime()){respond(message.replyTo,null,"invalid_or_expired");return;}
++                    if((job.input.isEmpty()&&!job.warmup)||job.input.length()>(job.memory?MemoryContract.MAX_INPUT_CHARS:job.diagnostic?1400:12000)||job.deadline<=SystemClock.elapsedRealtime()){respond(message.replyTo,null,"invalid_or_expired");return;}
+                     String blocked=ThermalGuard.blocked(LocalInferenceService.this);
+                     if(blocked!=null){respond(message.replyTo,null,blocked);return;}
+                     key.linkToDeath(job,0);jobs.put(key,job);
+@@ -91,6 +95,16 @@ public final class LocalInferenceService extends Service {
+         });
+         watchdog.scheduleAtFixedRate(()->main.post(()->{for(Job job:jobs.values()){String blocked=ThermalGuard.blocked(this);if(blocked==null&&SystemClock.elapsedRealtime()>=job.deadline)blocked="deadline";if(blocked!=null)job.cancel(blocked);}}),500,500,TimeUnit.MILLISECONDS);
+     }
++    /** AASAservice runs as android.uid.system; require it to carry the platform signature. */
++    private boolean scamCaller(int uid){
++        if(uid!=1000)return false;
++        try{
++            android.content.pm.PackageManager pm=getPackageManager();
++            String[] packages=pm.getPackagesForUid(uid);
++            if(packages==null||!Arrays.asList(packages).contains(ScamContract.CALLER))return false;
++            return pm.checkSignatures("android",ScamContract.CALLER)==android.content.pm.PackageManager.SIGNATURE_MATCH;
++        }catch(Exception e){return false;}
++    }
+     private boolean trusted(int uid,String caller){
+         try{return uid==getPackageManager().getApplicationInfo(caller,0).uid&&ApiProviderClient.trusted(this,caller);}
+         catch(android.content.pm.PackageManager.NameNotFoundException ignored){return false;}
+diff --git a/backend/java/io/mesalabs/rezoss/nudge/TextBackend.java b/backend/java/io/mesalabs/rezoss/nudge/TextBackend.java
+index afa979c..33c7b31 100644
+--- a/backend/java/io/mesalabs/rezoss/nudge/TextBackend.java
++++ b/backend/java/io/mesalabs/rezoss/nudge/TextBackend.java
+@@ -296,4 +296,19 @@ public final class TextBackend {
+         }finally{memoryThread=null;runnerLock.unlock();}
+     }
+     private String memoryLocal(String prompt,Control control)throws Exception {return gemma.generateMemory(prompt,control);}
++    /** Local-only scam classification; warmup loads the engine at call start. Never uses the API route. */
++    String generateScam(String input,boolean warmup,Control control)throws Exception {
++        if(!runnerLock.tryLock(Math.max(1,control.deadline()-SystemClock.elapsedRealtime()),TimeUnit.MILLISECONDS))throw new IOException("busy");
++        try{
++            if(control.cancelled()||SystemClock.elapsedRealtime()>=control.deadline())throw new IOException("deadline");
++            if(!filesPresent())throw new IOException("backend_unavailable");
++            long started=SystemClock.elapsedRealtime();
++            if(warmup){gemma.prepare(control.deadline());validated=true;Log.i(TAG,"scam warmup elapsedMs="+(SystemClock.elapsedRealtime()-started));return "READY";}
++            String verdict=ScamContract.output(gemma.generate(ScamContract.prompt(input),ScamContract.MAX_NEW_TOKENS,control));
++            if(control.cancelled()||SystemClock.elapsedRealtime()>=control.deadline())throw new IOException("deadline");
++            // Never log transcript text; only the verdict and timing.
++            Log.i(TAG,"scam verdict="+verdict+" elapsedMs="+(SystemClock.elapsedRealtime()-started));
++            return verdict;
++        }finally{runnerLock.unlock();}
++    }
+ }

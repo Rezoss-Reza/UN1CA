@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: @rezoss_reza <rezoss@local>
+Date: Sat, 19 Dec 2026 14:35:38 +0100
+Subject: [PATCH] Show scam detection sub-menus on AI version 20263
+
+ScamDetectionSupport.isSubMenuSupported gates "Scam detection in other apps"
+(and the KT-only suspicious voice menu) on AI version 20271.
+
+diff --git a/smali/com/samsung/android/app/telephonyui/callsettingslib/feature/ScamDetectionSupport.smali b/smali/com/samsung/android/app/telephonyui/callsettingslib/feature/ScamDetectionSupport.smali
+--- a/smali/com/samsung/android/app/telephonyui/callsettingslib/feature/ScamDetectionSupport.smali
++++ b/smali/com/samsung/android/app/telephonyui/callsettingslib/feature/ScamDetectionSupport.smali
+@@ -166,7 +166,7 @@
+     :cond_0
+     sget-object p0, Lcom/samsung/android/app/telephonyui/callsettingslib/utils/CallSettingsUtils;->INSTANCE:Lcom/samsung/android/app/telephonyui/callsettingslib/utils/CallSettingsUtils;
+ 
+-    const/16 v0, 0x4f2f
++    const/16 v0, 0x4f27
+ 
+     invoke-virtual {p0, v0}, Lcom/samsung/android/app/telephonyui/callsettingslib/utils/CallSettingsUtils;->isOverAiVersion$CallSettingsLib_release(I)Z
+ 
+-- 
+2.43.0

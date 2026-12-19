@@ -34,11 +34,20 @@ final class GemmaRuntime {
         model=new File(dir,"gemma-4-E2B-it.litertlm");marker=new File(dir,"verified.json");
         cache=new File(c.getCacheDir(),"gemma4-"+GemmaBuild.BACKEND);
         idle.scheduleAtFixedRate(()->{
-            if(loaded&&SystemClock.elapsedRealtime()-lastUse>60000&&nativeWorker.getActiveCount()==0){
-                try{nativeWorker.execute(()->{if(SystemClock.elapsedRealtime()-lastUse>60000)unload();});}catch(RejectedExecutionException ignored){}
+            long keep=idleMillis();
+            if(keep>0&&loaded&&SystemClock.elapsedRealtime()-lastUse>keep&&nativeWorker.getActiveCount()==0){
+                try{nativeWorker.execute(()->{if(SystemClock.elapsedRealtime()-lastUse>keep)unload();});}catch(RejectedExecutionException ignored){}
             }
         },15,15,TimeUnit.SECONDS);
     }
+    /** Settings.Global rezoss_gemma_idle_minutes: minutes to keep the engine loaded after the last use (default 10, 0 = never unload). */
+    private long idleMillis(){
+        if(GemmaKeepWarm.keepLoaded(context))return 0;
+        int minutes=10;
+        try{minutes=android.provider.Settings.Global.getInt(context.getContentResolver(),"rezoss_gemma_idle_minutes",10);}catch(Exception ignored){}
+        return minutes<=0?0:Math.min(minutes,24*60)*60000L;
+    }
+    boolean isLoaded(){return loaded;}
     boolean filesPresent(){
         try{
             if(Files.isSymbolicLink(model.toPath())||Files.isSymbolicLink(marker.toPath())||model.length()!=SIZE||marker.length()>1024)return false;

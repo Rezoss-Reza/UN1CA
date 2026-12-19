@@ -24,9 +24,34 @@ final class VideoSettingsStore {
     static boolean hasKey(Context c) { return !prefs(c).getString("key", "").isEmpty(); }
     static synchronized void select(Context c, boolean enabled) throws Exception {
         if (enabled) key(c);
-        if (!prefs(c).edit().putBoolean("enabled", enabled).commit()) throw new java.io.IOException("Cannot save video backend");
+        SharedPreferences.Editor e = prefs(c).edit().putBoolean("enabled", enabled);
+        if (enabled) e.putString("fallback", "api");
+        if (!e.commit()) throw new java.io.IOException("Cannot save video backend");
         if (!enabled) VideoProvider.cancelAll();
     }
+    // Fallback target after Samsung fails: "api" (key profile below) or "gemini_app" (the user's
+    // own Gemini app via the Gemini bridge). Kept apart from the API profile that Zoom/Shorts reuse.
+    static final String GEMINI_BRIDGE = "io.mesalabs.rezoss.geminibridge";
+    static String fallback(Context c) { return prefs(c).getString("fallback", "api"); }
+    static boolean geminiApp(Context c) { return "gemini_app".equals(fallback(c)); }
+    static boolean bridgeInstalled(Context c) {
+        try { c.getPackageManager().getPackageInfo(GEMINI_BRIDGE, 0); return true; }
+        catch (android.content.pm.PackageManager.NameNotFoundException e) { return false; }
+    }
+    static synchronized void selectGeminiApp(Context c) throws Exception {
+        if (!bridgeInstalled(c)) throw new IllegalStateException("The Gemini bridge is not installed.");
+        if (!prefs(c).edit().putString("fallback", "gemini_app").putBoolean("enabled", true).commit())
+            throw new java.io.IOException("Cannot save video backend");
+        VideoProvider.cancelAll();
+        // "status" makes the bridge turn on its accessibility driver now (it holds
+        // WRITE_SECURE_SETTINGS), so the first Gallery request does not race the binding.
+        try {
+            c.getContentResolver().call(android.net.Uri.parse("content://io.mesalabs.rezoss.geminibridge.jobs"),
+                    "status", null, null);
+        } catch (RuntimeException ignored) {
+        }
+    }
+    static String routeLabel(Context c) { return geminiApp(c) ? "Gemini app (your Google account)" : label(c); }
     static String provider(Context c) { return prefs(c).getString("provider", "google"); }
     private static String profile(String provider,String field){return "profile_"+provider+"_"+field;}
     static String endpoint(Context c,String provider){
@@ -89,7 +114,8 @@ final class VideoSettingsStore {
         return decrypt(encrypted);
     }
     static synchronized void clear(Context c) {
-        prefs(c).edit().remove("key").remove(profile(provider(c),"key")).putBoolean("enabled", false).commit();
+        // Removing the API key must not switch off a Gemini-app fallback.
+        prefs(c).edit().remove("key").remove(profile(provider(c),"key")).putBoolean("enabled", geminiApp(c) && enabled(c)).commit();
         VideoProvider.cancelAll();
         // Other provider profiles share this encryption key. Do not invalidate them.
     }

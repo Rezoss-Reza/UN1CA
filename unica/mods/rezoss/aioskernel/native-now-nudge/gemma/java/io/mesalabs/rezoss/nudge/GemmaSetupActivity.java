@@ -37,7 +37,16 @@ public final class GemmaSetupActivity extends Activity {
         status=text(runtime.status(),19);card.addView(status);
         importButton=new Button(this);importButton.setText("Import Gemma model");importButton.setAllCaps(false);importButton.setOnClickListener(v->{Intent pick=new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);startActivityForResult(pick,1);});card.addView(importButton);
         warmButton=new Button(this);warmButton.setText("Prepare local engine");warmButton.setAllCaps(false);warmButton.setOnClickListener(v->run(null));card.addView(warmButton);
-        TextView note=text("Gemma "+GemmaBuild.BACKEND.toUpperCase()+" backend · AIOS 1.4.28\n\nImport gemma-4-E2B-it.litertlm from Download. Its size and SHA-256 are checked before use. CPU and GPU builds share this imported model.\n\nUse ROM default in AI backend settings for Gemma. Existing cloud selections and API keys are preserved.\n\nPrepare the engine after switching builds. First GPU preparation may take over ten seconds. The engine releases model memory after a minute idle.",16);note.setPadding(dp(8),dp(24),dp(8),0);page.addView(note);setContentView(scroll);
+        android.content.SharedPreferences prefs=GemmaKeepWarm.prefs(this);
+        Switch unlock=toggle("Load model when phone is unlocked","Ready before Now Nudge asks (~17 s GPU load after each unlock while unloaded)",GemmaKeepWarm.warmOnUnlock(this));
+        unlock.setOnCheckedChangeListener((b,on)->prefs.edit().putBoolean(GemmaKeepWarm.KEY_WARM_ON_UNLOCK,on).apply());card.addView(unlock);
+        Switch keep=toggle("Keep model loaded","Never release model memory. Uses GPU memory all the time; other apps close sooner",GemmaKeepWarm.keepLoaded(this));
+        keep.setOnCheckedChangeListener((b,on)->{prefs.edit().putBoolean(GemmaKeepWarm.KEY_KEEP_LOADED,on).commit();if(on)GemmaKeepWarm.warm(this,"keep_loaded");});card.addView(keep);
+        TextView note=text("Gemma "+GemmaBuild.BACKEND.toUpperCase()+" backend · AIOS 1.4.28\n\nImport gemma-4-E2B-it.litertlm from Download. Its size and SHA-256 are checked before use. CPU and GPU builds share this imported model.\n\nUse ROM default in AI backend settings for Gemma. Existing cloud selections and API keys are preserved.\n\nPrepare the engine after switching builds. First GPU preparation may take over ten seconds. Unless Keep model loaded is on, the engine releases model memory after 10 minutes idle (adb: settings put global rezoss_gemma_idle_minutes N).",16);note.setPadding(dp(8),dp(24),dp(8),0);page.addView(note);setContentView(scroll);
+    }
+    private Switch toggle(String label,String summary,boolean checked){
+        Switch s=new Switch(this);s.setText(label+"\n"+summary);s.setTextSize(16);s.setTextColor(dark?0xffeeeeee:0xff202124);
+        s.setChecked(checked);s.setPadding(0,dp(14),0,dp(6));return s;
     }
     private int dp(int x){return Math.round(x*getResources().getDisplayMetrics().density);}
     private TextView text(String value,int size){TextView t=new TextView(this);t.setText(value);t.setTextSize(size);t.setTextColor(dark?0xffeeeeee:0xff202124);t.setPadding(0,0,0,dp(12));return t;}

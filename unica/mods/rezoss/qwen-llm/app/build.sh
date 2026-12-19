@@ -1,19 +1,17 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Build the settings/API app, with model assets only for the separate user APK.
+# Build the UN1CA AI settings/API app. The Qwen model payload was removed (local
+# inference is Gemma in AIOS), so only --stub (no ModelProvider/assets) remains.
 set -euo pipefail
 ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 : "${SRC_DIR:?Source buildenv.sh dm3q first}"
 OUTPUT=${1:-$SRC_DIR/out/archived/QWEN_LLM/QWEN_LLM_rezoss_v9.apk}
-MODE=${2:-full}
+MODE=${2:---stub}
+[[ "$MODE" != full ]] || { echo "full mode removed: the Qwen model payload no longer exists; use --stub" >&2; exit 1; }
 [[ "$MODE" == full || "$MODE" == --stub ]] || { echo "Usage: build.sh [OUTPUT_APK] [--stub]" >&2; exit 1; }
 SDK=${ANDROID_HOME:-$HOME/Android/Sdk}; TOOLS=$SDK/build-tools/37.0.0
 WORK=$(mktemp -d /tmp/rezoss-api-app.XXXXXX)
 trap 'rm -rf "$WORK"' EXIT
-PAYLOAD=$ROOT/../../aioskernel/native-now-nudge/payload
-if [[ "$MODE" == full ]]; then
-    python3 "$ROOT/../../aioskernel/native-now-nudge/verify_payload.py" "$PAYLOAD"
-fi
 mkdir -p "$WORK/classes" "$WORK/dex"
 javac -source 8 -target 8 -Xlint:-options -classpath "$SDK/platforms/android-37.0/android.jar" \
     -d "$WORK/classes" "$ROOT"/java/io/mesalabs/rezoss/qwen/*.java
@@ -41,26 +39,6 @@ cp "$WORK/dex/classes.dex" "$WORK/"
     cd "$WORK"
     zip -q -0 base.apk classes.dex
 )
-if [[ "$MODE" == full ]]; then
-python3 - "$WORK" "$PAYLOAD" <<'PY'
-from pathlib import Path
-import json, shutil, sys, zipfile
-work, payload = map(Path, sys.argv[1:])
-contents = json.loads((payload/'CONTENTS.json').read_text())
-prefix = 'system/etc/unica/now-nudge-v73/'
-info = {'contract':'qwen3-0.6b-sm8550-v73-1024-v1'}
-with zipfile.ZipFile(work/'base.apk', 'a', compression=zipfile.ZIP_STORED, allowZip64=True) as z:
-    for filename, key in [('hybrid_llama_qnn.pte','model'), ('tokenizer.json','tokenizer')]:
-        source = payload/prefix/filename
-        parts = [source] if source.is_file() else sorted(source.parent.glob(filename+'.[0-9][0-9]'))
-        with z.open('assets/v73/'+filename, 'w') as dst:
-            for part in parts:
-                with part.open('rb') as src: shutil.copyfileobj(src, dst, 1024*1024)
-        info[key+'_size'] = contents[prefix+filename]['size']
-        info[key+'_sha256'] = contents[prefix+filename]['sha256']
-    z.writestr('assets/v73/model-info.json', json.dumps(info, sort_keys=True))
-PY
-fi
 "$TOOLS/zipalign" -P 16 -f 4 "$WORK/base.apk" "$WORK/aligned.apk"
 CERT=aosp
 if ${ROM_IS_OFFICIAL:-false}; then CERT=unica; fi
@@ -96,14 +74,9 @@ VERSION_PY
     printf "apk=%s\n" "$OUTPUT"
     printf "sizeBytes=%s\n" "$APK_SIZE"
     printf "sha256=%s\n" "$APK_SHA256"
-    printf "backend=local-v73-or-explicit-api\n"
+    printf "backend=local-gemma-aios-or-explicit-api\n"
     printf "packaging=%s\n" "${MODE#--}"
-    printf "model=Qwen3-0.6B-SM8550-V73\n"
-    if [[ "$MODE" == full ]]; then
-        printf "modelAssets=included\n"
-    else
-        printf "modelAssets=separate-install-required\n"
-    fi
+    printf "modelAssets=none\n"
     printf "credentialStorage=android-keystore-aes-gcm\n"
     printf "builtAtUtc=%s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
     [[ -n "$GIT_COMMIT" ]] && printf "sourceCommit=%s\n" "$GIT_COMMIT"

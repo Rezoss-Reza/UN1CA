@@ -126,7 +126,7 @@ public final class SettingsActivity extends Activity {
         setRow(screening,"Call Screening\n"+label(ApiSettingsStore.backend(this,true)));
         setRow(memory,"Memory backend\n"+label(ApiSettingsStore.memoryBackend(this)));
         setRow(endpointRow,"API endpoint\n"+host+"\n"+endpoint);setRow(modelRow,"API model\n"+(model.isEmpty()?"Not configured":model));
-        setRow(videoRoute,"Video backend\n"+(VideoSettingsStore.enabled(this)?"Samsung first → "+VideoSettingsStore.label(this)+" on failure":"Samsung only"));
+        setRow(videoRoute,"Video backend\n"+(VideoSettingsStore.enabled(this)?"Samsung first → "+VideoSettingsStore.routeLabel(this)+" on failure":"Samsung only"));
         setRow(videoProvider,"Provider\n"+VideoSettingsStore.label(this));
         setRow(videoEndpoint,"API endpoint\n"+VideoSettingsStore.endpoint(this));
         setRow(videoModel,"API model\n"+VideoSettingsStore.model(this));
@@ -140,10 +140,22 @@ public final class SettingsActivity extends Activity {
         setRow(keyState,"Save API configuration / key\n"+(ApiSettingsStore.hasSavedKey(this)?"Key saved; never displayed":"No API key saved"));
     }
     private void chooseVideo(){
-        new AlertDialog.Builder(this).setTitle("Video Generator").setItems(new String[]{"Samsung only","Samsung first, selected API on failure"},(d,i)->{
+        new AlertDialog.Builder(this).setTitle("Video Generator").setItems(new String[]{"Samsung only","Samsung first, selected API on failure","Samsung first, Gemini app on failure"},(d,i)->{
             if(i==0){storage.execute(()->{try{VideoSettingsStore.select(this,false);main.post(this::refresh);}catch(Exception e){error("Could not save video settings.");}});return;}
+            if(i==2){chooseGeminiApp();return;}
             new AlertDialog.Builder(this).setTitle("Enable video API fallback?").setMessage("After Samsung fails, selected Gallery photos and a visual preset description or your prompt will be sent to "+VideoSettingsStore.endpoint(this)+" using model "+VideoSettingsStore.model(this)+". Provider charges may apply.").setNegativeButton("Cancel",null).setPositiveButton("Enable",(a,b)->storage.execute(()->{try{VideoSettingsStore.select(this,true);main.post(this::refresh);}catch(Exception e){error("Save a valid video API configuration and key first.");}})).show();
         }).show();
+    }
+    private void chooseGeminiApp(){
+        if(!VideoSettingsStore.bridgeInstalled(this)){error("The Gemini video bridge is not installed in this ROM.");return;}
+        new AlertDialog.Builder(this).setTitle("Use your Gemini app for Gen Video?").setMessage(
+                "When Samsung's Gen Video fails, Gallery hands the first selected photo and a visual preset description or your prompt to the Gemini app on this phone, signed in with your Google account.\n\n"
+                +"• The photo is uploaded to your Google account. The chat and the video stay in your Gemini history, and each video uses your Gemini video quota.\n"
+                +"• The bridge enters the Gallery prompt into Gemini for you and taps Send. If Gemini asks you to confirm something, or the prompt cannot be entered, it shows Gemini so you can finish. Gemini appears briefly while the video is sent and saved.\n"
+                +"• Gemini also saves its copy of the video to Movies.\n"
+                +"• Gemini sets length and quality itself (about 10 s, 720p); Gallery's duration and resolution are not applied.\n"
+                +"• The phone must be unlocked. An accessibility service (Gemini Video Bridge) operates the Gemini app only for these requests.")
+            .setNegativeButton("Cancel",null).setPositiveButton("Enable",(a,b)->storage.execute(()->{try{VideoSettingsStore.selectGeminiApp(this);main.post(this::refresh);}catch(Exception e){error("Could not enable the Gemini app fallback.");}})).show();
     }
     private void chooseZoom(){
         new AlertDialog.Builder(this).setTitle("Zoom enhancer").setItems(new String[]{"Samsung only","Samsung first, API image model on failure"},(d,i)->{

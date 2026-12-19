@@ -1,0 +1,19 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: @rezoss_reza <rezoss@local>
+Date: Sat, 19 Dec 2026 08:43:34 +0100
+Subject: [PATCH] Show Record calls in other apps on AI version 20263
+
+diff --git a/smali/com/samsung/android/app/telephonyui/callsettingslib/feature/RecordCallsSupport.smali b/smali/com/samsung/android/app/telephonyui/callsettingslib/feature/RecordCallsSupport.smali
+--- a/smali/com/samsung/android/app/telephonyui/callsettingslib/feature/RecordCallsSupport.smali
++++ b/smali/com/samsung/android/app/telephonyui/callsettingslib/feature/RecordCallsSupport.smali
+@@ -83,7 +83,7 @@
+     :cond_0
+     sget-object p0, Lcom/samsung/android/app/telephonyui/callsettingslib/utils/CallSettingsUtils;->INSTANCE:Lcom/samsung/android/app/telephonyui/callsettingslib/utils/CallSettingsUtils;
+ 
+-    const/16 v0, 0x4f2f
++    const/16 v0, 0x4f27
+ 
+     invoke-virtual {p0, v0}, Lcom/samsung/android/app/telephonyui/callsettingslib/utils/CallSettingsUtils;->isOverAiVersion$CallSettingsLib_release(I)Z
+ 
+-- 
+2.43.0

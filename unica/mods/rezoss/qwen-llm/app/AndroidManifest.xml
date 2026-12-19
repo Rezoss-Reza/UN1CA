@@ -6,10 +6,14 @@
     <permission android:name="io.mesalabs.rezoss.permission.V73_MODELS" android:protectionLevel="signature|knownSigner" android:knownCerts="34df0e7a9f1cf1892e45c056b4973cd81ccf148a4050d11aea4ac5a65f900a42" />
     <permission android:name="io.mesalabs.rezoss.permission.VIDEO_API" android:protectionLevel="signature" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Gallery Gen Video fallback through the user's Gemini app (geminivideo mod). -->
+    <uses-permission android:name="io.mesalabs.rezoss.permission.GEMINI_BRIDGE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <queries>
+        <provider android:authorities="io.mesalabs.rezoss.geminibridge.jobs" />
+        <package android:name="io.mesalabs.rezoss.geminibridge" />
         <package android:name="com.sec.android.mimage.photoretouching" />
         <package android:name="io.mesalabs.unica.localsummary" />
         <package android:name="com.samsung.android.aioskernelservice" />

@@ -32,7 +32,9 @@ public final class SamsungRecallInference {
         PackageManager pm=context.getPackageManager();
         // Both APKs are signed with the ROM platform key during packaging.
         if(pm.checkSignatures(context.getPackageName(),ENGINE)!=PackageManager.SIGNATURE_MATCH)return null;
-        long deadline=SystemClock.elapsedRealtime()+8000;
+        // 25 s covers a cold Gemma GPU load (~17 s) plus generation; the Now Nudge
+        // pipeline floor is raised to 30 s by native-now-nudge 0018.
+        long deadline=SystemClock.elapsedRealtime()+25000;
         CountDownLatch done=new CountDownLatch(1);
         AtomicReference<String> value=new AtomicReference<>();
         AtomicReference<Messenger> remote=new AtomicReference<>();

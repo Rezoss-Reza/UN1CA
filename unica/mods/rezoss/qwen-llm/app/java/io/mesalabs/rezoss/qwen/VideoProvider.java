@@ -38,8 +38,9 @@ public final class VideoProvider extends ContentProvider {
     @Override public Bundle call(String method,String arg,Bundle extras){
         authorize();Bundle out=new Bundle();
         if("config".equals(method)){
-            out.putBoolean("enabled",VideoSettingsStore.enabled(getContext())&&VideoSettingsStore.hasKey(getContext()));
-            out.putString("model",VideoSettingsStore.model(getContext()));return out;
+            boolean gemini=VideoSettingsStore.geminiApp(getContext());
+            out.putBoolean("enabled",VideoSettingsStore.enabled(getContext())&&(gemini?VideoSettingsStore.bridgeInstalled(getContext()):VideoSettingsStore.hasKey(getContext())));
+            out.putString("model",gemini?"gemini-app":VideoSettingsStore.model(getContext()));return out;
         }
         if(arg==null||!arg.matches("[a-f0-9-]{36}"))throw new IllegalArgumentException("Invalid request ID");
         if("cancel".equals(method)){Job job=JOBS.get(arg);if(job!=null)job.cancel();return out;}
@@ -63,7 +64,8 @@ public final class VideoProvider extends ContentProvider {
     static void close(Closeable c){if(c!=null)try{c.close();}catch(IOException ignored){}}
     final class Job implements Runnable {
         final String id;final ParcelFileDescriptor input,output;
-        volatile HttpURLConnection connection;volatile boolean cancelled;long deadline;
+        volatile HttpURLConnection connection;volatile boolean cancelled;volatile long deadline;
+        volatile Closeable bridge; // Gemini-app route: reply pipe from the bridge
         final AtomicBoolean started=new AtomicBoolean();
         String diagnosticKey="",diagnosticPrompt="",stage="prepare";
         String safe(String value){
@@ -80,7 +82,8 @@ public final class VideoProvider extends ContentProvider {
             return error instanceof String?safe((String)error):"";
         }
         Job(String id,ParcelFileDescriptor input,ParcelFileDescriptor output){this.id=id;this.input=input;this.output=output;}
-        void cancel(){cancelled=true;close(input);close(output);HttpURLConnection c=connection;if(c!=null)new Thread(c::disconnect,"UN1CA-Omni-cancel").start();}
+        void cancel(){cancelled=true;close(input);close(output);close(bridge);HttpURLConnection c=connection;if(c!=null)new Thread(c::disconnect,"UN1CA-Omni-cancel").start();
+            if(bridge!=null){android.content.Context ctx=getContext();new Thread(()->GeminiAppVideo.cancel(ctx,id),"UN1CA-GeminiApp-cancel").start();}}
         void check()throws IOException{if(cancelled||!VideoSettingsStore.enabled(getContext()))throw new IOException("Video generation cancelled");if(SystemClock.elapsedRealtime()>deadline)throw new IOException("Video generation timed out; remote work may continue");}
         byte[] read(InputStream in,int limit)throws IOException{
             try(InputStream source=in;ByteArrayOutputStream bytes=new ByteArrayOutputStream()){
@@ -160,6 +163,14 @@ public final class VideoProvider extends ContentProvider {
             try(DataOutputStream result=new DataOutputStream(new ParcelFileDescriptor.AutoCloseOutputStream(output))){
                 try {
                     check();JSONObject request=new JSONObject(new String(read(new ParcelFileDescriptor.AutoCloseInputStream(input),24*1024*1024),StandardCharsets.UTF_8));
+                    if(VideoSettingsStore.geminiApp(getContext())){
+                        // User's own Gemini app; no key, no HTTP from this process.
+                        stage="gemini_app";diagnosticPrompt=GeminiAppVideo.prompt(request);
+                        byte[] video=GeminiAppVideo.generate(getContext(),this,request);check();
+                        if(video.length<12||video[4]!='f'||video[5]!='t'||video[6]!='y'||video[7]!='p')throw new IOException("Gemini app returned invalid MP4");
+                        result.writeInt(0);result.writeInt(video.length);result.write(video);result.flush();
+                        return;
+                    }
                     boolean google;String endpoint,model,key;
                     synchronized(VideoSettingsStore.class) {
                         google="google".equals(VideoSettingsStore.provider(getContext()));

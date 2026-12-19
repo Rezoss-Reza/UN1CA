@@ -1,0 +1,1945 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: @rezoss_reza <rezoss@local>
+Date: Sat, 19 Dec 2026 14:34:13 +0100
+Subject: [PATCH] Route scam call detection to the local Gemma backend
+
+k2/b.b() (all IScamCallDetector transactions) used the EUX dummy adapter
+that always answers false within 1 s. Route it to ScamDetectorBridge, which
+asks AIOSKernelService LocalInferenceService (task=scam, local-only) and
+warms the model when ScamCallDetector is created. versionCode is bumped so
+the ROM copy supersedes the same-version Galaxy Store update in /data.
+Source: unica/mods/rezoss/scamdetect/ScamDetectorBridge.java
+diff --git a/AndroidManifest.xml b/AndroidManifest.xml
+index c94aab7..11e5520 100644
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -83,6 +83,7 @@
+     </queries>
+     <permission android:name="com.samsung.aasaservice.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
+     <uses-permission android:name="com.samsung.aasaservice.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
++    <uses-permission android:name="io.mesalabs.rezoss.permission.QWEN_ENGINE"/>
+     <application android:allowBackup="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:extractNativeLibs="false" android:label="@string/app_name" android:name="com.samsung.aasaservice.AASAApplication">
+         <uses-library android:name="samsungkeystoreutils"/>
+         <meta-data android:name="com.samsung.android.multiuser.disallowed_managed_profile" android:value="true"/>
+diff --git a/apktool.yml b/apktool.yml
+index 9ee073d..1443b47 100644
+--- a/apktool.yml
++++ b/apktool.yml
+@@ -10,7 +10,7 @@ sdkInfo:
+ packageInfo:
+   forcedPackageId: 127
+ versionInfo:
+-  versionCode: 320100000
++  versionCode: 320109000
+   versionName: 3.2.01.0
+ doNotCompress:
+ - arsc
+diff --git a/smali/com/samsung/aasaservice/scamcalldetector/ScamCallDetector.smali b/smali/com/samsung/aasaservice/scamcalldetector/ScamCallDetector.smali
+index 3a146ee..b0377d1 100644
+--- a/smali/com/samsung/aasaservice/scamcalldetector/ScamCallDetector.smali
++++ b/smali/com/samsung/aasaservice/scamcalldetector/ScamCallDetector.smali
+@@ -47,6 +47,8 @@
+ 
+     invoke-super {p0}, Landroid/app/Service;->onCreate()V
+ 
++    invoke-static {p0}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->onServiceCreate(Landroid/content/Context;)V
++
+     new-instance v0, La1/e;
+ 
+     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+@@ -97,6 +99,8 @@
+ 
+     invoke-static {v0, v1}, LF2/a;->P(Ljava/lang/String;Ljava/lang/String;)V
+ 
++    invoke-static {}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->onServiceDestroy()V
++
+     iget-object v0, p0, Lcom/samsung/aasaservice/scamcalldetector/ScamCallDetector;->j:La1/e;
+ 
+     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+diff --git a/smali/io/mesalabs/rezoss/scam/ScamDetectorBridge$1.smali b/smali/io/mesalabs/rezoss/scam/ScamDetectorBridge$1.smali
+new file mode 100644
+index 0000000..bdd5ef7
+--- /dev/null
++++ b/smali/io/mesalabs/rezoss/scam/ScamDetectorBridge$1.smali
+@@ -0,0 +1,190 @@
++.class Lio/mesalabs/rezoss/scam/ScamDetectorBridge$1;
++.super Ljava/lang/Object;
++.source "ScamDetectorBridge.java"
++
++# interfaces
++.implements Landroid/content/ServiceConnection;
++
++
++# annotations
++.annotation system Ldalvik/annotation/EnclosingClass;
++    value = Lio/mesalabs/rezoss/scam/ScamDetectorBridge;
++.end annotation
++
++.annotation system Ldalvik/annotation/InnerClass;
++    accessFlags = 0x0
++    name = null
++.end annotation
++
++
++# direct methods
++.method constructor <init>()V
++    .locals 0
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public onBindingDied(Landroid/content/ComponentName;)V
++    .locals 2
++
++    invoke-virtual {p0, p1}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$1;->onServiceDisconnected(Landroid/content/ComponentName;)V
++
++    invoke-static {}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->-$$Nest$sfgetLOCK()Ljava/lang/Object;
++
++    move-result-object p1
++
++    monitor-enter p1
++
++    :try_start_0
++    invoke-static {}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->-$$Nest$sfgetsContext()Landroid/content/Context;
++
++    move-result-object v0
++
++    invoke-static {}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->-$$Nest$sfgetsBound()Z
++
++    move-result v1
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_1
++
++    if-eqz v1, :cond_0
++
++    if-eqz v0, :cond_0
++
++    :try_start_1
++    invoke-virtual {v0, p0}, Landroid/content/Context;->unbindService(Landroid/content/ServiceConnection;)V
++    :try_end_1
++    .catchall {:try_start_1 .. :try_end_1} :catchall_0
++
++    :catchall_0
++    const/4 p0, 0x0
++
++    :try_start_2
++    invoke-static {p0}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->-$$Nest$sfputsBound(Z)V
++
++    :cond_0
++    monitor-exit p1
++    :try_end_2
++    .catchall {:try_start_2 .. :try_end_2} :catchall_1
++
++    invoke-static {}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->-$$Nest$smensureBound()V
++
++    return-void
++
++    :catchall_1
++    move-exception p0
++
++    :try_start_3
++    monitor-exit p1
++    :try_end_3
++    .catchall {:try_start_3 .. :try_end_3} :catchall_1
++
++    throw p0
++.end method
++
++.method public onServiceConnected(Landroid/content/ComponentName;Landroid/os/IBinder;)V
++    .locals 0
++
++    invoke-static {}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->-$$Nest$sfgetLOCK()Ljava/lang/Object;
++
++    move-result-object p0
++
++    monitor-enter p0
++
++    :try_start_0
++    new-instance p1, Landroid/os/Messenger;
++
++    invoke-direct {p1, p2}, Landroid/os/Messenger;-><init>(Landroid/os/IBinder;)V
++
++    invoke-static {p1}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->-$$Nest$sfputsService(Landroid/os/Messenger;)V
++
++    invoke-static {}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->-$$Nest$sfgetsConnected()Ljava/util/concurrent/CountDownLatch;
++
++    move-result-object p1
++
++    invoke-virtual {p1}, Ljava/util/concurrent/CountDownLatch;->countDown()V
++
++    monitor-exit p0
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    const-string p0, "RezossScamDetect"
++
++    const-string p1, "engine connected"
++
++    invoke-static {p0, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
++    invoke-static {}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->-$$Nest$smwarmup()V
++
++    return-void
++
++    :catchall_0
++    move-exception p1
++
++    :try_start_1
++    monitor-exit p0
++    :try_end_1
++    .catchall {:try_start_1 .. :try_end_1} :catchall_0
++
++    throw p1
++.end method
++
++.method public onServiceDisconnected(Landroid/content/ComponentName;)V
++    .locals 2
++
++    invoke-static {}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->-$$Nest$sfgetLOCK()Ljava/lang/Object;
++
++    move-result-object p0
++
++    monitor-enter p0
++
++    const/4 p1, 0x0
++
++    :try_start_0
++    invoke-static {p1}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->-$$Nest$sfputsService(Landroid/os/Messenger;)V
++
++    new-instance v0, Ljava/util/concurrent/CountDownLatch;
++
++    const/4 v1, 0x1
++
++    invoke-direct {v0, v1}, Ljava/util/concurrent/CountDownLatch;-><init>(I)V
++
++    invoke-static {v0}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->-$$Nest$sfputsConnected(Ljava/util/concurrent/CountDownLatch;)V
++
++    const/4 v0, 0x0
++
++    invoke-static {v0}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->-$$Nest$sfputsWarmed(Z)V
++
++    invoke-static {}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->-$$Nest$sfgetsInFlight()Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;
++
++    move-result-object v0
++
++    const-string v1, "engine_died"
++
++    invoke-static {v0, p1, v1}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->-$$Nest$smfinish(Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;Ljava/lang/String;Ljava/lang/String;)V
++
++    monitor-exit p0
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    const-string p0, "RezossScamDetect"
++
++    const-string p1, "engine disconnected"
++
++    invoke-static {p0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
++
++    return-void
++
++    :catchall_0
++    move-exception p1
++
++    :try_start_1
++    monitor-exit p0
++    :try_end_1
++    .catchall {:try_start_1 .. :try_end_1} :catchall_0
++
++    throw p1
++.end method
+diff --git a/smali/io/mesalabs/rezoss/scam/ScamDetectorBridge$2.smali b/smali/io/mesalabs/rezoss/scam/ScamDetectorBridge$2.smali
+new file mode 100644
+index 0000000..fb81ee1
+--- /dev/null
++++ b/smali/io/mesalabs/rezoss/scam/ScamDetectorBridge$2.smali
+@@ -0,0 +1,34 @@
++.class Lio/mesalabs/rezoss/scam/ScamDetectorBridge$2;
++.super Landroid/os/Handler;
++.source "ScamDetectorBridge.java"
++
++
++# annotations
++.annotation system Ldalvik/annotation/EnclosingMethod;
++    value = Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->onServiceCreate(Landroid/content/Context;)V
++.end annotation
++
++.annotation system Ldalvik/annotation/InnerClass;
++    accessFlags = 0x0
++    name = null
++.end annotation
++
++
++# direct methods
++.method constructor <init>(Landroid/os/Looper;)V
++    .locals 0
++
++    invoke-direct {p0, p1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public handleMessage(Landroid/os/Message;)V
++    .locals 0
++
++    invoke-static {p1}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->-$$Nest$smonReply(Landroid/os/Message;)V
++
++    return-void
++.end method
+diff --git a/smali/io/mesalabs/rezoss/scam/ScamDetectorBridge$HandlerExecutor.smali b/smali/io/mesalabs/rezoss/scam/ScamDetectorBridge$HandlerExecutor.smali
+new file mode 100644
+index 0000000..13cfcb9
+--- /dev/null
++++ b/smali/io/mesalabs/rezoss/scam/ScamDetectorBridge$HandlerExecutor.smali
+@@ -0,0 +1,45 @@
++.class final Lio/mesalabs/rezoss/scam/ScamDetectorBridge$HandlerExecutor;
++.super Ljava/lang/Object;
++.source "ScamDetectorBridge.java"
++
++# interfaces
++.implements Ljava/util/concurrent/Executor;
++
++
++# annotations
++.annotation system Ldalvik/annotation/EnclosingClass;
++    value = Lio/mesalabs/rezoss/scam/ScamDetectorBridge;
++.end annotation
++
++.annotation system Ldalvik/annotation/InnerClass;
++    accessFlags = 0x1a
++    name = "HandlerExecutor"
++.end annotation
++
++
++# instance fields
++.field private final handler:Landroid/os/Handler;
++
++
++# direct methods
++.method constructor <init>(Landroid/os/Handler;)V
++    .locals 0
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$HandlerExecutor;->handler:Landroid/os/Handler;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public execute(Ljava/lang/Runnable;)V
++    .locals 0
++
++    iget-object p0, p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$HandlerExecutor;->handler:Landroid/os/Handler;
++
++    invoke-virtual {p0, p1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
++
++    return-void
++.end method
+diff --git a/smali/io/mesalabs/rezoss/scam/ScamDetectorBridge$Pending.smali b/smali/io/mesalabs/rezoss/scam/ScamDetectorBridge$Pending.smali
+new file mode 100644
+index 0000000..4ed6179
+--- /dev/null
++++ b/smali/io/mesalabs/rezoss/scam/ScamDetectorBridge$Pending.smali
+@@ -0,0 +1,85 @@
++.class final Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;
++.super Ljava/lang/Object;
++.source "ScamDetectorBridge.java"
++
++
++# annotations
++.annotation system Ldalvik/annotation/EnclosingClass;
++    value = Lio/mesalabs/rezoss/scam/ScamDetectorBridge;
++.end annotation
++
++.annotation system Ldalvik/annotation/InnerClass;
++    accessFlags = 0x1a
++    name = "Pending"
++.end annotation
++
++
++# instance fields
++.field consumed:Z
++
++.field final done:Ljava/util/concurrent/CountDownLatch;
++
++.field doneAt:J
++
++.field final sentAt:J
++
++.field status:Ljava/lang/String;
++
++.field verdict:Ljava/lang/String;
++
++.field final warmup:Z
++
++
++# direct methods
++.method constructor <init>(Z)V
++    .locals 2
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
++
++    move-result-wide v0
++
++    iput-wide v0, p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;->sentAt:J
++
++    new-instance v0, Ljava/util/concurrent/CountDownLatch;
++
++    const/4 v1, 0x1
++
++    invoke-direct {v0, v1}, Ljava/util/concurrent/CountDownLatch;-><init>(I)V
++
++    iput-object v0, p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;->done:Ljava/util/concurrent/CountDownLatch;
++
++    iput-boolean p1, p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;->warmup:Z
++
++    return-void
++.end method
++
++
++# virtual methods
++.method scam()Z
++    .locals 1
++
++    iget-boolean v0, p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;->warmup:Z
++
++    if-nez v0, :cond_0
++
++    const-string v0, "SCAM"
++
++    iget-object p0, p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;->verdict:Ljava/lang/String;
++
++    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result p0
++
++    if-eqz p0, :cond_0
++
++    const/4 p0, 0x1
++
++    return p0
++
++    :cond_0
++    const/4 p0, 0x0
++
++    return p0
++.end method
+diff --git a/smali/io/mesalabs/rezoss/scam/ScamDetectorBridge.smali b/smali/io/mesalabs/rezoss/scam/ScamDetectorBridge.smali
+new file mode 100644
+index 0000000..6554cbb
+--- /dev/null
++++ b/smali/io/mesalabs/rezoss/scam/ScamDetectorBridge.smali
+@@ -0,0 +1,1470 @@
++.class public final Lio/mesalabs/rezoss/scam/ScamDetectorBridge;
++.super Ljava/lang/Object;
++.source "ScamDetectorBridge.java"
++
++
++# annotations
++.annotation system Ldalvik/annotation/MemberClasses;
++    value = {
++        Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;,
++        Lio/mesalabs/rezoss/scam/ScamDetectorBridge$HandlerExecutor;
++    }
++.end annotation
++
++
++# static fields
++.field private static final BIND_WAIT_MS:J = 0x5dcL
++
++.field private static final CONNECTION:Landroid/content/ServiceConnection;
++
++.field private static final ENGINE:Landroid/content/ComponentName;
++
++.field private static final LATE_VERDICT_TTL_MS:J = 0xea60L
++
++.field private static final LOCK:Ljava/lang/Object;
++
++.field private static final MAX_TEXT_CHARS:I = 0x5dc
++
++.field private static final REQUEST_DEADLINE_MS:J = 0x1f40L
++
++.field private static final RESULT_WAIT_MS:J = 0x1194L
++
++.field private static final SETTING:Ljava/lang/String; = "rezoss_scam_llm"
++
++.field private static final TAG:Ljava/lang/String; = "RezossScamDetect"
++
++.field private static final WARMUP_DEADLINE_MS:J = 0xafc8L
++
++.field private static sBound:Z
++
++.field private static sConnected:Ljava/util/concurrent/CountDownLatch;
++
++.field private static sContext:Landroid/content/Context;
++
++.field private static sHandler:Landroid/os/Handler;
++
++.field private static sInFlight:Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;
++
++.field private static sLastDone:Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;
++
++.field private static sReply:Landroid/os/Messenger;
++
++.field private static sService:Landroid/os/Messenger;
++
++.field private static sThread:Landroid/os/HandlerThread;
++
++.field private static sWarmed:Z
++
++
++# direct methods
++.method static bridge synthetic -$$Nest$sfgetLOCK()Ljava/lang/Object;
++    .locals 1
++
++    sget-object v0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->LOCK:Ljava/lang/Object;
++
++    return-object v0
++.end method
++
++.method static bridge synthetic -$$Nest$sfgetsBound()Z
++    .locals 1
++
++    sget-boolean v0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sBound:Z
++
++    return v0
++.end method
++
++.method static bridge synthetic -$$Nest$sfgetsConnected()Ljava/util/concurrent/CountDownLatch;
++    .locals 1
++
++    sget-object v0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sConnected:Ljava/util/concurrent/CountDownLatch;
++
++    return-object v0
++.end method
++
++.method static bridge synthetic -$$Nest$sfgetsContext()Landroid/content/Context;
++    .locals 1
++
++    sget-object v0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sContext:Landroid/content/Context;
++
++    return-object v0
++.end method
++
++.method static bridge synthetic -$$Nest$sfgetsInFlight()Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;
++    .locals 1
++
++    sget-object v0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sInFlight:Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;
++
++    return-object v0
++.end method
++
++.method static bridge synthetic -$$Nest$sfputsBound(Z)V
++    .locals 0
++
++    sput-boolean p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sBound:Z
++
++    return-void
++.end method
++
++.method static bridge synthetic -$$Nest$sfputsConnected(Ljava/util/concurrent/CountDownLatch;)V
++    .locals 0
++
++    sput-object p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sConnected:Ljava/util/concurrent/CountDownLatch;
++
++    return-void
++.end method
++
++.method static bridge synthetic -$$Nest$sfputsService(Landroid/os/Messenger;)V
++    .locals 0
++
++    sput-object p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sService:Landroid/os/Messenger;
++
++    return-void
++.end method
++
++.method static bridge synthetic -$$Nest$sfputsWarmed(Z)V
++    .locals 0
++
++    sput-boolean p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sWarmed:Z
++
++    return-void
++.end method
++
++.method static bridge synthetic -$$Nest$smensureBound()V
++    .locals 0
++
++    invoke-static {}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->ensureBound()V
++
++    return-void
++.end method
++
++.method static bridge synthetic -$$Nest$smfinish(Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;Ljava/lang/String;Ljava/lang/String;)V
++    .locals 0
++
++    invoke-static {p0, p1, p2}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->finish(Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;Ljava/lang/String;Ljava/lang/String;)V
++
++    return-void
++.end method
++
++.method static bridge synthetic -$$Nest$smonReply(Landroid/os/Message;)V
++    .locals 0
++
++    invoke-static {p0}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->onReply(Landroid/os/Message;)V
++
++    return-void
++.end method
++
++.method static bridge synthetic -$$Nest$smwarmup()V
++    .locals 0
++
++    invoke-static {}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->warmup()V
++
++    return-void
++.end method
++
++.method static constructor <clinit>()V
++    .locals 3
++
++    new-instance v0, Landroid/content/ComponentName;
++
++    const-string v1, "com.samsung.android.aioskernelservice"
++
++    const-string v2, "io.mesalabs.rezoss.nudge.LocalInferenceService"
++
++    invoke-direct {v0, v1, v2}, Landroid/content/ComponentName;-><init>(Ljava/lang/String;Ljava/lang/String;)V
++
++    sput-object v0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->ENGINE:Landroid/content/ComponentName;
++
++    new-instance v0, Ljava/lang/Object;
++
++    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
++
++    sput-object v0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->LOCK:Ljava/lang/Object;
++
++    new-instance v0, Ljava/util/concurrent/CountDownLatch;
++
++    const/4 v1, 0x1
++
++    invoke-direct {v0, v1}, Ljava/util/concurrent/CountDownLatch;-><init>(I)V
++
++    sput-object v0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sConnected:Ljava/util/concurrent/CountDownLatch;
++
++    new-instance v0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$1;
++
++    invoke-direct {v0}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$1;-><init>()V
++
++    sput-object v0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->CONNECTION:Landroid/content/ServiceConnection;
++
++    return-void
++.end method
++
++.method private constructor <init>()V
++    .locals 0
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++.method private static await(Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;J)Z
++    .locals 2
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/InterruptedException;
++        }
++    .end annotation
++
++    iget-object p0, p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;->done:Ljava/util/concurrent/CountDownLatch;
++
++    const-wide/16 v0, 0x1
++
++    invoke-static {v0, v1, p1, p2}, Ljava/lang/Math;->max(JJ)J
++
++    move-result-wide p1
++
++    sget-object v0, Ljava/util/concurrent/TimeUnit;->MILLISECONDS:Ljava/util/concurrent/TimeUnit;
++
++    invoke-virtual {p0, p1, p2, v0}, Ljava/util/concurrent/CountDownLatch;->await(JLjava/util/concurrent/TimeUnit;)Z
++
++    move-result p0
++
++    return p0
++.end method
++
++.method private static awaitService()Landroid/os/Messenger;
++    .locals 5
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/InterruptedException;
++        }
++    .end annotation
++
++    sget-object v0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->LOCK:Ljava/lang/Object;
++
++    monitor-enter v0
++
++    :try_start_0
++    sget-object v1, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sService:Landroid/os/Messenger;
++
++    if-eqz v1, :cond_0
++
++    monitor-exit v0
++
++    return-object v1
++
++    :cond_0
++    sget-object v1, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sConnected:Ljava/util/concurrent/CountDownLatch;
++
++    monitor-exit v0
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_1
++
++    invoke-static {}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->ensureBound()V
++
++    const-wide/16 v2, 0x5dc
++
++    sget-object v4, Ljava/util/concurrent/TimeUnit;->MILLISECONDS:Ljava/util/concurrent/TimeUnit;
++
++    invoke-virtual {v1, v2, v3, v4}, Ljava/util/concurrent/CountDownLatch;->await(JLjava/util/concurrent/TimeUnit;)Z
++
++    monitor-enter v0
++
++    :try_start_1
++    sget-object v1, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sService:Landroid/os/Messenger;
++
++    monitor-exit v0
++
++    return-object v1
++
++    :catchall_0
++    move-exception v1
++
++    monitor-exit v0
++    :try_end_1
++    .catchall {:try_start_1 .. :try_end_1} :catchall_0
++
++    throw v1
++
++    :catchall_1
++    move-exception v1
++
++    :try_start_2
++    monitor-exit v0
++    :try_end_2
++    .catchall {:try_start_2 .. :try_end_2} :catchall_1
++
++    throw v1
++.end method
++
++.method private static consumeLate()Z
++    .locals 6
++
++    sget-object v0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->LOCK:Ljava/lang/Object;
++
++    monitor-enter v0
++
++    :try_start_0
++    sget-object v1, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sLastDone:Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;
++
++    if-eqz v1, :cond_0
++
++    invoke-virtual {v1}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;->scam()Z
++
++    move-result v2
++
++    if-eqz v2, :cond_0
++
++    iget-boolean v2, v1, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;->consumed:Z
++
++    if-nez v2, :cond_0
++
++    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
++
++    move-result-wide v2
++
++    iget-wide v4, v1, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;->doneAt:J
++
++    sub-long/2addr v2, v4
++
++    const-wide/32 v4, 0xea60
++
++    cmp-long v2, v2, v4
++
++    if-gez v2, :cond_0
++
++    const/4 v2, 0x1
++
++    iput-boolean v2, v1, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;->consumed:Z
++
++    const-string v1, "RezossScamDetect"
++
++    const-string v3, "verdict=SCAM (late)"
++
++    invoke-static {v1, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
++    monitor-exit v0
++
++    return v2
++
++    :cond_0
++    const/4 v1, 0x0
++
++    monitor-exit v0
++
++    return v1
++
++    :catchall_0
++    move-exception v1
++
++    monitor-exit v0
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    throw v1
++.end method
++
++.method private static enabled()Z
++    .locals 4
++
++    sget-object v0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->LOCK:Ljava/lang/Object;
++
++    monitor-enter v0
++
++    :try_start_0
++    sget-object v1, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sContext:Landroid/content/Context;
++
++    monitor-exit v0
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_1
++
++    const/4 v0, 0x0
++
++    if-nez v1, :cond_0
++
++    return v0
++
++    :cond_0
++    const/4 v2, 0x1
++
++    :try_start_1
++    invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v1
++
++    const-string v3, "rezoss_scam_llm"
++
++    invoke-static {v1, v3, v2}, Landroid/provider/Settings$Global;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++
++    move-result v1
++    :try_end_1
++    .catchall {:try_start_1 .. :try_end_1} :catchall_0
++
++    if-eqz v1, :cond_1
++
++    return v2
++
++    :cond_1
++    return v0
++
++    :catchall_0
++    return v2
++
++    :catchall_1
++    move-exception v1
++
++    :try_start_2
++    monitor-exit v0
++    :try_end_2
++    .catchall {:try_start_2 .. :try_end_2} :catchall_1
++
++    throw v1
++.end method
++
++.method private static ensureBound()V
++    .locals 8
++
++    const-string v0, "bind engine="
++
++    const-string v1, "bind failed: "
++
++    sget-object v2, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->LOCK:Ljava/lang/Object;
++
++    monitor-enter v2
++
++    :try_start_0
++    sget-boolean v3, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sBound:Z
++
++    if-nez v3, :cond_2
++
++    sget-object v3, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sContext:Landroid/content/Context;
++
++    if-eqz v3, :cond_2
++
++    sget-object v3, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sHandler:Landroid/os/Handler;
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_2
++
++    if-nez v3, :cond_0
++
++    goto :goto_1
++
++    :cond_0
++    :try_start_1
++    new-instance v3, Landroid/content/Intent;
++
++    invoke-direct {v3}, Landroid/content/Intent;-><init>()V
++
++    sget-object v4, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->ENGINE:Landroid/content/ComponentName;
++
++    invoke-virtual {v3, v4}, Landroid/content/Intent;->setComponent(Landroid/content/ComponentName;)Landroid/content/Intent;
++
++    move-result-object v3
++
++    sget-object v4, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sContext:Landroid/content/Context;
++
++    new-instance v5, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$HandlerExecutor;
++
++    sget-object v6, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sHandler:Landroid/os/Handler;
++
++    invoke-direct {v5, v6}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$HandlerExecutor;-><init>(Landroid/os/Handler;)V
++
++    sget-object v6, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->CONNECTION:Landroid/content/ServiceConnection;
++
++    const/16 v7, 0x41
++
++    invoke-virtual {v4, v3, v7, v5, v6}, Landroid/content/Context;->bindService(Landroid/content/Intent;ILjava/util/concurrent/Executor;Landroid/content/ServiceConnection;)Z
++
++    move-result v3
++
++    sput-boolean v3, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sBound:Z
++    :try_end_1
++    .catchall {:try_start_1 .. :try_end_1} :catchall_1
++
++    if-nez v3, :cond_1
++
++    :try_start_2
++    sget-object v3, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sContext:Landroid/content/Context;
++
++    invoke-virtual {v3, v6}, Landroid/content/Context;->unbindService(Landroid/content/ServiceConnection;)V
++    :try_end_2
++    .catchall {:try_start_2 .. :try_end_2} :catchall_0
++
++    :catchall_0
++    :cond_1
++    :try_start_3
++    const-string v3, "RezossScamDetect"
++
++    sget-boolean v4, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sBound:Z
++
++    new-instance v5, Ljava/lang/StringBuilder;
++
++    invoke-direct {v5, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-static {v3, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    :try_end_3
++    .catchall {:try_start_3 .. :try_end_3} :catchall_1
++
++    goto :goto_0
++
++    :catchall_1
++    move-exception v0
++
++    const/4 v3, 0x0
++
++    :try_start_4
++    sput-boolean v3, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sBound:Z
++
++    const-string v3, "RezossScamDetect"
++
++    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
++
++    move-result-object v0
++
++    new-instance v4, Ljava/lang/StringBuilder;
++
++    invoke-direct {v4, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-static {v3, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
++
++    :goto_0
++    monitor-exit v2
++
++    return-void
++
++    :cond_2
++    :goto_1
++    monitor-exit v2
++
++    return-void
++
++    :catchall_2
++    move-exception v0
++
++    monitor-exit v2
++    :try_end_4
++    .catchall {:try_start_4 .. :try_end_4} :catchall_2
++
++    throw v0
++.end method
++
++.method private static finish(Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;Ljava/lang/String;Ljava/lang/String;)V
++    .locals 1
++
++    if-nez p0, :cond_0
++
++    return-void
++
++    :cond_0
++    sget-object v0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sInFlight:Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;
++
++    if-ne v0, p0, :cond_1
++
++    const/4 v0, 0x0
++
++    sput-object v0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sInFlight:Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;
++
++    :cond_1
++    iput-object p1, p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;->verdict:Ljava/lang/String;
++
++    iput-object p2, p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;->status:Ljava/lang/String;
++
++    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
++
++    move-result-wide p1
++
++    iput-wide p1, p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;->doneAt:J
++
++    iget-boolean p1, p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;->warmup:Z
++
++    if-nez p1, :cond_2
++
++    sput-object p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sLastDone:Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;
++
++    :cond_2
++    iget-object p0, p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;->done:Ljava/util/concurrent/CountDownLatch;
++
++    invoke-virtual {p0}, Ljava/util/concurrent/CountDownLatch;->countDown()V
++
++    return-void
++.end method
++
++.method public static isScam(Ljava/lang/String;)Z
++    .locals 13
++
++    const-string v0, "verdict="
++
++    const-string v1, "verdict=SCAM totalMs="
++
++    const-string v2, "verdict pending after waitMs="
++
++    const/4 v3, 0x0
++
++    if-eqz p0, :cond_9
++
++    :try_start_0
++    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
++
++    move-result-object v4
++
++    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
++
++    move-result v4
++
++    if-nez v4, :cond_9
++
++    invoke-static {}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->enabled()Z
++
++    move-result v4
++
++    if-nez v4, :cond_0
++
++    goto/16 :goto_1
++
++    :cond_0
++    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
++
++    move-result-wide v4
++
++    invoke-static {}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->awaitService()Landroid/os/Messenger;
++
++    move-result-object v6
++
++    if-nez v6, :cond_1
++
++    const-string p0, "RezossScamDetect"
++
++    const-string v0, "engine unavailable"
++
++    invoke-static {p0, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
++    invoke-static {}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->consumeLate()Z
++
++    move-result p0
++
++    return p0
++
++    :cond_1
++    sget-object v6, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->LOCK:Ljava/lang/Object;
++
++    monitor-enter v6
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_2
++
++    :try_start_1
++    sget-object v7, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sInFlight:Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;
++
++    monitor-exit v6
++    :try_end_1
++    .catchall {:try_start_1 .. :try_end_1} :catchall_1
++
++    const-wide/16 v8, 0x1194
++
++    if-eqz v7, :cond_2
++
++    :try_start_2
++    invoke-static {v7, v8, v9}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->await(Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;J)Z
++
++    move-result v7
++
++    if-nez v7, :cond_2
++
++    invoke-static {}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->consumeLate()Z
++
++    move-result p0
++
++    return p0
++
++    :cond_2
++    invoke-static {}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->consumeLate()Z
++
++    move-result v7
++
++    const/4 v10, 0x1
++
++    if-eqz v7, :cond_3
++
++    return v10
++
++    :cond_3
++    invoke-virtual {p0}, Ljava/lang/String;->length()I
++
++    move-result v7
++
++    const/16 v11, 0x5dc
++
++    if-le v7, v11, :cond_4
++
++    invoke-virtual {p0}, Ljava/lang/String;->length()I
++
++    move-result v7
++
++    sub-int/2addr v7, v11
++
++    invoke-virtual {p0, v7}, Ljava/lang/String;->substring(I)Ljava/lang/String;
++
++    move-result-object p0
++
++    :cond_4
++    invoke-static {p0, v3}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->send(Ljava/lang/String;Z)Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;
++
++    move-result-object p0
++
++    if-nez p0, :cond_5
++
++    return v3
++
++    :cond_5
++    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
++
++    move-result-wide v11
++
++    sub-long/2addr v11, v4
++
++    sub-long/2addr v8, v11
++
++    const-wide/16 v11, 0x1f4
++
++    invoke-static {v11, v12, v8, v9}, Ljava/lang/Math;->max(JJ)J
++
++    move-result-wide v7
++
++    invoke-static {p0, v7, v8}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->await(Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;J)Z
++
++    move-result v7
++
++    if-nez v7, :cond_6
++
++    const-string p0, "RezossScamDetect"
++
++    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
++
++    move-result-wide v0
++
++    sub-long/2addr v0, v4
++
++    new-instance v4, Ljava/lang/StringBuilder;
++
++    invoke-direct {v4, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v4, v0, v1}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-static {p0, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
++    return v3
++
++    :cond_6
++    monitor-enter v6
++    :try_end_2
++    .catchall {:try_start_2 .. :try_end_2} :catchall_2
++
++    :try_start_3
++    invoke-virtual {p0}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;->scam()Z
++
++    move-result v2
++
++    if-eqz v2, :cond_7
++
++    iget-boolean v2, p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;->consumed:Z
++
++    if-nez v2, :cond_7
++
++    iput-boolean v10, p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;->consumed:Z
++
++    const-string p0, "RezossScamDetect"
++
++    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
++
++    move-result-wide v7
++
++    sub-long/2addr v7, v4
++
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v0, v7, v8}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-static {p0, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
++    monitor-exit v6
++
++    return v10
++
++    :cond_7
++    monitor-exit v6
++    :try_end_3
++    .catchall {:try_start_3 .. :try_end_3} :catchall_0
++
++    :try_start_4
++    const-string v1, "RezossScamDetect"
++
++    iget-object v2, p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;->verdict:Ljava/lang/String;
++
++    if-nez v2, :cond_8
++
++    iget-object p0, p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;->status:Ljava/lang/String;
++
++    goto :goto_0
++
++    :cond_8
++    iget-object p0, p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;->verdict:Ljava/lang/String;
++
++    :goto_0
++    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
++
++    move-result-wide v6
++
++    sub-long/2addr v6, v4
++
++    new-instance v2, Ljava/lang/StringBuilder;
++
++    invoke-direct {v2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    const-string p0, " totalMs="
++
++    invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v2, v6, v7}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {v1, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    :try_end_4
++    .catchall {:try_start_4 .. :try_end_4} :catchall_2
++
++    return v3
++
++    :catchall_0
++    move-exception p0
++
++    :try_start_5
++    monitor-exit v6
++    :try_end_5
++    .catchall {:try_start_5 .. :try_end_5} :catchall_0
++
++    :try_start_6
++    throw p0
++    :try_end_6
++    .catchall {:try_start_6 .. :try_end_6} :catchall_2
++
++    :catchall_1
++    move-exception p0
++
++    :try_start_7
++    monitor-exit v6
++    :try_end_7
++    .catchall {:try_start_7 .. :try_end_7} :catchall_1
++
++    :try_start_8
++    throw p0
++    :try_end_8
++    .catchall {:try_start_8 .. :try_end_8} :catchall_2
++
++    :catchall_2
++    move-exception p0
++
++    const-string v0, "RezossScamDetect"
++
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
++
++    move-result-object p0
++
++    new-instance v1, Ljava/lang/StringBuilder;
++
++    const-string v2, "isScam failed: "
++
++    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
++
++    :cond_9
++    :goto_1
++    return v3
++.end method
++
++.method private static onReply(Landroid/os/Message;)V
++    .locals 9
++
++    const-string v0, "warmup status="
++
++    iget v1, p0, Landroid/os/Message;->what:I
++
++    const/4 v2, 0x1
++
++    if-eq v1, v2, :cond_0
++
++    return-void
++
++    :cond_0
++    invoke-virtual {p0}, Landroid/os/Message;->getData()Landroid/os/Bundle;
++
++    move-result-object p0
++
++    const/4 v1, 0x0
++
++    if-nez p0, :cond_1
++
++    move-object v2, v1
++
++    goto :goto_0
++
++    :cond_1
++    const-string v2, "content"
++
++    invoke-virtual {p0, v2}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v2
++
++    :goto_0
++    if-nez p0, :cond_2
++
++    goto :goto_1
++
++    :cond_2
++    const-string v1, "status"
++
++    invoke-virtual {p0, v1}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v1
++
++    :goto_1
++    sget-object p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->LOCK:Ljava/lang/Object;
++
++    monitor-enter p0
++
++    :try_start_0
++    sget-object v3, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sInFlight:Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;
++
++    if-nez v3, :cond_3
++
++    monitor-exit p0
++
++    return-void
++
++    :cond_3
++    iget-boolean v4, v3, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;->warmup:Z
++
++    if-eqz v4, :cond_4
++
++    const-string v4, "generated"
++
++    invoke-virtual {v4, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v4
++
++    sput-boolean v4, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sWarmed:Z
++
++    const-string v4, "RezossScamDetect"
++
++    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
++
++    move-result-wide v5
++
++    iget-wide v7, v3, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;->sentAt:J
++
++    sub-long/2addr v5, v7
++
++    new-instance v7, Ljava/lang/StringBuilder;
++
++    invoke-direct {v7, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v7, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    const-string v0, " ms="
++
++    invoke-virtual {v7, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v7, v5, v6}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-static {v4, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
++    :cond_4
++    invoke-static {v3, v2, v1}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->finish(Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;Ljava/lang/String;Ljava/lang/String;)V
++
++    monitor-exit p0
++
++    return-void
++
++    :catchall_0
++    move-exception v0
++
++    monitor-exit p0
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    throw v0
++.end method
++
++.method public static onServiceCreate(Landroid/content/Context;)V
++    .locals 3
++
++    :try_start_0
++    sget-object v0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->LOCK:Ljava/lang/Object;
++
++    monitor-enter v0
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_1
++
++    :try_start_1
++    sget-object v1, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sContext:Landroid/content/Context;
++
++    if-nez v1, :cond_0
++
++    if-eqz p0, :cond_0
++
++    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
++
++    move-result-object p0
++
++    sput-object p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sContext:Landroid/content/Context;
++
++    :cond_0
++    sget-object p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sThread:Landroid/os/HandlerThread;
++
++    if-nez p0, :cond_1
++
++    new-instance p0, Landroid/os/HandlerThread;
++
++    const-string v1, "RezossScamDetect"
++
++    invoke-direct {p0, v1}, Landroid/os/HandlerThread;-><init>(Ljava/lang/String;)V
++
++    sput-object p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sThread:Landroid/os/HandlerThread;
++
++    invoke-virtual {p0}, Landroid/os/HandlerThread;->start()V
++
++    new-instance p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$2;
++
++    sget-object v1, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sThread:Landroid/os/HandlerThread;
++
++    invoke-virtual {v1}, Landroid/os/HandlerThread;->getLooper()Landroid/os/Looper;
++
++    move-result-object v1
++
++    invoke-direct {p0, v1}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$2;-><init>(Landroid/os/Looper;)V
++
++    sput-object p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sHandler:Landroid/os/Handler;
++
++    new-instance p0, Landroid/os/Messenger;
++
++    sget-object v1, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sHandler:Landroid/os/Handler;
++
++    invoke-direct {p0, v1}, Landroid/os/Messenger;-><init>(Landroid/os/Handler;)V
++
++    sput-object p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sReply:Landroid/os/Messenger;
++
++    :cond_1
++    monitor-exit v0
++    :try_end_1
++    .catchall {:try_start_1 .. :try_end_1} :catchall_0
++
++    :try_start_2
++    invoke-static {}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->enabled()Z
++
++    move-result p0
++
++    if-nez p0, :cond_2
++
++    return-void
++
++    :cond_2
++    invoke-static {}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->ensureBound()V
++
++    invoke-static {}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->warmup()V
++    :try_end_2
++    .catchall {:try_start_2 .. :try_end_2} :catchall_1
++
++    return-void
++
++    :catchall_0
++    move-exception p0
++
++    :try_start_3
++    monitor-exit v0
++    :try_end_3
++    .catchall {:try_start_3 .. :try_end_3} :catchall_0
++
++    :try_start_4
++    throw p0
++    :try_end_4
++    .catchall {:try_start_4 .. :try_end_4} :catchall_1
++
++    :catchall_1
++    move-exception p0
++
++    const-string v0, "RezossScamDetect"
++
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
++
++    move-result-object p0
++
++    new-instance v1, Ljava/lang/StringBuilder;
++
++    const-string v2, "onServiceCreate failed: "
++
++    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
++
++    return-void
++.end method
++
++.method public static onServiceDestroy()V
++    .locals 5
++
++    :try_start_0
++    sget-object v0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->LOCK:Ljava/lang/Object;
++
++    monitor-enter v0
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_2
++
++    :try_start_1
++    sget-boolean v1, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sBound:Z
++
++    if-eqz v1, :cond_0
++
++    sget-object v1, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sContext:Landroid/content/Context;
++    :try_end_1
++    .catchall {:try_start_1 .. :try_end_1} :catchall_1
++
++    if-eqz v1, :cond_0
++
++    :try_start_2
++    sget-object v2, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->CONNECTION:Landroid/content/ServiceConnection;
++
++    invoke-virtual {v1, v2}, Landroid/content/Context;->unbindService(Landroid/content/ServiceConnection;)V
++    :try_end_2
++    .catchall {:try_start_2 .. :try_end_2} :catchall_0
++
++    :catchall_0
++    :cond_0
++    const/4 v1, 0x0
++
++    :try_start_3
++    sput-boolean v1, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sBound:Z
++
++    const/4 v2, 0x0
++
++    sput-object v2, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sService:Landroid/os/Messenger;
++
++    new-instance v3, Ljava/util/concurrent/CountDownLatch;
++
++    const/4 v4, 0x1
++
++    invoke-direct {v3, v4}, Ljava/util/concurrent/CountDownLatch;-><init>(I)V
++
++    sput-object v3, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sConnected:Ljava/util/concurrent/CountDownLatch;
++
++    sput-boolean v1, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sWarmed:Z
++
++    sget-object v1, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sInFlight:Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;
++
++    const-string v3, "detector_destroyed"
++
++    invoke-static {v1, v2, v3}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->finish(Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;Ljava/lang/String;Ljava/lang/String;)V
++
++    sput-object v2, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sLastDone:Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;
++
++    monitor-exit v0
++
++    goto :goto_0
++
++    :catchall_1
++    move-exception v1
++
++    monitor-exit v0
++    :try_end_3
++    .catchall {:try_start_3 .. :try_end_3} :catchall_1
++
++    :try_start_4
++    throw v1
++    :try_end_4
++    .catchall {:try_start_4 .. :try_end_4} :catchall_2
++
++    :catchall_2
++    move-exception v0
++
++    const-string v1, "RezossScamDetect"
++
++    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
++
++    move-result-object v0
++
++    new-instance v2, Ljava/lang/StringBuilder;
++
++    const-string v3, "onServiceDestroy failed: "
++
++    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-static {v1, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
++
++    :goto_0
++    return-void
++.end method
++
++.method private static send(Ljava/lang/String;Z)Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;
++    .locals 10
++
++    const-string v0, "send failed: "
++
++    sget-object v1, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->LOCK:Ljava/lang/Object;
++
++    monitor-enter v1
++
++    :try_start_0
++    sget-object v2, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sService:Landroid/os/Messenger;
++
++    const/4 v3, 0x0
++
++    if-eqz v2, :cond_2
++
++    sget-object v2, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sReply:Landroid/os/Messenger;
++
++    if-eqz v2, :cond_2
++
++    sget-object v2, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sInFlight:Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;
++
++    if-eqz v2, :cond_0
++
++    goto :goto_1
++
++    :cond_0
++    new-instance v2, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;
++
++    invoke-direct {v2, p1}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;-><init>(Z)V
++
++    const/4 v4, 0x1
++
++    invoke-static {v3, v4}, Landroid/os/Message;->obtain(Landroid/os/Handler;I)Landroid/os/Message;
++
++    move-result-object v4
++
++    new-instance v5, Landroid/os/Bundle;
++
++    invoke-direct {v5}, Landroid/os/Bundle;-><init>()V
++
++    const-string v6, "task"
++
++    const-string v7, "scam"
++
++    invoke-virtual {v5, v6, v7}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
++
++    const-string v6, "warmup"
++
++    invoke-virtual {v5, v6, p1}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
++
++    const-string v6, "input"
++
++    invoke-virtual {v5, v6, p0}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
++
++    const-string p0, "deadline"
++
++    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
++
++    move-result-wide v6
++
++    if-eqz p1, :cond_1
++
++    const-wide/32 v8, 0xafc8
++
++    goto :goto_0
++
++    :cond_1
++    const-wide/16 v8, 0x1f40
++
++    :goto_0
++    add-long/2addr v6, v8
++
++    invoke-virtual {v5, p0, v6, v7}, Landroid/os/Bundle;->putLong(Ljava/lang/String;J)V
++
++    invoke-virtual {v4, v5}, Landroid/os/Message;->setData(Landroid/os/Bundle;)V
++
++    sget-object p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sReply:Landroid/os/Messenger;
++
++    iput-object p0, v4, Landroid/os/Message;->replyTo:Landroid/os/Messenger;
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_1
++
++    :try_start_1
++    sget-object p0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sService:Landroid/os/Messenger;
++
++    invoke-virtual {p0, v4}, Landroid/os/Messenger;->send(Landroid/os/Message;)V
++    :try_end_1
++    .catchall {:try_start_1 .. :try_end_1} :catchall_0
++
++    :try_start_2
++    sput-object v2, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sInFlight:Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;
++
++    monitor-exit v1
++
++    return-object v2
++
++    :catchall_0
++    move-exception p0
++
++    const-string p1, "RezossScamDetect"
++
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
++
++    move-result-object p0
++
++    new-instance v2, Ljava/lang/StringBuilder;
++
++    invoke-direct {v2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {p1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
++
++    monitor-exit v1
++
++    return-object v3
++
++    :cond_2
++    :goto_1
++    monitor-exit v1
++
++    return-object v3
++
++    :catchall_1
++    move-exception p0
++
++    monitor-exit v1
++    :try_end_2
++    .catchall {:try_start_2 .. :try_end_2} :catchall_1
++
++    throw p0
++.end method
++
++.method private static warmup()V
++    .locals 2
++
++    sget-object v0, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->LOCK:Ljava/lang/Object;
++
++    monitor-enter v0
++
++    :try_start_0
++    sget-boolean v1, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sWarmed:Z
++
++    if-nez v1, :cond_2
++
++    sget-object v1, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sService:Landroid/os/Messenger;
++
++    if-eqz v1, :cond_2
++
++    sget-object v1, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->sInFlight:Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;
++
++    if-eqz v1, :cond_0
++
++    goto :goto_0
++
++    :cond_0
++    monitor-exit v0
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    const-string v0, ""
++
++    const/4 v1, 0x1
++
++    invoke-static {v0, v1}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->send(Ljava/lang/String;Z)Lio/mesalabs/rezoss/scam/ScamDetectorBridge$Pending;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_1
++
++    const-string v0, "RezossScamDetect"
++
++    const-string v1, "warmup requested"
++
++    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
++    :cond_1
++    return-void
++
++    :cond_2
++    :goto_0
++    :try_start_1
++    monitor-exit v0
++
++    return-void
++
++    :catchall_0
++    move-exception v1
++
++    monitor-exit v0
++    :try_end_1
++    .catchall {:try_start_1 .. :try_end_1} :catchall_0
++
++    throw v1
++.end method
+diff --git a/smali/k2/b.smali b/smali/k2/b.smali
+index f34f8a4..dfee8a5 100644
+--- a/smali/k2/b.smali
++++ b/smali/k2/b.smali
+@@ -72,25 +72,7 @@
+ .method public final b(Ljava/lang/String;)Z
+     .locals 3
+ 
+-    new-instance v0, LO1/b;
+-
+-    const/4 v1, 0x3
+-
+-    invoke-direct {v0, v1, p0, p1}, LO1/b;-><init>(ILjava/lang/Object;Ljava/lang/String;)V
+-
+-    sget-object p0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+-
+-    const-string p1, "isScamCall"
+-
+-    const-wide/16 v1, 0x1
+-
+-    invoke-static {v0, p1, v1, v2, p0}, LH4/c;->e(Ljava/util/concurrent/Callable;Ljava/lang/String;JLjava/lang/Object;)Ljava/lang/Object;
+-
+-    move-result-object p0
+-
+-    check-cast p0, Ljava/lang/Boolean;
+-
+-    invoke-virtual {p0}, Ljava/lang/Boolean;->booleanValue()Z
++    invoke-static {p1}, Lio/mesalabs/rezoss/scam/ScamDetectorBridge;->isScam(Ljava/lang/String;)Z
+ 
+     move-result p0
+ 
+-- 
+2.43.0

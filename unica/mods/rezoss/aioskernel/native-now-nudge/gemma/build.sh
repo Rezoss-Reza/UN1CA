@@ -33,6 +33,10 @@ for BACKEND in gpu; do
     patch --fuzz=0 -p1 -d "$STAGE" -i "$HERE/0002-Use-Gemma-for-diagnostic-analysis.patch"
     patch --dry-run --fuzz=0 -p1 -d "$STAGE" -i "$HERE/0003-Add-Memory-context.patch"
     patch --fuzz=0 -p1 -d "$STAGE" -i "$HERE/0003-Add-Memory-context.patch"
+    patch --dry-run --fuzz=0 -p1 -d "$STAGE" -i "$HERE/0004-Add-local-scam-call-classification.patch"
+    patch --fuzz=0 -p1 -d "$STAGE" -i "$HERE/0004-Add-local-scam-call-classification.patch"
+    patch --dry-run --fuzz=0 -p1 -d "$STAGE" -i "$HERE/0005-Let-recall-wait-for-cold-Gemma-load.patch"
+    patch --fuzz=0 -p1 -d "$STAGE" -i "$HERE/0005-Let-recall-wait-for-cold-Gemma-load.patch"
     cp -a "$HERE/java/." "$STAGE/backend/java/"
     cat > "$STAGE/backend/java/io/mesalabs/rezoss/nudge/GemmaBuild.java" <<JAVA
 package io.mesalabs.rezoss.nudge;
@@ -44,6 +48,11 @@ path,backend=sys.argv[1:];ns='{http://schemas.android.com/apk/res/android}'
 ET.register_namespace('android',ns[1:-1]);tree=ET.parse(path);root=tree.getroot()
 root.set(ns+'versionCode','142801212');root.set(ns+'versionName','1.4.28')
 app=root.find('application');app.set(ns+'label','AIOS Gemma '+backend.upper())
+# Persistent priv-app: lmkd otherwise reclaims the cached process (and the loaded
+# engine) minutes after a request; GemmaRuntime unloads after its idle window.
+app.set(ns+'persistent','true')
+# Loads the engine on unlock / keeps it loaded (GemmaKeepWarm, switches in GemmaSetupActivity).
+app.set(ns+'name','io.mesalabs.rezoss.nudge.GemmaKeepWarm')
 ET.SubElement(app,'meta-data',{ns+'name':'unica.local_model_name',ns+'value':'Gemma 4 E2B GPU'})
 for lib in ['libOpenCL.so','libvndksupport.so']:
     ET.SubElement(app,'uses-native-library',{ns+'name':lib,ns+'required':'false'})

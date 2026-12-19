@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Test bridge: drives the user's own Gemini app (photo + prompt -> Veo video). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.mesalabs.rezoss.geminibridge"
+    android:versionCode="1"
+    android:versionName="0.1-test">
+
+    <uses-sdk android:minSdkVersion="34" android:targetSdkVersion="34" />
+
+    <!-- Only ROM-signed callers (the UN1CA video provider) may start Gemini jobs. -->
+    <permission
+        android:name="io.mesalabs.rezoss.permission.GEMINI_BRIDGE"
+        android:protectionLevel="signature" />
+
+    <!-- Enables its own accessibility driver (priv-app permission; pm grant for adb tests). -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+    <!-- Read the input photo and find the MP4 that Gemini's "Save video" writes. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+
+    <queries>
+        <package android:name="com.google.android.apps.bard" />
+        <package android:name="com.google.android.googlequicksearchbox" />
+    </queries>
+
+    <application
+        android:label="Gemini Video Bridge (test)"
+        android:allowBackup="false"
+        android:theme="@android:style/Theme.DeviceDefault.DayNight">
+
+        <activity
+            android:name=".BridgeActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- adb-only entry (shell holds DUMP): am start -n <pkg>/.AdbRun -\-es prompt ... -->
+        <activity-alias
+            android:name=".AdbRun"
+            android:targetActivity=".BridgeActivity"
+            android:exported="true"
+            android:permission="android.permission.DUMP" />
+
+        <service
+            android:name=".DriverService"
+            android:label="Gemini Video Bridge driver"
+            android:exported="true"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/gemini_bridge_a11y" />
+        </service>
+
+        <provider
+            android:name=".JobProvider"
+            android:authorities="io.mesalabs.rezoss.geminibridge.jobs"
+            android:exported="true"
+            android:permission="io.mesalabs.rezoss.permission.GEMINI_BRIDGE" />
+
+        <provider
+            android:name=".ImageProvider"
+            android:authorities="io.mesalabs.rezoss.geminibridge.images"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>

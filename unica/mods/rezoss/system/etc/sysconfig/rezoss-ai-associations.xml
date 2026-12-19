@@ -35,4 +35,7 @@
     <!-- Gallery Shorts fallback: the ROM framework hook in StoryService calls
          content://io.mesalabs.rezoss.qwen.shorts (caller UID and Samsung certificate checked). -->
     <allow-association target="io.mesalabs.rezoss.qwen" allowed="com.samsung.storyservice" />
+    <!-- Gen Video "Gemini app" fallback: qwen VideoProvider calls the bridge's
+         signature-protected job provider (content://io.mesalabs.rezoss.geminibridge.jobs). -->
+    <allow-association target="io.mesalabs.rezoss.qwen" allowed="io.mesalabs.rezoss.geminibridge" />
 </config>

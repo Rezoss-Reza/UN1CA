@@ -1,0 +1,143 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: @rezoss_reza <rezoss@local>
+Date: Sat, 19 Dec 2026 15:06:24 +0100
+Subject: [PATCH] Allow a cold Gemma start in the Now Nudge pipeline
+
+PccNudgeSettings.nudgeTimeoutPipelineMs (server policy, default 10 s) bounds
+the whole Now Nudge pipeline; a cold local Gemma load takes ~17 s, so the
+recall step could never finish. Keep the policy value but never less than 30 s.
+diff --git a/smali_classes12/com/samsung/android/app/deepsky/baseutil/pcc/PccNudgeSettings.smali b/smali_classes12/com/samsung/android/app/deepsky/baseutil/pcc/PccNudgeSettings.smali
+--- a/smali_classes12/com/samsung/android/app/deepsky/baseutil/pcc/PccNudgeSettings.smali
++++ b/smali_classes12/com/samsung/android/app/deepsky/baseutil/pcc/PccNudgeSettings.smali
+@@ -497,120 +497,129 @@
+ 
+     invoke-virtual {p0}, Lcom/samsung/android/smartsuggestions/service/policy/PolicyManager;->getPolicyListSync()Lcom/samsung/android/smartsuggestions/service/policy/Policylist;
+ 
+     move-result-object p0
+ 
+     invoke-virtual {p0}, Lcom/samsung/android/smartsuggestions/service/policy/Policylist;->getNudgeTimeoutPipeline()Ljava/lang/String;
+ 
+     move-result-object p0
+ 
+     const-string v2, "getNudgeTimeoutPipeline(...)"
+ 
+     invoke-static {p0, v2}, Lkotlin/jvm/internal/h;->p(Ljava/lang/Object;Ljava/lang/String;)V
+ 
+     invoke-static {p0}, Ljava/lang/Long;->parseLong(Ljava/lang/String;)J
+ 
+     move-result-wide v2
+ 
+     invoke-static {v2, v3}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+ 
+     move-result-object p0
+ 
+     invoke-static {p0}, Lkotlin/Result;->constructor-impl(Ljava/lang/Object;)Ljava/lang/Object;
+ 
+     move-result-object p0
+     :try_end_0
+     .catchall {:try_start_0 .. :try_end_0} :catchall_0
+ 
+     goto :goto_0
+ 
+     :catchall_0
+     move-exception p0
+ 
+     invoke-static {p0}, Lkotlin/ResultKt;->createFailure(Ljava/lang/Throwable;)Ljava/lang/Object;
+ 
+     move-result-object p0
+ 
+     invoke-static {p0}, Lkotlin/Result;->constructor-impl(Ljava/lang/Object;)Ljava/lang/Object;
+ 
+     move-result-object p0
+ 
+     :goto_0
+     invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+ 
+     move-result-object v0
+ 
+     invoke-static {p0}, Lkotlin/Result;->isFailure-impl(Ljava/lang/Object;)Z
+ 
+     move-result v1
+ 
+     if-eqz v1, :cond_1
+ 
+     move-object p0, v0
+ 
+     :cond_1
+     check-cast p0, Ljava/lang/Number;
+ 
+     invoke-virtual {p0}, Ljava/lang/Number;->longValue()J
+ 
+     move-result-wide v0
+ 
++    const-wide/16 v2, 0x7530
++
++    cmp-long p0, v0, v2
++
++    if-gez p0, :rezoss_pipeline_floor
++
++    move-wide v0, v2
++
++    :rezoss_pipeline_floor
+     return-wide v0
+ .end method
+ 
+ .method public final onSettingsPushed()V
+     .locals 4
+ 
+     invoke-virtual {p0}, Lcom/samsung/android/app/deepsky/baseutil/pcc/PccNudgeSettings;->isNowNudgeOn()Z
+ 
+     move-result v0
+ 
+     monitor-enter p0
+ 
+     :try_start_0
+     sget-object v1, Lcom/samsung/android/app/deepsky/baseutil/pcc/PccNudgeSettings;->nowNudgeOnAtLastPush:Ljava/lang/Boolean;
+ 
+     invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+ 
+     move-result-object v2
+ 
+     sput-object v2, Lcom/samsung/android/app/deepsky/baseutil/pcc/PccNudgeSettings;->nowNudgeOnAtLastPush:Ljava/lang/Boolean;
+ 
+     if-nez v0, :cond_0
+ 
+     sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+ 
+     invoke-static {v1, v0}, Lkotlin/jvm/internal/h;->l(Ljava/lang/Object;Ljava/lang/Object;)Z
+ 
+     move-result v0
+     :try_end_0
+     .catchall {:try_start_0 .. :try_end_0} :catchall_0
+ 
+     if-nez v0, :cond_0
+ 
+     const/4 v0, 0x1
+ 
+     goto :goto_0
+ 
+     :catchall_0
+     move-exception v0
+ 
+     goto :goto_2
+ 
+     :cond_0
+     const/4 v0, 0x0
+ 
+     :goto_0
+     monitor-exit p0
+ 
+     if-eqz v0, :cond_1
+ 
+     const-string p0, "PccNudgeSettings"
+ 
+     sget-object v0, Lcom/samsung/android/app/deepsky/baseutil/pcc/PccNudgeSettings;->nowNudgeOffListeners:Ljava/util/concurrent/CopyOnWriteArrayList;
+ 
+     invoke-virtual {v0}, Ljava/util/concurrent/CopyOnWriteArrayList;->size()I
+ 
+     move-result v1
+ 
+     new-instance v2, Ljava/lang/StringBuilder;
+ 
+-- 
+2.43.0

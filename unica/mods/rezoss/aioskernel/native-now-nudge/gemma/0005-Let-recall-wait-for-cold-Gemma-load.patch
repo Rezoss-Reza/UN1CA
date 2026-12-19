@@ -1,0 +1,20 @@
+From: @rezoss_reza <rezoss@local>
+Date: Sat, 19 Dec 2026 15:07:06 +0100
+Subject: [PATCH] Let Now Nudge recall wait for a cold Gemma load
+
+The recall cap was 8 s; a cold GPU load takes ~17 s. SSCO now waits 25 s and the
+Now Nudge pipeline floor is 30 s (native-now-nudge 0018).
+
+diff --git a/backend/java/io/mesalabs/rezoss/nudge/LocalInferenceService.java b/backend/java/io/mesalabs/rezoss/nudge/LocalInferenceService.java
+index d50755f..8fe2c31 100644
+--- a/backend/java/io/mesalabs/rezoss/nudge/LocalInferenceService.java
++++ b/backend/java/io/mesalabs/rezoss/nudge/LocalInferenceService.java
+@@ -19,7 +19,7 @@ public final class LocalInferenceService extends Service {
+     private final class Job implements Runnable,TextBackend.Control,IBinder.DeathRecipient {
+         final Messenger callback;final int uid;final String input;final boolean summary,recall,diagnostic,chat,memory,consent,scam,warmup;final String destination;final long deadline,submitted=SystemClock.elapsedRealtime();
+         volatile Process process;volatile String cancellation;volatile String requestId;volatile Thread thread;
+-        Job(Message m){callback=m.replyTo;uid=m.sendingUid;Bundle b=m.getData();input=b.getString("input","");summary=b.getBoolean("summary");recall="recall".equals(b.getString("task"));diagnostic="diagnostic".equals(b.getString("task"));chat="diagnostic_chat".equals(b.getString("task"));memory="memory".equals(b.getString("task"));scam=ScamContract.TASK.equals(b.getString("task"));warmup=scam&&b.getBoolean("warmup");consent=b.getBoolean("online_consent");destination=b.getString("destination","");deadline=Math.min(b.getLong("deadline",0),SystemClock.elapsedRealtime()+(scam?(warmup?ScamContract.WARMUP_DEADLINE_MS:ScamContract.MAX_DEADLINE_MS):memory?120000:recall?8000:45000));}
++        Job(Message m){callback=m.replyTo;uid=m.sendingUid;Bundle b=m.getData();input=b.getString("input","");summary=b.getBoolean("summary");recall="recall".equals(b.getString("task"));diagnostic="diagnostic".equals(b.getString("task"));chat="diagnostic_chat".equals(b.getString("task"));memory="memory".equals(b.getString("task"));scam=ScamContract.TASK.equals(b.getString("task"));warmup=scam&&b.getBoolean("warmup");consent=b.getBoolean("online_consent");destination=b.getString("destination","");deadline=Math.min(b.getLong("deadline",0),SystemClock.elapsedRealtime()+(scam?(warmup?ScamContract.WARMUP_DEADLINE_MS:ScamContract.MAX_DEADLINE_MS):memory?120000:recall?25000:45000));}
+         public boolean cancelled(){return cancellation!=null;}
+         public long deadline(){return deadline;}
+         public void process(Process p){process=p;if(p!=null&&cancelled())p.destroyForcibly();}
