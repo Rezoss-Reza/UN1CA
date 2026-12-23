@@ -1,0 +1,7 @@
+{"firmware": "S918BXXSAGZK4", "addresses": {
+ "pcm_data": "8533e0", "pcm_fname": "85376c", "pcm_dispatch": "85357c", "pcm_software": "853b28",
+ "mask": "64b780",
+ "queue_seq": "988860", "queue_frames": "988878", "queue_bytes": "982bf4",
+ "lhdc": "f3ec40", "delay": "f2eb78", "table48": "12e0f0",
+ "init_stock": "989a68", "reset_stock": "989514", "block_stock": "989ca4", "rate_stock": "3c308c",
+ "call_init": "9878f4", "call_reset": "987e2c", "call_block": "988124"}}

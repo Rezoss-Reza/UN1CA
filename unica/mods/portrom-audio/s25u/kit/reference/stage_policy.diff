@@ -1,0 +1,181 @@
+--- a/system/system/etc/stage_policy.conf
++++ b/system/system/etc/stage_policy.conf
+@@ -9,8 +9,7 @@
+                 format AUDIO_FORMAT_PCM_FLOAT
+                 channel AUDIO_CHANNEL_OUT_STEREO
+                 globalfx STAGE_EFFECT_VOLUME_MONITOR_SW|STAGE_EFFECT_VOLUME_MONITOR_HW
+-                prefx STAGE_EFFECT_NONE
+-                postfx STAGE_EFFECT_SOUNDBOOSTER
++                postfx STAGE_EFFECT_SOUNDBOOSTER|STAGE_EFFECT_SOUNDBOOSTER_EQ
+                 sub1 {
+                     streamtype AUDIO_STREAM_MUSIC
+                     prefx STAGE_EFFECT_DOLBY
+@@ -38,13 +37,16 @@
+                         trackflag AUDIO_TRACK_BYPASS_DOLBY
+                         prefx STAGE_EFFECT_NONE
+                     }
+-                    integ-pre STAGE_EFFECT_SOUNDALIVE_PLUS
+-                    integ-post STAGE_EFFECT_ADAPTSOUND|STAGE_EFFECT_SOUNDBOOSTER
++                    integ-pre STAGE_EFFECT_SOUNDBOOSTER|STAGE_EFFECT_SOUNDALIVE_PLUS
++                    integ-post STAGE_EFFECT_ADAPTSOUND|STAGE_EFFECT_SOUNDBOOSTER_EQ
++                }
++                voip {
++                    streamtype AUDIO_STREAM_VOICE_CALL
+                 }
+                 mono_tts {
+                     streamtype AUDIO_STREAM_ASSISTANT
+                     trackflag AUDIO_TRACK_LOOPBACK_TTS
+-                    postfx STAGE_EFFECT_SOUNDBOOSTER:lazy
++                    postfx STAGE_EFFECT_SOUNDBOOSTER:lazy|STAGE_EFFECT_SOUNDBOOSTER_EQ:lazy
+                     monomix MONO_MIXING_RIGHT_BIAS
+                 }
+             }
+@@ -97,7 +99,7 @@
+                 channel AUDIO_CHANNEL_OUT_STEREO
+                 globalfx STAGE_EFFECT_VOLUME_MONITOR_SW|STAGE_EFFECT_VOLUME_MONITOR_HW
+                 prefx STAGE_EFFECT_NONE
+-                postfx STAGE_EFFECT_SOUNDBOOSTER
++                postfx STAGE_EFFECT_SOUNDBOOSTER|STAGE_EFFECT_SOUNDBOOSTER_EQ
+                 sub1 {
+                     streamtype AUDIO_STREAM_MUSIC
+                     prefx STAGE_EFFECT_VOICE_BOOSTER:lazy|STAGE_EFFECT_DOLBY
+@@ -125,13 +127,16 @@
+                         trackflag AUDIO_TRACK_BYPASS_DOLBY
+                         prefx STAGE_EFFECT_NONE
+                     }
+-                    integ-pre STAGE_EFFECT_SOUNDALIVE_PLUS
+-                    integ-post STAGE_EFFECT_ADAPTSOUND|STAGE_EFFECT_SOUNDBOOSTER
++                    integ-pre STAGE_EFFECT_SOUNDBOOSTER|STAGE_EFFECT_SOUNDALIVE_PLUS
++                    integ-post STAGE_EFFECT_ADAPTSOUND|STAGE_EFFECT_SOUNDBOOSTER_EQ
++                }
++                voip {
++                    streamtype AUDIO_STREAM_VOICE_CALL
+                 }
+                 mono_tts {
+                     streamtype AUDIO_STREAM_ASSISTANT
+                     trackflag AUDIO_TRACK_LOOPBACK_TTS
+-                    postfx STAGE_EFFECT_SOUNDBOOSTER:lazy
++                    postfx STAGE_EFFECT_SOUNDBOOSTER:lazy|STAGE_EFFECT_SOUNDBOOSTER_EQ:lazy
+                     monomix MONO_MIXING_RIGHT_BIAS
+                 }
+             }
+@@ -182,12 +187,11 @@
+                 samplerate 48000
+                 format AUDIO_FORMAT_PCM_FLOAT
+                 channel AUDIO_CHANNEL_OUT_STEREO
+-                globalfx STAGE_EFFECT_SOUNDBOOSTER|STAGE_EFFECT_VOLUME_MONITOR_SW|STAGE_EFFECT_VOLUME_MONITOR_HW
+-                prefx STAGE_EFFECT_NONE
+-                postfx STAGE_EFFECT_NONE
+-                sub1 {
+-                    streamtype AUDIO_STREAM_MUSIC
+-                    prefx STAGE_EFFECT_DOLBY
++                globalfx STAGE_EFFECT_VOLUME_MONITOR_SW|STAGE_EFFECT_VOLUME_MONITOR_HW
++                postfx STAGE_EFFECT_SOUNDBOOSTER|STAGE_EFFECT_SOUNDBOOSTER_EQ
++                sub1 {
++                    streamtype AUDIO_STREAM_MUSIC
++                    prefx STAGE_EFFECT_VOICE_BOOSTER:lazy|STAGE_EFFECT_DOLBY
+                     game {
+                         usage AUDIO_USAGE_GAME
+                         prefx STAGE_EFFECT_DOLBY_GAME:lazy
+@@ -200,8 +204,11 @@
+                             prefx STAGE_EFFECT_DOLBY_GAME:lazy
+                         }
+                     }
+-                    integ-pre STAGE_EFFECT_SOUNDALIVE_PLUS
+-                    integ-post STAGE_EFFECT_ADAPTSOUND
++                    integ-pre STAGE_EFFECT_SOUNDBOOSTER|STAGE_EFFECT_SOUNDALIVE_PLUS
++                    integ-post STAGE_EFFECT_ADAPTSOUND|STAGE_EFFECT_SOUNDBOOSTER_EQ
++                }
++                voip {
++                    streamtype AUDIO_STREAM_VOICE_CALL
+                 }
+             }
+         }
+@@ -218,7 +225,8 @@
+                 samplerate 48000
+                 format AUDIO_FORMAT_PCM_FLOAT
+                 channel AUDIO_CHANNEL_OUT_STEREO
+-                globalfx STAGE_EFFECT_SOUNDBOOSTER|STAGE_EFFECT_VOLUME_MONITOR_SW|STAGE_EFFECT_VOLUME_MONITOR_HW
++                globalfx STAGE_EFFECT_VOLUME_MONITOR_SW|STAGE_EFFECT_VOLUME_MONITOR_HW
++                postfx STAGE_EFFECT_SOUNDBOOSTER|STAGE_EFFECT_SOUNDBOOSTER_EQ
+                 sub1 {
+                     streamtype AUDIO_STREAM_MUSIC
+                     prefx STAGE_EFFECT_VOICE_BOOSTER:lazy|STAGE_EFFECT_DOLBY
+@@ -234,8 +242,11 @@
+                             prefx STAGE_EFFECT_DOLBY_GAME:lazy
+                         }
+                     }
+-                    integ-pre STAGE_EFFECT_SOUNDALIVE_PLUS
+-                    integ-post STAGE_EFFECT_ADAPTSOUND
++                    integ-pre STAGE_EFFECT_SOUNDBOOSTER|STAGE_EFFECT_SOUNDALIVE_PLUS
++                    integ-post STAGE_EFFECT_ADAPTSOUND|STAGE_EFFECT_SOUNDBOOSTER_EQ
++                }
++                voip {
++                    streamtype AUDIO_STREAM_VOICE_CALL
+                 }
+             }
+         }
+@@ -388,6 +399,7 @@
+                 samplerate 48000
+                 format AUDIO_FORMAT_PCM_FLOAT
+                 channel AUDIO_CHANNEL_OUT_STEREO
++                postfx STAGE_EFFECT_SOUNDBOOSTER|STAGE_EFFECT_SOUNDBOOSTER_EQ
+                 sub1 {
+                     streamtype AUDIO_STREAM_MUSIC
+                     prefx STAGE_EFFECT_DOLBY
+@@ -399,6 +411,11 @@
+                             prefx STAGE_EFFECT_DOLBY_GAME
+                         }
+                     }
++                    integ-pre STAGE_EFFECT_SOUNDBOOSTER
++                    integ-post STAGE_EFFECT_SOUNDBOOSTER_EQ
++                }
++                voip {
++                    streamtype AUDIO_STREAM_VOICE_CALL
+                 }
+             }
+         }
+@@ -415,12 +432,10 @@
+                 samplerate 48000
+                 format AUDIO_FORMAT_PCM_FLOAT
+                 channel AUDIO_CHANNEL_OUT_STEREO
+-                prefx STAGE_EFFECT_NONE
+-                postfx STAGE_EFFECT_NONE
++                postfx STAGE_EFFECT_SOUNDBOOSTER|STAGE_EFFECT_SOUNDBOOSTER_EQ
+                 sub1 {
+                     streamtype AUDIO_STREAM_MUSIC
+                     prefx STAGE_EFFECT_DOLBY
+-                    postfx STAGE_EFFECT_NONE
+                     game {
+                         usage AUDIO_USAGE_GAME
+                         prefx STAGE_EFFECT_DOLBY_GAME
+@@ -429,6 +444,11 @@
+                             prefx STAGE_EFFECT_DOLBY_GAME
+                         }
+                     }
++                    integ-pre STAGE_EFFECT_SOUNDBOOSTER
++                    integ-post STAGE_EFFECT_SOUNDBOOSTER_EQ
++                }
++                voip {
++                    streamtype AUDIO_STREAM_VOICE_CALL
+                 }
+             }
+         }
+@@ -498,7 +518,7 @@
+                 postfx STAGE_EFFECT_NONE
+                 sub1 {
+                     streamtype AUDIO_STREAM_MUSIC
+-                    prefx STAGE_EFFECT_DOLBY
++                    prefx STAGE_EFFECT_VOICE_BOOSTER:lazy|STAGE_EFFECT_DOLBY
+                     game {
+                         usage AUDIO_USAGE_GAME
+                         prefx STAGE_EFFECT_DOLBY_GAME:lazy
+@@ -552,7 +572,7 @@
+                 channel AUDIO_CHANNEL_OUT_STEREO_HAPTIC_A
+                 globalfx STAGE_EFFECT_NONE
+                 prefx STAGE_EFFECT_NONE
+-                postfx STAGE_EFFECT_SOUNDBOOSTER
++                postfx STAGE_EFFECT_SOUNDBOOSTER|STAGE_EFFECT_SOUNDBOOSTER_EQ
+             }
+         }
+     }

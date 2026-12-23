@@ -147,17 +147,8 @@
 
     iget-object p1, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
 
-    const-string p0, "activity"
-
-    invoke-virtual {p1, p0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object p0
-
-    check-cast p0, Landroid/app/ActivityManager;
-
-    const-string p1, "com.sec.android.app.samsungapps"
-
-    invoke-virtual {p0, p1}, Landroid/app/ActivityManager;->forceStopPackage(Ljava/lang/String;)V
+    # Close every app in the S26 Ultra spoof list (S26SpoofAppsActivity) so it relaunches with the new state.
+    invoke-static {p1}, Lio/mesalabs/unica/spoof/ui/SpoofRestarter;->restartSelectedAsync(Landroid/content/Context;)V
 
     const/4 p0, 0x1
 

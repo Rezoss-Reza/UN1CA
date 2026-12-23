@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Compile-only stub; the real class ships in SecSettings.
+package com.android.settingslib.core;
+import android.content.Context;
+public abstract class AbstractPreferenceController {
+    protected final Context mContext;
+    public AbstractPreferenceController(Context context) { mContext = context; }
+}

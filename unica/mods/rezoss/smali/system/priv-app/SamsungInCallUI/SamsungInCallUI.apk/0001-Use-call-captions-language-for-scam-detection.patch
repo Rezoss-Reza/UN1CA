@@ -1,0 +1,46 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: @rezoss_reza <rezoss@local>
+Date: Sun, 20 Dec 2026 08:06:39 +0100
+Subject: [PATCH] Use the call captions language for scam detection
+
+The samsung_scam settings (na0.d, UsScamGuardSettings) intersect the CSC language list
+with hard-coded AI-version rollout lists (20261 en-US; 20263 en-IN fr-CA ja-JP hi-IN;
+20271 en-AU fr-FR en-GB de-DE es-MX) and fall back to the first CSC language when no
+transcript feature is on. Return the call captions language whenever it is set; the
+result only selects the on-device speech recognition locale.
+
+diff --git a/smali/na0.smali b/smali/na0.smali
+--- a/smali/na0.smali
++++ b/smali/na0.smali
+@@ -286,6 +286,29 @@
+ .method public final d()Ljava/lang/String;
+     .locals 7
+ 
++    iget-object v0, p0, Lna0;->a:Landroid/content/Context;
++
++    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v0
++
++    const-string v1, "call_transcript_language"
++
++    invoke-static {v0, v1}, Landroid/provider/Settings$System;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++
++    if-eqz v0, :rezoss_scam_lang_csc
++
++    invoke-virtual {v0}, Ljava/lang/String;->length()I
++
++    move-result v1
++
++    if-eqz v1, :rezoss_scam_lang_csc
++
++    return-object v0
++
++    :rezoss_scam_lang_csc
+     iget-object v0, p0, Lna0;->b:Lt76;
+ 
+     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+-- 
+2.43.0

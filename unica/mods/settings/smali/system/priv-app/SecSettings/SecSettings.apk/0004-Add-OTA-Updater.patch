@@ -1449,7 +1449,7 @@ new file mode 100644
 +
 +.field private static final KIND:Ljava/io/File;
 +
-+.field private static final MANUAL:Ljava/lang/String; = "This phone\'s data is encrypted, so OrangeFox may not be able to read the update from internal app storage. Automatic install is turned off.\n\nInstall it manually:\n1. Download the update here. A verified copy is saved to Download/UN1CA.\n2. Restart to OrangeFox (power off, then hold Volume Up + Power with USB connected to a PC).\n3. If OrangeFox can open internal storage: Install, then choose the ZIP in Download/UN1CA.\n   If it can\'t: copy the ZIP to a USB drive (OTG) and install from there, or use Advanced > ADB Sideload and run: adb sideload <file>.zip\n\nYour apps and data are kept."
++.field private static final MANUAL:Ljava/lang/String; = "This phone\'s data is encrypted, so Recovery may not be able to read the update from internal app storage. Automatic install is turned off.\n\nInstall it manually:\n1. Download the update here. A verified copy is saved to Download/UN1CA.\n2. Restart to Recovery (power off, then hold Volume Up + Power with USB connected to a PC).\n3. If Recovery can open internal storage: Install, then choose the ZIP in Download/UN1CA.\n   If it can\'t: copy the ZIP to a USB drive (OTG) and install from there, or use Advanced > ADB Sideload and run: adb sideload <file>.zip\n\nYour apps and data are kept."
 +
 +.field private static final REQUEST:Ljava/io/File;
 +
@@ -2994,7 +2994,7 @@ new file mode 100644
 +
 +    const-string v2, "Install manually"
 +
-+    const-string v3, "Data is encrypted: OrangeFox may not read the update from app storage. Install the copy in Download/UN1CA from OrangeFox or with adb sideload."
++    const-string v3, "Data is encrypted: Recovery may not read the update from app storage. Install the copy in Download/UN1CA from Recovery or with adb sideload."
 +
 +    move v4, v5
 +
@@ -3017,12 +3017,12 @@ new file mode 100644
 +    :cond_1d0
 +    if-eqz v13, :cond_1d5
 +
-+    const-string v1, "Restarts into OrangeFox to install the full ROM (data is kept)"
++    const-string v1, "Restarts into Recovery to install the full ROM (data is kept)"
 +
 +    goto :goto_1d7
 +
 +    :cond_1d5
-+    const-string v1, "Restarts into OrangeFox to install the verified update"
++    const-string v1, "Restarts into Recovery to install the verified update"
 +
 +    :goto_1d7
 +    move-object v3, v1
@@ -3379,7 +3379,7 @@ new file mode 100644
 +
 +    invoke-virtual {v0}, Ljava/io/File;->delete()Z
 +
-+    const-string v0, "Rebooting into OrangeFox\u2026"
++    const-string v0, "Rebooting into Recovery\u2026"
 +
 +    invoke-direct {p0, v0}, Lio/mesalabs/unica/ota/OtaActivity;->show(Ljava/lang/String;)V
 +
@@ -5725,7 +5725,7 @@ new file mode 100644
 +
 +    move-result-object v0
 +
-+    const-string v1, "This phone\'s data is encrypted, so OrangeFox may not be able to read the update from internal app storage. Automatic install is turned off.\n\nInstall it manually:\n1. Download the update here. A verified copy is saved to Download/UN1CA.\n2. Restart to OrangeFox (power off, then hold Volume Up + Power with USB connected to a PC).\n3. If OrangeFox can open internal storage: Install, then choose the ZIP in Download/UN1CA.\n   If it can\'t: copy the ZIP to a USB drive (OTG) and install from there, or use Advanced > ADB Sideload and run: adb sideload <file>.zip\n\nYour apps and data are kept."
++    const-string v1, "This phone\'s data is encrypted, so Recovery may not be able to read the update from internal app storage. Automatic install is turned off.\n\nInstall it manually:\n1. Download the update here. A verified copy is saved to Download/UN1CA.\n2. Restart to Recovery (power off, then hold Volume Up + Power with USB connected to a PC).\n3. If Recovery can open internal storage: Install, then choose the ZIP in Download/UN1CA.\n   If it can\'t: copy the ZIP to a USB drive (OTG) and install from there, or use Advanced > ADB Sideload and run: adb sideload <file>.zip\n\nYour apps and data are kept."
 +
 +    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 +
@@ -5864,7 +5864,7 @@ new file mode 100644
 +
 +    move-result-object v0
 +
-+    const-string v2, "The phone will restart into OrangeFox. Press Volume Down during its initial 5-second countdown to cancel."
++    const-string v2, "The phone will restart into Recovery. Press Volume Down during its initial 5-second countdown to cancel."
 +
 +    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +
@@ -10480,7 +10480,7 @@ new file mode 100644
 +    :try_start_209
 +    new-instance v0, Ljava/io/IOException;
 +
-+    const-string v1, "This full ROM predates in-Settings installation. Flash it manually in OrangeFox."
++    const-string v1, "This full ROM predates in-Settings installation. Flash it manually in Recovery."
 +
 +    invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 +

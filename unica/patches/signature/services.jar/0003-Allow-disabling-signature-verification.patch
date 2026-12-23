@@ -16,7 +16,9 @@ diff --git a/smali_classes2/com/android/server/pm/InstallPackageHelper.smali b/s
 index 9ad07e34..6d0d2db8 100644
 --- a/smali_classes2/com/android/server/pm/InstallPackageHelper.smali
 +++ b/smali_classes2/com/android/server/pm/InstallPackageHelper.smali
-@@ -8417,6 +8417,20 @@
+@@ -8599,10 +8599,24 @@
+ 
+     invoke-virtual {p1, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
  
      move-result p1
  
@@ -37,23 +39,29 @@ index 9ad07e34..6d0d2db8 100644
      if-eqz p1, :cond_1
  
      invoke-virtual {v3, v1, v2, p3}, Lcom/android/server/pm/KeySetManagerService;->shouldCheckUpgradeKeySetLocked(Lcom/android/server/pm/PackageSetting;Lcom/android/server/pm/SharedUserSetting;I)Z
-@@ -18749,6 +18763,16 @@
-     goto :goto_53
  
-     :cond_73
+     move-result p1
+@@ -19508,10 +19522,20 @@
+     if-eqz v10, :cond_75
+ 
+     goto :goto_55
+ 
+     :cond_75
 +    invoke-static {}, Lcom/android/server/pm/PackageManagerServiceUtils;->isUnicaSignatureVerificationDisabled()Z
 +
-+    move-result v0
++    move-result v10
 +
-+    if-eqz v0, :cond_unica_signature_prepare_check
++    if-eqz v10, :cond_unica_signature_prepare_check
 +
-+    goto :goto_53
++    goto :goto_55
 +
 +    :cond_unica_signature_prepare_check
 +
      new-instance v0, Lcom/android/server/pm/PrepareFailure;
  
      new-instance v1, Ljava/lang/StringBuilder;
+ 
+     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 diff --git a/smali_classes2/com/android/server/pm/KeySetManagerService.smali b/smali_classes2/com/android/server/pm/KeySetManagerService.smali
 index 12345678..23456789 100644
 --- a/smali_classes2/com/android/server/pm/KeySetManagerService.smali

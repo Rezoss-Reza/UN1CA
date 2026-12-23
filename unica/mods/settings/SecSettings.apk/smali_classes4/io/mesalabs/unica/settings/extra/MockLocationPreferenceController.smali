@@ -5,72 +5,109 @@
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;Ljava/lang/String;)V
-    .locals 0
+    .registers 3
 
+    .line 20
     invoke-direct {p0, p1, p2}, Lcom/android/settings/core/TogglePreferenceController;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 
+    .line 21
     return-void
 .end method
 
 
 # virtual methods
 .method public getAvailabilityStatus()I
-    .locals 0
+    .registers 2
 
-    const/4 p0, 0x0
+    .line 25
+    const/4 v0, 0x0
 
-    return p0
+    return v0
+.end method
+
+.method public getLaunchIntent()Landroid/content/Intent;
+    .registers 2
+
+    .line 48
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+.method public getStatusText()Ljava/lang/String;
+    .registers 2
+
+    .line 53
+    const/4 v0, 0x0
+
+    return-object v0
 .end method
 
 .method public isChecked()Z
-    .locals 2
+    .registers 2
 
-    iget-object p0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
+    .line 30
+    iget-object v0, p0, Lio/mesalabs/unica/settings/extra/MockLocationPreferenceController;->mContext:Landroid/content/Context;
 
-    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+    invoke-static {v0}, Lio/mesalabs/unica/settings/extra/MockLocationApps;->isEnabled(Landroid/content/Context;)Z
 
-    move-result-object p0
+    move-result v0
 
-    const-string v0, "unica_mock_location"
-
-    const/4 v1, 0x0
-
-    invoke-static {p0, v0, v1}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
-
-    move-result p0
-
-    if-nez p0, :cond_0
-
-    return v1
-
-    :cond_0
-    const/4 v1, 0x1
-
-    return v1
+    return v0
 .end method
 
 .method public isControllable()Z
-    .locals 0
+    .registers 2
 
-    const/4 p0, 0x1
+    .line 43
+    const/4 v0, 0x1
 
-    return p0
+    return v0
+.end method
+
+.method public needUserInteraction(Ljava/lang/Object;)Lcom/samsung/android/settings/cube/Controllable$ControllableType;
+    .registers 2
+
+    .line 58
+    sget-object p1, Lcom/samsung/android/settings/cube/Controllable$ControllableType;->NO_INTERACTION:Lcom/samsung/android/settings/cube/Controllable$ControllableType;
+
+    return-object p1
+.end method
+
+.method public runDefaultAction()Z
+    .registers 2
+
+    .line 63
+    const/4 v0, 0x0
+
+    return v0
 .end method
 
 .method public setChecked(Z)Z
-    .locals 1
+    .registers 4
 
-    iget-object p0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
+    .line 35
+    iget-object v0, p0, Lio/mesalabs/unica/settings/extra/MockLocationPreferenceController;->mContext:Landroid/content/Context;
 
-    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
-    move-result-object p0
+    move-result-object v0
 
-    const-string v0, "unica_mock_location"
+    .line 36
+    nop
 
-    invoke-static {p0, v0, p1}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+    .line 35
+    const-string v1, "unica_mock_location"
 
-    move-result p0
+    invoke-static {v0, v1, p1}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 
-    return p0
+    move-result p1
+
+    .line 37
+    iget-object v0, p0, Lio/mesalabs/unica/settings/extra/MockLocationPreferenceController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lio/mesalabs/unica/settings/extra/MockLocationApps;->applyAsync(Landroid/content/Context;)V
+
+    .line 38
+    return p1
 .end method

@@ -2,25 +2,41 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 SKIPUNZIP=1
 
-# Snapshot after paradigm's audio pack and the earlier S Pen/boot-sound mods.
-# Never replace the original media/audio tree at build time.
+# Native PortROM audio: PortROM V1.0.2 sounds, the S25 Ultra audio port and
+# speaker tuning stages 1-2 are written into the ROM images. There is no
+# Settings switch, init bind mount or persist property any more.
+# Runs after paradigm's audio import block (alphabetical module order).
 if [[ "$TARGET_CODENAME" == "dm3q" && "$TARGET_PLATFORM_SDK_VERSION" == "37" ]]; then
     PORTROM_STAGE="$(mktemp -d /tmp/unica-portrom-stage.XXXXXX)" || return 1
     REGISTER_TMP_CLEANUP "$PORTROM_STAGE"
-    python3 "$MODPATH/prepare.py" "$WORK_DIR" "$PORTROM_STAGE" \
+    python3 -B "$MODPATH/prepare.py" "$WORK_DIR" "$PORTROM_STAGE" "$SRC_DIR" \
         || { ABORT "PortROM audio preparation failed"; return 1; }
-    ADD_TO_WORK_DIR "$PORTROM_STAGE" "system" "system/etc/unica/portrom-audio" \
-        0 0 755 "u:object_r:system_file:s0" || return 1
+
+    while IFS= read -r _PORTROM_LINE; do
+        [ -n "$_PORTROM_LINE" ] && LOGW "PortROM audio: $_PORTROM_LINE"
+    done < "$PORTROM_STAGE/warnings.txt"
+
+    LOG "- Installing PortROM sounds by Lindir Music"
+    ADD_TO_WORK_DIR "$PORTROM_STAGE" "system" "system/media/audio" \
+        0 0 755 "u:object_r:system_file:s0" > /dev/null || return 1
     # Directory installs do not register newly created parent directories.
-    SET_METADATA "vendor" "etc/unica" 0 0 755 "u:object_r:vendor_file:s0" || return 1
-    ADD_TO_WORK_DIR "$PORTROM_STAGE" "vendor" "etc/unica/portrom-audio" \
-        0 0 755 "u:object_r:vendor_file:s0" || return 1
-    ADD_TO_WORK_DIR "$PORTROM_STAGE" "system" "system/etc/selinux/plat_sepolicy.cil" \
-        0 0 644 "u:object_r:system_file:s0" || return 1
-    ADD_TO_WORK_DIR "$PORTROM_STAGE" "system" "system/etc/selinux/plat_sepolicy_and_mapping.sha256" \
-        0 0 644 "u:object_r:system_file:s0" || return 1
-    ADD_TO_WORK_DIR "$PORTROM_STAGE" "system" "system/etc/init/unica_portrom_audio.rc" \
-        0 0 644 "u:object_r:system_file:s0" || return 1
-    LOG "- PortROM staging at $PORTROM_STAGE (removed after mods; UNICA_KEEP_TMP=true keeps it)"
-    unset PORTROM_STAGE
+    SET_METADATA "system" "system/etc/unica" 0 0 755 "u:object_r:system_file:s0" > /dev/null || return 1
+    ADD_TO_WORK_DIR "$PORTROM_STAGE" "system" "system/etc/unica/portrom-audio" \
+        0 0 755 "u:object_r:system_file:s0" > /dev/null || return 1
+
+    while IFS=$'\t' read -r _P _F _U _G _M _L; do
+        ADD_TO_WORK_DIR "$PORTROM_STAGE" "$_P" "$_F" "$_U" "$_G" "$_M" "$_L" || return 1
+    done < "$PORTROM_STAGE/install.tsv"
+
+    # Old S26U providers replaced by the S25 Ultra port (exact copies only).
+    while IFS=$'\t' read -r _P _F; do
+        DELETE_FROM_WORK_DIR "$_P" "$_F" || return 1
+    done < "$PORTROM_STAGE/remove.tsv"
+
+    python3 -B "$MODPATH/prepare.py" --verify "$WORK_DIR" "$PORTROM_STAGE" \
+        || { ABORT "PortROM audio verification failed"; return 1; }
+
+    # Dirty flashes from the old switchable build: the selections are inert
+    # now, nothing reads them.
+    unset _PORTROM_LINE _P _F _U _G _M _L PORTROM_STAGE
 fi

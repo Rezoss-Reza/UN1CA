@@ -17,6 +17,17 @@ SMALI_PATCH "system" "system/framework/framework.jar" \
     'invoke-virtual {p0, p3}, Landroid/app/Application;->attach(Landroid/content/Context;)V' \
     '    invoke-virtual {p0, p3}, Landroid/app/Application;->attach(Landroid/content/Context;)V\n\n    invoke-static {p3}, Lio/mesalabs/unica/SamsungPropsHooks;->init(Landroid/content/Context;)V' \
     > /dev/null
+# Galaxy Store S26U spoof: One UI 9.5 for SystemProperties.getInt (ro.build.version.oneui/sep).
+# Register-free so it does not depend on the pif mod raising getInt's .locals.
+if ! grep -q "onSystemPropertiesGetIntKey" \
+    "$APKTOOL_DIR/system/framework/framework.jar/smali_classes3/android/os/SystemProperties.smali" 2> /dev/null; then
+    SMALI_PATCH "system" "system/framework/framework.jar" \
+        "smali_classes3/android/os/SystemProperties.smali" "replace" \
+        'getInt(Ljava/lang/String;I)I' \
+        'invoke-static {p0, p1}, Landroid/os/SystemProperties;->native_get_int(Ljava/lang/String;I)I' \
+        '    invoke-static {p0, p1}, Lio/mesalabs/unica/SamsungPropsHooks;->onSystemPropertiesGetIntDefault(Ljava/lang/String;I)I\n\n    move-result p1\n\n    invoke-static {p0}, Lio/mesalabs/unica/SamsungPropsHooks;->onSystemPropertiesGetIntKey(Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object p0\n\n    invoke-static {p0, p1}, Landroid/os/SystemProperties;->native_get_int(Ljava/lang/String;I)I' \
+        > /dev/null
+fi
 
 DECODE_APK "system" "system/priv-app/SecSettings/SecSettings.apk"
 

@@ -7,7 +7,14 @@ consent and native content generation. Do not raise the global AI version.
 
 --- a/smali_classes3/com/samsung/android/smartsuggestions/featureconfig/rune/Rune.smali
 +++ b/smali_classes3/com/samsung/android/smartsuggestions/featureconfig/rune/Rune.smali
-@@ -8485,6 +8485,9 @@
+@@ -8865,20 +8865,23 @@
+ 
+ .method private static final SUPPORT_SPOTIFY_CUSTOM_CARD_delegate$lambda$0()Z
+     .locals 1
+ 
+     sget-object v0, Lcom/samsung/android/smartsuggestions/featureconfig/rune/Rune;->INSTANCE:Lcom/samsung/android/smartsuggestions/featureconfig/rune/Rune;
+ 
+     invoke-virtual {v0}, Lcom/samsung/android/smartsuggestions/featureconfig/rune/Rune;->getCOMMON_CONFIG_AI_VERSION_FOR_20271_GT_EQ()Z
  
      move-result v0
  
@@ -17,13 +24,34 @@ consent and native content generation. Do not raise the global AI version.
      if-eqz v0, :cond_0
  
      invoke-static {}, Lcom/samsung/android/smartsuggestions/featureconfig/rune/Rune;->isChineseModel()Z
-@@ -8898,6 +8901,9 @@
+ 
+     move-result v0
+ 
+     if-nez v0, :cond_0
+ 
+     const/4 v0, 0x1
+ 
+@@ -9311,20 +9314,23 @@
+ 
+ .method private static final SUPPORT_TABOOLA_NEWS_CARD_delegate$lambda$0()Z
+     .locals 1
+ 
+     sget-object v0, Lcom/samsung/android/smartsuggestions/featureconfig/rune/Rune;->INSTANCE:Lcom/samsung/android/smartsuggestions/featureconfig/rune/Rune;
+ 
      invoke-virtual {v0}, Lcom/samsung/android/smartsuggestions/featureconfig/rune/Rune;->getCOMMON_CONFIG_AI_VERSION_FOR_20271_GT_EQ()Z
  
      move-result v0
-+
+ 
 +    # Enable this shipped content provider on the 20263 compatibility base.
 +    const/4 v0, 0x1
- 
++
      if-eqz v0, :cond_0
+ 
+     invoke-static {}, Lcom/samsung/android/smartsuggestions/featureconfig/rune/Rune;->isChineseModel()Z
+ 
+     move-result v0
+ 
+     if-nez v0, :cond_0
+ 
+     const/4 v0, 0x1
  

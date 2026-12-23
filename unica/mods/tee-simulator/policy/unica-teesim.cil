@@ -86,6 +86,11 @@
 (allow unica_teesim activity_service (service_manager (find)))
 (allow unica_teesim package_service (service_manager (find)))
 (allow unica_teesim user_service (service_manager (find)))
+; Harvester reads the IMEI for ID attestation via IPhoneSubInfo (iphonesubinfo, com.android.phone).
+(allow unica_teesim radio_service (service_manager (find)))
+(allow unica_teesim radio (binder (call transfer)))
+(allow radio unica_teesim (binder (transfer)))
+(allow unica_teesim radio (fd (use)))
 (allow unica_teesim system_data_root_file (dir (search)))
 (allow unica_teesim system_data_file (dir (search read open getattr watch)))
 (allow unica_teesim system_userdir_file (dir (search read open getattr watch)))

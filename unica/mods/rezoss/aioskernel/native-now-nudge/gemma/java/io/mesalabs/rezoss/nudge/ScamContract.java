@@ -22,7 +22,7 @@ final class ScamContract {
         String text = transcript == null ? "" : transcript.replace('\u0000', ' ').trim();
         if (text.length() > MAX_INPUT_CHARS) text = text.substring(text.length() - MAX_INPUT_CHARS);
         return "You detect phone scams. Below is an automatic speech-to-text transcript of an ongoing phone call. "
-                + "It may contain recognition errors and may be in English, French or Indonesian.\n"
+                + "It may contain recognition errors and may be in any language; judge the meaning, not the language.\n"
                 + "Answer SCAM only if the caller is clearly attempting fraud, for example: impersonating a bank, police, "
                 + "court, tax office, government agency, courier or technical support; demanding urgent payment by gift card, "
                 + "crypto, wire or bank transfer; asking for a one-time code (OTP), PIN, password, card number or account login; "

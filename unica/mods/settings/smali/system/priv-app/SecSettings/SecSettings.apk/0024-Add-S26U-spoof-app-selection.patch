@@ -1,0 +1,4330 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: UN1CA <unica@local>
+Subject: [PATCH] Add searchable S26 Ultra spoof app selection
+
+Generated from settings/s26spoof/java.
+
+diff --git a/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$0.smali b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$0.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$0.smali
+@@ -0,0 +1,44 @@
++.class public final synthetic Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$0;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;"
++    method = "lambda$resetDefaults$1"
++    proto = "()V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)V
++    .registers 2
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$0;->f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()V
++    .registers 2
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$0;->f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    invoke-virtual {v0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->lambda$resetDefaults$1$io-mesalabs-unica-spoof-ui-S26SpoofAppsActivity()V
++
++    return-void
++.end method
+diff --git a/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$1.smali b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$1.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$1.smali
+@@ -0,0 +1,55 @@
++.class Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$1;
++.super Landroid/database/ContentObserver;
++.source "S26SpoofAppsActivity.java"
++
++
++# annotations
++.annotation system Ldalvik/annotation/EnclosingClass;
++    value = Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++.end annotation
++
++.annotation system Ldalvik/annotation/InnerClass;
++    accessFlags = 0x0
++    name = null
++.end annotation
++
++
++# instance fields
++.field final synthetic this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++
++# direct methods
++.method constructor <init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;Landroid/os/Handler;)V
++    .registers 3
++    .annotation system Ldalvik/annotation/MethodParameters;
++        accessFlags = {
++            0x8010,
++            0x0
++        }
++        names = {
++            null,
++            null
++        }
++    .end annotation
++
++    .line 32
++    iput-object p1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$1;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    invoke-direct {p0, p2}, Landroid/database/ContentObserver;-><init>(Landroid/os/Handler;)V
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public onChange(Z)V
++    .registers 2
++
++    .line 33
++    iget-object p1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$1;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    # invokes: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->refresh()V
++    invoke-static {p1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$000(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)V
++
++    return-void
++.end method
+diff --git a/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$10.smali b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$10.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$10.smali
+@@ -0,0 +1,50 @@
++.class public final synthetic Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$10;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;"
++    method = "lambda$resetDefaults$0"
++    proto = "(Ljava/util/Set;)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++.field public final synthetic f$1:Ljava/util/Set;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;Ljava/util/Set;)V
++    .registers 3
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$10;->f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    iput-object p2, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$10;->f$1:Ljava/util/Set;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()V
++    .registers 3
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$10;->f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    iget-object v1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$10;->f$1:Ljava/util/Set;
++
++    invoke-virtual {v0, v1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->lambda$resetDefaults$0$io-mesalabs-unica-spoof-ui-S26SpoofAppsActivity(Ljava/util/Set;)V
++
++    return-void
++.end method
+diff --git a/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$11.smali b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$11.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$11.smali
+@@ -0,0 +1,56 @@
++.class public final synthetic Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$11;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;"
++    method = "lambda$loadApps$0"
++    proto = "(Ljava/util/Set;I)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++.field public final synthetic f$1:Ljava/util/Set;
++
++.field public final synthetic f$2:I
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;Ljava/util/Set;I)V
++    .registers 4
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$11;->f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    iput-object p2, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$11;->f$1:Ljava/util/Set;
++
++    iput p3, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$11;->f$2:I
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()V
++    .registers 4
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$11;->f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    iget-object v1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$11;->f$1:Ljava/util/Set;
++
++    iget v2, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$11;->f$2:I
++
++    invoke-virtual {v0, v1, v2}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->lambda$loadApps$0$io-mesalabs-unica-spoof-ui-S26SpoofAppsActivity(Ljava/util/Set;I)V
++
++    return-void
++.end method
+diff --git a/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$12.smali b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$12.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$12.smali
+@@ -0,0 +1,56 @@
++.class public final synthetic Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$12;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;"
++    method = "lambda$choose$1"
++    proto = "(Ljava/lang/String;Ljava/lang/String;)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++.field public final synthetic f$1:Ljava/lang/String;
++
++.field public final synthetic f$2:Ljava/lang/String;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;Ljava/lang/String;Ljava/lang/String;)V
++    .registers 4
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$12;->f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    iput-object p2, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$12;->f$1:Ljava/lang/String;
++
++    iput-object p3, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$12;->f$2:Ljava/lang/String;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()V
++    .registers 4
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$12;->f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    iget-object v1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$12;->f$1:Ljava/lang/String;
++
++    iget-object v2, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$12;->f$2:Ljava/lang/String;
++
++    invoke-virtual {v0, v1, v2}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->lambda$choose$1$io-mesalabs-unica-spoof-ui-S26SpoofAppsActivity(Ljava/lang/String;Ljava/lang/String;)V
++
++    return-void
++.end method
+diff --git a/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$2.smali b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$2.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$2.smali
+@@ -0,0 +1,53 @@
++.class Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$2;
++.super Landroid/content/BroadcastReceiver;
++.source "S26SpoofAppsActivity.java"
++
++
++# annotations
++.annotation system Ldalvik/annotation/EnclosingClass;
++    value = Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++.end annotation
++
++.annotation system Ldalvik/annotation/InnerClass;
++    accessFlags = 0x0
++    name = null
++.end annotation
++
++
++# instance fields
++.field final synthetic this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++
++# direct methods
++.method constructor <init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)V
++    .registers 2
++    .annotation system Ldalvik/annotation/MethodParameters;
++        accessFlags = {
++            0x8010
++        }
++        names = {
++            null
++        }
++    .end annotation
++
++    .line 35
++    iput-object p1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$2;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    invoke-direct {p0}, Landroid/content/BroadcastReceiver;-><init>()V
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
++    .registers 3
++
++    .line 36
++    iget-object p1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$2;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    # invokes: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->loadApps()V
++    invoke-static {p1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$100(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)V
++
++    return-void
++.end method
+diff --git a/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$3.smali b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$3.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$3.smali
+@@ -0,0 +1,70 @@
++.class Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$3;
++.super Ljava/lang/Object;
++.source "S26SpoofAppsActivity.java"
++
++# interfaces
++.implements Landroid/text/TextWatcher;
++
++
++# annotations
++.annotation system Ldalvik/annotation/EnclosingMethod;
++    value = Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->onCreate(Landroid/os/Bundle;)V
++.end annotation
++
++.annotation system Ldalvik/annotation/InnerClass;
++    accessFlags = 0x0
++    name = null
++.end annotation
++
++
++# instance fields
++.field final synthetic this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++
++# direct methods
++.method constructor <init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)V
++    .registers 2
++    .annotation system Ldalvik/annotation/MethodParameters;
++        accessFlags = {
++            0x8010
++        }
++        names = {
++            null
++        }
++    .end annotation
++
++    .line 99
++    iput-object p1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$3;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public afterTextChanged(Landroid/text/Editable;)V
++    .registers 2
++
++    .line 102
++    return-void
++.end method
++
++.method public beforeTextChanged(Ljava/lang/CharSequence;III)V
++    .registers 5
++
++    .line 100
++    return-void
++.end method
++
++.method public onTextChanged(Ljava/lang/CharSequence;III)V
++    .registers 5
++
++    .line 101
++    iget-object p1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$3;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    # invokes: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->filter()V
++    invoke-static {p1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$300(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)V
++
++    return-void
++.end method
+diff --git a/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$4.smali b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$4.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$4.smali
+@@ -0,0 +1,46 @@
++.class public final synthetic Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$4;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Landroid/view/View$OnApplyWindowInsetsListener;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;"
++    method = "lambda$onCreate$0"
++    proto = "(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)V
++    .registers 2
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$4;->f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final onApplyWindowInsets(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
++    .registers 4
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$4;->f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    invoke-virtual {v0, p1, p2}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->lambda$onCreate$0$io-mesalabs-unica-spoof-ui-S26SpoofAppsActivity(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
++
++    move-result-object p1
++
++    return-object p1
++.end method
+diff --git a/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$5.smali b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$5.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$5.smali
+@@ -0,0 +1,44 @@
++.class public final synthetic Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$5;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Landroid/view/View$OnClickListener;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;"
++    method = "lambda$onCreate$1"
++    proto = "(Landroid/view/View;)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)V
++    .registers 2
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$5;->f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final onClick(Landroid/view/View;)V
++    .registers 3
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$5;->f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    invoke-virtual {v0, p1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->lambda$onCreate$1$io-mesalabs-unica-spoof-ui-S26SpoofAppsActivity(Landroid/view/View;)V
++
++    return-void
++.end method
+diff --git a/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$6.smali b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$6.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$6.smali
+@@ -0,0 +1,44 @@
++.class public final synthetic Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$6;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Landroid/view/View$OnClickListener;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;"
++    method = "lambda$onCreate$2"
++    proto = "(Landroid/view/View;)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)V
++    .registers 2
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$6;->f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final onClick(Landroid/view/View;)V
++    .registers 3
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$6;->f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    invoke-virtual {v0, p1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->lambda$onCreate$2$io-mesalabs-unica-spoof-ui-S26SpoofAppsActivity(Landroid/view/View;)V
++
++    return-void
++.end method
+diff --git a/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$7.smali b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$7.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$7.smali
+@@ -0,0 +1,56 @@
++.class public final synthetic Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$7;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Ljava/util/Comparator;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;"
++    method = "lambda$loadApps$1"
++    proto = "(Ljava/util/Set;Ljava/text/Collator;Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;)I"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Ljava/util/Set;
++
++.field public final synthetic f$1:Ljava/text/Collator;
++
++
++# direct methods
++.method public synthetic constructor <init>(Ljava/util/Set;Ljava/text/Collator;)V
++    .registers 3
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$7;->f$0:Ljava/util/Set;
++
++    iput-object p2, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$7;->f$1:Ljava/text/Collator;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final compare(Ljava/lang/Object;Ljava/lang/Object;)I
++    .registers 5
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$7;->f$0:Ljava/util/Set;
++
++    iget-object v1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$7;->f$1:Ljava/text/Collator;
++
++    check-cast p1, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;
++
++    check-cast p2, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;
++
++    invoke-static {v0, v1, p1, p2}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->lambda$loadApps$1(Ljava/util/Set;Ljava/text/Collator;Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;)I
++
++    move-result p1
++
++    return p1
++.end method
+diff --git a/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$8.smali b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$8.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$8.smali
+@@ -0,0 +1,62 @@
++.class public final synthetic Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$8;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;"
++    method = "lambda$loadApps$2"
++    proto = "(ILjava/lang/String;Ljava/util/List;)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++.field public final synthetic f$1:I
++
++.field public final synthetic f$2:Ljava/lang/String;
++
++.field public final synthetic f$3:Ljava/util/List;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;ILjava/lang/String;Ljava/util/List;)V
++    .registers 5
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$8;->f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    iput p2, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$8;->f$1:I
++
++    iput-object p3, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$8;->f$2:Ljava/lang/String;
++
++    iput-object p4, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$8;->f$3:Ljava/util/List;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()V
++    .registers 5
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$8;->f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    iget v1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$8;->f$1:I
++
++    iget-object v2, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$8;->f$2:Ljava/lang/String;
++
++    iget-object v3, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$8;->f$3:Ljava/util/List;
++
++    invoke-virtual {v0, v1, v2, v3}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->lambda$loadApps$2$io-mesalabs-unica-spoof-ui-S26SpoofAppsActivity(ILjava/lang/String;Ljava/util/List;)V
++
++    return-void
++.end method
+diff --git a/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$9.smali b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$9.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$9.smali
+@@ -0,0 +1,50 @@
++.class public final synthetic Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$9;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;"
++    method = "lambda$choose$0"
++    proto = "(Ljava/lang/String;)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++.field public final synthetic f$1:Ljava/lang/String;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;Ljava/lang/String;)V
++    .registers 3
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$9;->f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    iput-object p2, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$9;->f$1:Ljava/lang/String;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()V
++    .registers 3
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$9;->f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    iget-object v1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$9;->f$1:Ljava/lang/String;
++
++    invoke-virtual {v0, v1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->lambda$choose$0$io-mesalabs-unica-spoof-ui-S26SpoofAppsActivity(Ljava/lang/String;)V
++
++    return-void
++.end method
+diff --git a/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App.smali b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App.smali
+@@ -0,0 +1,72 @@
++.class final Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;
++.super Ljava/lang/Object;
++.source "S26SpoofAppsActivity.java"
++
++
++# annotations
++.annotation system Ldalvik/annotation/EnclosingClass;
++    value = Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++.end annotation
++
++.annotation system Ldalvik/annotation/InnerClass;
++    accessFlags = 0x1a
++    name = "App"
++.end annotation
++
++
++# instance fields
++.field final info:Landroid/content/pm/ApplicationInfo;
++
++.field final label:Ljava/lang/String;
++
++.field final query:Ljava/lang/String;
++
++
++# direct methods
++.method constructor <init>(Landroid/content/pm/ApplicationInfo;Ljava/lang/String;)V
++    .registers 4
++
++    .line 41
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    .line 42
++    iput-object p1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;->info:Landroid/content/pm/ApplicationInfo;
++
++    iput-object p2, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;->label:Ljava/lang/String;
++
++    .line 43
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p2
++
++    const-string v0, " "
++
++    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p2
++
++    iget-object p1, p1, Landroid/content/pm/ApplicationInfo;->packageName:Ljava/lang/String;
++
++    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p1
++
++    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p1
++
++    sget-object p2, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
++
++    invoke-virtual {p1, p2}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
++
++    move-result-object p1
++
++    iput-object p1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;->query:Ljava/lang/String;
++
++    .line 44
++    return-void
++.end method
+diff --git a/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows$0.smali b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows$0.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows$0.smali
+@@ -0,0 +1,50 @@
++.class public final synthetic Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows$0;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Landroid/widget/CompoundButton$OnCheckedChangeListener;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;"
++    method = "lambda$getView$0"
++    proto = "(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;Landroid/widget/CompoundButton;Z)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;
++
++.field public final synthetic f$1:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;)V
++    .registers 3
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows$0;->f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;
++
++    iput-object p2, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows$0;->f$1:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final onCheckedChanged(Landroid/widget/CompoundButton;Z)V
++    .registers 5
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows$0;->f$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;
++
++    iget-object v1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows$0;->f$1:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;
++
++    invoke-virtual {v0, v1, p1, p2}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->lambda$getView$0$io-mesalabs-unica-spoof-ui-S26SpoofAppsActivity$Rows(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;Landroid/widget/CompoundButton;Z)V
++
++    return-void
++.end method
+diff --git a/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows$1.smali b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows$1.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows$1.smali
+@@ -0,0 +1,44 @@
++.class public final synthetic Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows$1;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Landroid/view/View$OnClickListener;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;"
++    method = "lambda$getView$1"
++    proto = "(Landroid/widget/CheckBox;Landroid/view/View;)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Landroid/widget/CheckBox;
++
++
++# direct methods
++.method public synthetic constructor <init>(Landroid/widget/CheckBox;)V
++    .registers 2
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows$1;->f$0:Landroid/widget/CheckBox;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final onClick(Landroid/view/View;)V
++    .registers 3
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows$1;->f$0:Landroid/widget/CheckBox;
++
++    invoke-static {v0, p1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->lambda$getView$1(Landroid/widget/CheckBox;Landroid/view/View;)V
++
++    return-void
++.end method
+diff --git a/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows.smali b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows.smali
+@@ -0,0 +1,614 @@
++.class final Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;
++.super Landroid/widget/BaseAdapter;
++.source "S26SpoofAppsActivity.java"
++
++
++# annotations
++.annotation system Ldalvik/annotation/EnclosingClass;
++    value = Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++.end annotation
++
++.annotation system Ldalvik/annotation/InnerClass;
++    accessFlags = 0x12
++    name = "Rows"
++.end annotation
++
++
++# instance fields
++.field final synthetic this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++
++# direct methods
++.method private constructor <init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)V
++    .registers 2
++    .annotation system Ldalvik/annotation/MethodParameters;
++        accessFlags = {
++            0x1010
++        }
++        names = {
++            null
++        }
++    .end annotation
++
++    .line 226
++    iput-object p1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    invoke-direct {p0}, Landroid/widget/BaseAdapter;-><init>()V
++
++    return-void
++.end method
++
++.method synthetic constructor <init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$1;)V
++    .registers 3
++
++    .line 226
++    invoke-direct {p0, p1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;-><init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)V
++
++    return-void
++.end method
++
++.method static synthetic lambda$getView$1(Landroid/widget/CheckBox;Landroid/view/View;)V
++    .registers 2
++
++    .line 253
++    invoke-virtual {p0}, Landroid/widget/CheckBox;->isEnabled()Z
++
++    move-result p1
++
++    if-eqz p1, :cond_9
++
++    invoke-virtual {p0}, Landroid/widget/CheckBox;->performClick()Z
++
++    :cond_9
++    return-void
++.end method
++
++
++# virtual methods
++.method public getCount()I
++    .registers 2
++
++    .line 227
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    # getter for: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->visible:Ljava/util/List;
++    invoke-static {v0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$400(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)Ljava/util/List;
++
++    move-result-object v0
++
++    invoke-interface {v0}, Ljava/util/List;->size()I
++
++    move-result v0
++
++    return v0
++.end method
++
++.method public getItem(I)Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;
++    .registers 3
++
++    .line 228
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    # getter for: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->visible:Ljava/util/List;
++    invoke-static {v0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$400(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)Ljava/util/List;
++
++    move-result-object v0
++
++    invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
++
++    move-result-object p1
++
++    check-cast p1, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;
++
++    return-object p1
++.end method
++
++.method public bridge synthetic getItem(I)Ljava/lang/Object;
++    .registers 2
++    .annotation system Ldalvik/annotation/MethodParameters;
++        accessFlags = {
++            0x1000
++        }
++        names = {
++            null
++        }
++    .end annotation
++
++    .line 226
++    invoke-virtual {p0, p1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->getItem(I)Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;
++
++    move-result-object p1
++
++    return-object p1
++.end method
++
++.method public getItemId(I)J
++    .registers 4
++
++    .line 229
++    int-to-long v0, p1
++
++    return-wide v0
++.end method
++
++.method public getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;
++    .registers 10
++
++    .line 231
++    invoke-virtual {p0, p1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->getItem(I)Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;
++
++    move-result-object p1
++
++    .line 232
++    new-instance p2, Landroid/widget/LinearLayout;
++
++    iget-object p3, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    invoke-direct {p2, p3}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
++
++    const/16 p3, 0x10
++
++    invoke-virtual {p2, p3}, Landroid/widget/LinearLayout;->setGravity(I)V
++
++    .line 233
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    const/16 v1, 0x50
++
++    # invokes: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++    invoke-static {v0, v1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$500(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;I)I
++
++    move-result v0
++
++    invoke-virtual {p2, v0}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
++
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    # invokes: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++    invoke-static {v0, p3}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$500(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;I)I
++
++    move-result p3
++
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    const/16 v1, 0xc
++
++    # invokes: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++    invoke-static {v0, v1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$500(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;I)I
++
++    move-result v0
++
++    iget-object v2, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    # invokes: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++    invoke-static {v2, v1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$500(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;I)I
++
++    move-result v2
++
++    iget-object v3, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    # invokes: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++    invoke-static {v3, v1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$500(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;I)I
++
++    move-result v1
++
++    invoke-virtual {p2, p3, v0, v2, v1}, Landroid/widget/LinearLayout;->setPaddingRelative(IIII)V
++
++    .line 234
++    iget-object p3, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    # getter for: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++    invoke-static {p3}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$600(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)Lio/mesalabs/unica/m3e/M3;
++
++    move-result-object p3
++
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    # getter for: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++    invoke-static {v0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$600(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)Lio/mesalabs/unica/m3e/M3;
++
++    move-result-object v0
++
++    iget v0, v0, Lio/mesalabs/unica/m3e/M3;->row:I
++
++    const/high16 v1, 0x41a00000    # 20.0f
++
++    const/4 v2, 0x0
++
++    invoke-virtual {p3, v0, v1, v2}, Lio/mesalabs/unica/m3e/M3;->pressable(IFZ)Landroid/graphics/drawable/Drawable;
++
++    move-result-object p3
++
++    invoke-virtual {p2, p3}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
++
++    .line 235
++    new-instance p3, Landroid/widget/ImageView;
++
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    invoke-direct {p3, v0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
++
++    .line 236
++    :try_start_57
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    invoke-virtual {v0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->getPackageManager()Landroid/content/pm/PackageManager;
++
++    move-result-object v0
++
++    iget-object v1, p1, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;->info:Landroid/content/pm/ApplicationInfo;
++
++    invoke-virtual {v0, v1}, Landroid/content/pm/PackageManager;->getApplicationIcon(Landroid/content/pm/ApplicationInfo;)Landroid/graphics/drawable/Drawable;
++
++    move-result-object v0
++
++    invoke-virtual {p3, v0}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
++    :try_end_66
++    .catch Ljava/lang/RuntimeException; {:try_start_57 .. :try_end_66} :catch_67
++
++    goto :goto_75
++
++    :catch_67
++    move-exception v0
++
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    invoke-virtual {v0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->getPackageManager()Landroid/content/pm/PackageManager;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Landroid/content/pm/PackageManager;->getDefaultActivityIcon()Landroid/graphics/drawable/Drawable;
++
++    move-result-object v0
++
++    invoke-virtual {p3, v0}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
++
++    .line 237
++    :goto_75
++    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
++
++    iget-object v1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    const/16 v3, 0x28
++
++    # invokes: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++    invoke-static {v1, v3}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$500(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;I)I
++
++    move-result v1
++
++    iget-object v4, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    # invokes: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++    invoke-static {v4, v3}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$500(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;I)I
++
++    move-result v3
++
++    invoke-direct {v0, v1, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
++
++    invoke-virtual {p2, p3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    .line 238
++    new-instance p3, Landroid/widget/LinearLayout;
++
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    invoke-direct {p3, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
++
++    const/4 v0, 0x1
++
++    invoke-virtual {p3, v0}, Landroid/widget/LinearLayout;->setOrientation(I)V
++
++    .line 239
++    iget-object v1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    const/16 v3, 0xe
++
++    # invokes: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++    invoke-static {v1, v3}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$500(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;I)I
++
++    move-result v1
++
++    iget-object v3, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    const/4 v4, 0x6
++
++    # invokes: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++    invoke-static {v3, v4}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$500(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;I)I
++
++    move-result v3
++
++    invoke-virtual {p3, v1, v2, v3, v2}, Landroid/widget/LinearLayout;->setPaddingRelative(IIII)V
++
++    iget-object v1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    # getter for: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++    invoke-static {v1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$600(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)Lio/mesalabs/unica/m3e/M3;
++
++    move-result-object v1
++
++    iget-object v3, p1, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;->label:Ljava/lang/String;
++
++    iget-object v4, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    # getter for: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++    invoke-static {v4}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$600(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)Lio/mesalabs/unica/m3e/M3;
++
++    move-result-object v4
++
++    iget v4, v4, Lio/mesalabs/unica/m3e/M3;->on:I
++
++    const/high16 v5, 0x41880000    # 17.0f
++
++    invoke-virtual {v1, v3, v5, v4, v2}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v1
++
++    invoke-virtual {p3, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    .line 240
++    iget-object v1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    # getter for: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++    invoke-static {v1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$600(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)Lio/mesalabs/unica/m3e/M3;
++
++    move-result-object v1
++
++    iget-object v3, p1, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;->info:Landroid/content/pm/ApplicationInfo;
++
++    iget-object v3, v3, Landroid/content/pm/ApplicationInfo;->packageName:Ljava/lang/String;
++
++    iget-object v4, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    # getter for: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++    invoke-static {v4}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$600(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)Lio/mesalabs/unica/m3e/M3;
++
++    move-result-object v4
++
++    iget v4, v4, Lio/mesalabs/unica/m3e/M3;->onVar:I
++
++    const/high16 v5, 0x41400000    # 12.0f
++
++    invoke-virtual {v1, v3, v5, v4, v2}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v1
++
++    invoke-virtual {p3, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    .line 241
++    iget-object v1, p1, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;->info:Landroid/content/pm/ApplicationInfo;
++
++    iget v1, v1, Landroid/content/pm/ApplicationInfo;->flags:I
++
++    and-int/2addr v1, v0
++
++    if-eqz v1, :cond_e6
++
++    const-string v1, "System app"
++
++    goto :goto_e8
++
++    :cond_e6
++    const-string v1, "User app"
++
++    .line 242
++    :goto_e8
++    iget-object v3, p1, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;->info:Landroid/content/pm/ApplicationInfo;
++
++    iget-object v3, v3, Landroid/content/pm/ApplicationInfo;->packageName:Ljava/lang/String;
++
++    invoke-static {v3}, Lio/mesalabs/unica/spoof/S26SpoofApps;->isDefault(Ljava/lang/String;)Z
++
++    move-result v3
++
++    if-eqz v3, :cond_105
++
++    new-instance v3, Ljava/lang/StringBuilder;
++
++    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    const-string v3, " \u00b7 Default"
++
++    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v1
++
++    .line 243
++    :cond_105
++    iget-object v3, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    # getter for: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++    invoke-static {v3}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$600(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)Lio/mesalabs/unica/m3e/M3;
++
++    move-result-object v3
++
++    iget-object v4, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    # getter for: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++    invoke-static {v4}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$600(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)Lio/mesalabs/unica/m3e/M3;
++
++    move-result-object v4
++
++    iget v4, v4, Lio/mesalabs/unica/m3e/M3;->onVar:I
++
++    invoke-virtual {v3, v1, v5, v4, v2}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v1
++
++    invoke-virtual {p3, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    .line 244
++    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
++
++    const/4 v3, -0x2
++
++    const/high16 v4, 0x3f800000    # 1.0f
++
++    invoke-direct {v1, v2, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
++
++    invoke-virtual {p2, p3, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    .line 245
++    new-instance p3, Landroid/widget/CheckBox;
++
++    iget-object v1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    invoke-direct {p3, v1}, Landroid/widget/CheckBox;-><init>(Landroid/content/Context;)V
++
++    .line 246
++    iget-object v1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    # getter for: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++    invoke-static {v1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$600(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)Lio/mesalabs/unica/m3e/M3;
++
++    move-result-object v1
++
++    iget v1, v1, Lio/mesalabs/unica/m3e/M3;->primary:I
++
++    invoke-static {v1}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
++
++    move-result-object v1
++
++    invoke-virtual {p3, v1}, Landroid/widget/CheckBox;->setButtonTintList(Landroid/content/res/ColorStateList;)V
++
++    .line 247
++    iget-object v1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    # getter for: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->selected:Ljava/util/Set;
++    invoke-static {v1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$700(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)Ljava/util/Set;
++
++    move-result-object v1
++
++    iget-object v2, p1, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;->info:Landroid/content/pm/ApplicationInfo;
++
++    iget-object v2, v2, Landroid/content/pm/ApplicationInfo;->packageName:Ljava/lang/String;
++
++    invoke-interface {v1, v2}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    invoke-virtual {p3, v1}, Landroid/widget/CheckBox;->setChecked(Z)V
++
++    .line 248
++    iget-object v1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    # getter for: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->busy:Ljava/util/Set;
++    invoke-static {v1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$800(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)Ljava/util/Set;
++
++    move-result-object v1
++
++    iget-object v2, p1, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;->info:Landroid/content/pm/ApplicationInfo;
++
++    iget-object v2, v2, Landroid/content/pm/ApplicationInfo;->packageName:Ljava/lang/String;
++
++    invoke-interface {v1, v2}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    xor-int/2addr v0, v1
++
++    invoke-virtual {p3, v0}, Landroid/widget/CheckBox;->setEnabled(Z)V
++
++    .line 249
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v1, "Spoof S26 Ultra for "
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    iget-object v1, p1, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;->label:Ljava/lang/String;
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-virtual {p3, v0}, Landroid/widget/CheckBox;->setContentDescription(Ljava/lang/CharSequence;)V
++
++    .line 250
++    new-instance v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows$0;
++
++    invoke-direct {v0, p0, p1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows$0;-><init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;)V
++
++    invoke-virtual {p3, v0}, Landroid/widget/CheckBox;->setOnCheckedChangeListener(Landroid/widget/CompoundButton$OnCheckedChangeListener;)V
++
++    .line 251
++    new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
++
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    const/16 v1, 0x30
++
++    # invokes: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++    invoke-static {v0, v1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$500(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;I)I
++
++    move-result v0
++
++    iget-object v2, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    # invokes: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++    invoke-static {v2, v1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$500(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;I)I
++
++    move-result v1
++
++    invoke-direct {p1, v0, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
++
++    invoke-virtual {p2, p3, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    .line 252
++    invoke-virtual {p3}, Landroid/widget/CheckBox;->isEnabled()Z
++
++    move-result p1
++
++    invoke-virtual {p2, p1}, Landroid/widget/LinearLayout;->setEnabled(Z)V
++
++    invoke-virtual {p3}, Landroid/widget/CheckBox;->isEnabled()Z
++
++    move-result p1
++
++    if-eqz p1, :cond_1a2
++
++    goto :goto_1a4
++
++    :cond_1a2
++    const/high16 v4, 0x3f000000    # 0.5f
++
++    :goto_1a4
++    invoke-virtual {p2, v4}, Landroid/widget/LinearLayout;->setAlpha(F)V
++
++    .line 253
++    new-instance p1, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows$1;
++
++    invoke-direct {p1, p3}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows$1;-><init>(Landroid/widget/CheckBox;)V
++
++    invoke-virtual {p2, p1}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
++
++    .line 254
++    return-object p2
++.end method
++
++.method synthetic lambda$getView$0$io-mesalabs-unica-spoof-ui-S26SpoofAppsActivity$Rows(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;Landroid/widget/CompoundButton;Z)V
++    .registers 4
++
++    .line 250
++    iget-object p2, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->this$0:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++
++    # invokes: Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->choose(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;Z)V
++    invoke-static {p2, p1, p3}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->access$900(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;Z)V
++
++    return-void
++.end method
+diff --git a/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity.smali b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/spoof/ui/S26SpoofAppsActivity.smali
+@@ -0,0 +1,2156 @@
++.class public final Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;
++.super Landroid/app/Activity;
++.source "S26SpoofAppsActivity.java"
++
++
++# annotations
++.annotation system Ldalvik/annotation/MemberClasses;
++    value = {
++        Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;,
++        Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;
++    }
++.end annotation
++
++
++# instance fields
++.field private adapter:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;
++
++.field private final apps:Ljava/util/List;
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "Ljava/util/List<",
++            "Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;",
++            ">;"
++        }
++    .end annotation
++.end field
++
++.field private final busy:Ljava/util/Set;
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "Ljava/util/Set<",
++            "Ljava/lang/String;",
++            ">;"
++        }
++    .end annotation
++.end field
++
++.field private count:Landroid/widget/TextView;
++
++.field private kit:Lio/mesalabs/unica/m3e/M3;
++
++.field private loadGeneration:I
++
++.field private final observer:Landroid/database/ContentObserver;
++
++.field private final packageChanges:Landroid/content/BroadcastReceiver;
++
++.field private registered:Z
++
++.field private search:Landroid/widget/EditText;
++
++.field private selected:Ljava/util/Set;
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "Ljava/util/Set<",
++            "Ljava/lang/String;",
++            ">;"
++        }
++    .end annotation
++.end field
++
++.field private status:Landroid/widget/TextView;
++
++.field private final visible:Ljava/util/List;
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "Ljava/util/List<",
++            "Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;",
++            ">;"
++        }
++    .end annotation
++.end field
++
++.field private final worker:Ljava/util/concurrent/ExecutorService;
++
++
++# direct methods
++.method public constructor <init>()V
++    .registers 4
++
++    .line 21
++    invoke-direct {p0}, Landroid/app/Activity;-><init>()V
++
++    .line 22
++    invoke-static {}, Ljava/util/concurrent/Executors;->newSingleThreadExecutor()Ljava/util/concurrent/ExecutorService;
++
++    move-result-object v0
++
++    iput-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->worker:Ljava/util/concurrent/ExecutorService;
++
++    .line 23
++    new-instance v0, Ljava/util/ArrayList;
++
++    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
++
++    iput-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->apps:Ljava/util/List;
++
++    new-instance v0, Ljava/util/ArrayList;
++
++    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
++
++    iput-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->visible:Ljava/util/List;
++
++    .line 24
++    new-instance v0, Ljava/util/HashSet;
++
++    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
++
++    iput-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->busy:Ljava/util/Set;
++
++    .line 25
++    new-instance v0, Ljava/util/TreeSet;
++
++    invoke-direct {v0}, Ljava/util/TreeSet;-><init>()V
++
++    iput-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->selected:Ljava/util/Set;
++
++    .line 32
++    new-instance v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$1;
++
++    new-instance v1, Landroid/os/Handler;
++
++    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
++
++    move-result-object v2
++
++    invoke-direct {v1, v2}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
++
++    invoke-direct {v0, p0, v1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$1;-><init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;Landroid/os/Handler;)V
++
++    iput-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->observer:Landroid/database/ContentObserver;
++
++    .line 35
++    new-instance v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$2;
++
++    invoke-direct {v0, p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$2;-><init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)V
++
++    iput-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->packageChanges:Landroid/content/BroadcastReceiver;
++
++    return-void
++.end method
++
++.method static synthetic access$000(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)V
++    .registers 1
++
++    .line 21
++    invoke-direct {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->refresh()V
++
++    return-void
++.end method
++
++.method static synthetic access$100(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)V
++    .registers 1
++
++    .line 21
++    invoke-direct {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->loadApps()V
++
++    return-void
++.end method
++
++.method static synthetic access$300(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)V
++    .registers 1
++
++    .line 21
++    invoke-direct {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->filter()V
++
++    return-void
++.end method
++
++.method static synthetic access$400(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)Ljava/util/List;
++    .registers 1
++
++    .line 21
++    iget-object p0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->visible:Ljava/util/List;
++
++    return-object p0
++.end method
++
++.method static synthetic access$500(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;I)I
++    .registers 2
++
++    .line 21
++    invoke-direct {p0, p1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++
++    move-result p0
++
++    return p0
++.end method
++
++.method static synthetic access$600(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)Lio/mesalabs/unica/m3e/M3;
++    .registers 1
++
++    .line 21
++    iget-object p0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++
++    return-object p0
++.end method
++
++.method static synthetic access$700(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)Ljava/util/Set;
++    .registers 1
++
++    .line 21
++    iget-object p0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->selected:Ljava/util/Set;
++
++    return-object p0
++.end method
++
++.method static synthetic access$800(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)Ljava/util/Set;
++    .registers 1
++
++    .line 21
++    iget-object p0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->busy:Ljava/util/Set;
++
++    return-object p0
++.end method
++
++.method static synthetic access$900(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;Z)V
++    .registers 3
++
++    .line 21
++    invoke-direct {p0, p1, p2}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->choose(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;Z)V
++
++    return-void
++.end method
++
++.method private choose(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;Z)V
++    .registers 5
++
++    .line 178
++    iget-object p1, p1, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;->info:Landroid/content/pm/ApplicationInfo;
++
++    iget-object p1, p1, Landroid/content/pm/ApplicationInfo;->packageName:Ljava/lang/String;
++
++    .line 179
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->busy:Ljava/util/Set;
++
++    invoke-interface {v0, p1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-nez v0, :cond_d
++
++    return-void
++
++    .line 181
++    :cond_d
++    const/4 v0, 0x1
++
++    :try_start_e
++    invoke-direct {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->saved()Ljava/util/Set;
++
++    move-result-object v1
++
++    .line 182
++    if-eqz p2, :cond_18
++
++    invoke-interface {v1, p1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
++
++    goto :goto_1b
++
++    :cond_18
++    invoke-interface {v1, p1}, Ljava/util/Set;->remove(Ljava/lang/Object;)Z
++
++    .line 183
++    :goto_1b
++    invoke-direct {p0, v1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->save(Ljava/util/Set;)V
++    :try_end_1e
++    .catch Ljava/lang/RuntimeException; {:try_start_e .. :try_end_1e} :catch_4f
++
++    .line 187
++    nop
++
++    .line 188
++    invoke-direct {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->refresh()V
++
++    .line 189
++    invoke-direct {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->spoofOn()Z
++
++    move-result p2
++
++    if-nez p2, :cond_31
++
++    iget-object p2, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->busy:Ljava/util/Set;
++
++    invoke-interface {p2, p1}, Ljava/util/Set;->remove(Ljava/lang/Object;)Z
++
++    invoke-direct {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->refresh()V
++
++    return-void
++
++    .line 190
++    :cond_31
++    invoke-virtual {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->getPackageName()Ljava/lang/String;
++
++    move-result-object p2
++
++    invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result p2
++
++    if-eqz p2, :cond_44
++
++    .line 191
++    const-string p2, "Saved. Reopen Settings to apply this choice."
++
++    invoke-static {p0, p2, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
++
++    move-result-object p2
++
++    invoke-virtual {p2}, Landroid/widget/Toast;->show()V
++
++    .line 192
++    :cond_44
++    iget-object p2, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->worker:Ljava/util/concurrent/ExecutorService;
++
++    new-instance v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$9;
++
++    invoke-direct {v0, p0, p1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$9;-><init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;Ljava/lang/String;)V
++
++    invoke-interface {p2, v0}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
++
++    .line 203
++    return-void
++
++    .line 184
++    :catch_4f
++    move-exception p2
++
++    .line 185
++    iget-object v1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->busy:Ljava/util/Set;
++
++    invoke-interface {v1, p1}, Ljava/util/Set;->remove(Ljava/lang/Object;)Z
++
++    invoke-direct {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->refresh()V
++
++    .line 186
++    new-instance p1, Ljava/lang/StringBuilder;
++
++    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v1, "Could not save: "
++
++    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p1
++
++    invoke-virtual {p2}, Ljava/lang/RuntimeException;->getMessage()Ljava/lang/String;
++
++    move-result-object p2
++
++    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p1
++
++    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p1
++
++    invoke-static {p0, p1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
++
++    move-result-object p1
++
++    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
++
++    return-void
++.end method
++
++.method private dp(I)I
++    .registers 3
++
++    .line 46
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++
++    int-to-float p1, p1
++
++    invoke-virtual {v0, p1}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result p1
++
++    return p1
++.end method
++
++.method private filter()V
++    .registers 7
++
++    .line 160
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->adapter:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;
++
++    if-nez v0, :cond_5
++
++    return-void
++
++    .line 161
++    :cond_5
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->search:Landroid/widget/EditText;
++
++    invoke-virtual {v0}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
++
++    move-result-object v0
++
++    invoke-interface {v0}, Landroid/text/Editable;->toString()Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
++
++    move-result-object v0
++
++    sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
++
++    invoke-virtual {v0, v1}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
++
++    move-result-object v0
++
++    .line 162
++    iget-object v1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->visible:Ljava/util/List;
++
++    invoke-interface {v1}, Ljava/util/List;->clear()V
++
++    .line 163
++    iget-object v1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->apps:Ljava/util/List;
++
++    invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
++
++    move-result-object v1
++
++    const/4 v2, 0x0
++
++    :goto_25
++    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v3
++
++    if-eqz v3, :cond_4d
++
++    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v3
++
++    check-cast v3, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;
++
++    .line 164
++    iget-object v4, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->selected:Ljava/util/Set;
++
++    iget-object v5, v3, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;->info:Landroid/content/pm/ApplicationInfo;
++
++    iget-object v5, v5, Landroid/content/pm/ApplicationInfo;->packageName:Ljava/lang/String;
++
++    invoke-interface {v4, v5}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
++
++    move-result v4
++
++    if-eqz v4, :cond_3f
++
++    add-int/lit8 v2, v2, 0x1
++
++    .line 165
++    :cond_3f
++    iget-object v4, v3, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;->query:Ljava/lang/String;
++
++    invoke-virtual {v4, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result v4
++
++    if-eqz v4, :cond_4c
++
++    iget-object v4, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->visible:Ljava/util/List;
++
++    invoke-interface {v4, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
++
++    .line 166
++    :cond_4c
++    goto :goto_25
++
++    .line 167
++    :cond_4d
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->count:Landroid/widget/TextView;
++
++    new-instance v1, Ljava/lang/StringBuilder;
++
++    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
++
++    iget-object v3, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->visible:Ljava/util/List;
++
++    invoke-interface {v3}, Ljava/util/List;->size()I
++
++    move-result v3
++
++    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    const-string v3, " shown \u00b7 "
++
++    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    const-string v2, " of "
++
++    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    iget-object v2, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->apps:Ljava/util/List;
++
++    invoke-interface {v2}, Ljava/util/List;->size()I
++
++    move-result v2
++
++    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    const-string v2, " selected"
++
++    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v1
++
++    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
++
++    .line 168
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->adapter:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;
++
++    invoke-virtual {v0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;->notifyDataSetChanged()V
++
++    .line 169
++    return-void
++.end method
++
++.method static synthetic lambda$loadApps$1(Ljava/util/Set;Ljava/text/Collator;Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;)I
++    .registers 6
++
++    .line 137
++    iget-object v0, p2, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;->info:Landroid/content/pm/ApplicationInfo;
++
++    iget-object v0, v0, Landroid/content/pm/ApplicationInfo;->packageName:Ljava/lang/String;
++
++    invoke-interface {p0, v0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    iget-object v1, p3, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;->info:Landroid/content/pm/ApplicationInfo;
++
++    iget-object v1, v1, Landroid/content/pm/ApplicationInfo;->packageName:Ljava/lang/String;
++
++    invoke-interface {p0, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
++
++    move-result p0
++
++    .line 138
++    if-eq v0, p0, :cond_18
++
++    if-eqz v0, :cond_16
++
++    const/4 p0, -0x1
++
++    goto :goto_17
++
++    :cond_16
++    const/4 p0, 0x1
++
++    :goto_17
++    return p0
++
++    .line 139
++    :cond_18
++    iget-object p0, p2, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;->label:Ljava/lang/String;
++
++    iget-object v0, p3, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;->label:Ljava/lang/String;
++
++    invoke-virtual {p1, p0, v0}, Ljava/text/Collator;->compare(Ljava/lang/String;Ljava/lang/String;)I
++
++    move-result p0
++
++    if-eqz p0, :cond_23
++
++    goto :goto_2f
++
++    :cond_23
++    iget-object p0, p2, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;->info:Landroid/content/pm/ApplicationInfo;
++
++    iget-object p0, p0, Landroid/content/pm/ApplicationInfo;->packageName:Ljava/lang/String;
++
++    iget-object p1, p3, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;->info:Landroid/content/pm/ApplicationInfo;
++
++    iget-object p1, p1, Landroid/content/pm/ApplicationInfo;->packageName:Ljava/lang/String;
++
++    invoke-virtual {p0, p1}, Ljava/lang/String;->compareTo(Ljava/lang/String;)I
++
++    move-result p0
++
++    :goto_2f
++    return p0
++.end method
++
++.method private loadApps()V
++    .registers 5
++
++    .line 119
++    iget v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->loadGeneration:I
++
++    add-int/lit8 v0, v0, 0x1
++
++    iput v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->loadGeneration:I
++
++    .line 120
++    invoke-direct {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->saved()Ljava/util/Set;
++
++    move-result-object v1
++
++    .line 121
++    iget-object v2, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->worker:Ljava/util/concurrent/ExecutorService;
++
++    new-instance v3, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$11;
++
++    invoke-direct {v3, p0, v1, v0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$11;-><init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;Ljava/util/Set;I)V
++
++    invoke-interface {v2, v3}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
++
++    .line 149
++    return-void
++.end method
++
++.method private refresh()V
++    .registers 4
++
++    .line 151
++    invoke-virtual {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->isDestroyed()Z
++
++    move-result v0
++
++    if-nez v0, :cond_38
++
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->adapter:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;
++
++    if-nez v0, :cond_b
++
++    goto :goto_38
++
++    .line 152
++    :cond_b
++    invoke-direct {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->saved()Ljava/util/Set;
++
++    move-result-object v0
++
++    iput-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->selected:Ljava/util/Set;
++
++    .line 153
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->status:Landroid/widget/TextView;
++
++    new-instance v1, Ljava/lang/StringBuilder;
++
++    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-direct {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->spoofOn()Z
++
++    move-result v2
++
++    if-eqz v2, :cond_21
++
++    const-string v2, "Checked apps see a Galaxy S26 Ultra (SM-S948B) on One UI 9.5."
++
++    goto :goto_23
++
++    .line 154
++    :cond_21
++    const-string v2, "\"Spoof Apps as S26 Ultra\" is off. Your app choices are saved and apply when it is on."
++
++    :goto_23
++    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    const-string v2, " Changing a running app closes its processes; reopen it to apply. No phone reboot is needed. Apps sharing a process share its identity."
++
++    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v1
++
++    .line 153
++    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
++
++    .line 157
++    invoke-direct {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->filter()V
++
++    .line 158
++    return-void
++
++    .line 151
++    :cond_38
++    :goto_38
++    return-void
++.end method
++
++.method private resetDefaults()V
++    .registers 8
++
++    .line 205
++    invoke-direct {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->saved()Ljava/util/Set;
++
++    move-result-object v0
++
++    invoke-static {}, Lio/mesalabs/unica/spoof/S26SpoofApps;->defaults()Ljava/util/Set;
++
++    move-result-object v1
++
++    .line 206
++    invoke-interface {v0, v1}, Ljava/util/Set;->equals(Ljava/lang/Object;)Z
++
++    move-result v2
++
++    const/4 v3, 0x0
++
++    if-eqz v2, :cond_19
++
++    const-string v0, "Already using the default apps."
++
++    invoke-static {p0, v0, v3}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
++
++    return-void
++
++    .line 208
++    :cond_19
++    :try_start_19
++    const-class v2, Lio/mesalabs/unica/spoof/S26SpoofApps;
++
++    monitor-enter v2
++    :try_end_1c
++    .catch Ljava/lang/RuntimeException; {:try_start_19 .. :try_end_1c} :catch_74
++
++    .line 210
++    :try_start_1c
++    invoke-virtual {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v4
++
++    const-string v5, "unica_s26u_spoof_apps"
++
++    const/4 v6, 0x0
++
++    invoke-static {v4, v5, v6}, Landroid/provider/Settings$Secure;->putString(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z
++
++    move-result v4
++
++    if-eqz v4, :cond_69
++
++    invoke-direct {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->saved()Ljava/util/Set;
++
++    move-result-object v4
++
++    invoke-interface {v4, v1}, Ljava/util/Set;->equals(Ljava/lang/Object;)Z
++
++    move-result v4
++
++    if-eqz v4, :cond_69
++
++    .line 212
++    monitor-exit v2
++    :try_end_34
++    .catchall {:try_start_1c .. :try_end_34} :catchall_71
++
++    .line 215
++    nop
++
++    .line 216
++    invoke-direct {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->refresh()V
++
++    invoke-direct {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->loadApps()V
++
++    .line 217
++    invoke-direct {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->spoofOn()Z
++
++    move-result v2
++
++    if-nez v2, :cond_4b
++
++    const-string v0, "Default apps restored."
++
++    invoke-static {p0, v0, v3}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
++
++    return-void
++
++    .line 218
++    :cond_4b
++    new-instance v2, Ljava/util/HashSet;
++
++    invoke-direct {v2, v0}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
++
++    invoke-interface {v2, v1}, Ljava/util/Set;->addAll(Ljava/util/Collection;)Z
++
++    .line 219
++    new-instance v3, Ljava/util/HashSet;
++
++    invoke-direct {v3, v0}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
++
++    invoke-interface {v3, v1}, Ljava/util/Set;->retainAll(Ljava/util/Collection;)Z
++
++    invoke-interface {v2, v3}, Ljava/util/Set;->removeAll(Ljava/util/Collection;)Z
++
++    .line 220
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->worker:Ljava/util/concurrent/ExecutorService;
++
++    new-instance v1, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$10;
++
++    invoke-direct {v1, p0, v2}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$10;-><init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;Ljava/util/Set;)V
++
++    invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
++
++    .line 225
++    return-void
++
++    .line 211
++    :cond_69
++    :try_start_69
++    new-instance v0, Ljava/lang/IllegalStateException;
++
++    const-string v1, "The default apps could not be restored"
++
++    invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
++
++    throw v0
++
++    .line 212
++    :catchall_71
++    move-exception v0
++
++    monitor-exit v2
++    :try_end_73
++    .catchall {:try_start_69 .. :try_end_73} :catchall_71
++
++    :try_start_73
++    throw v0
++    :try_end_74
++    .catch Ljava/lang/RuntimeException; {:try_start_73 .. :try_end_74} :catch_74
++
++    .line 213
++    :catch_74
++    move-exception v0
++
++    .line 214
++    new-instance v1, Ljava/lang/StringBuilder;
++
++    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v2, "Could not reset: "
++
++    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    invoke-virtual {v0}, Ljava/lang/RuntimeException;->getMessage()Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v0
++
++    const/4 v1, 0x1
++
++    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
++
++    return-void
++.end method
++
++.method private save(Ljava/util/Set;)V
++    .registers 6
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "(",
++            "Ljava/util/Set<",
++            "Ljava/lang/String;",
++            ">;)V"
++        }
++    .end annotation
++
++    .line 171
++    const-class v0, Lio/mesalabs/unica/spoof/S26SpoofApps;
++
++    monitor-enter v0
++
++    .line 172
++    :try_start_3
++    invoke-virtual {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v1
++
++    const-string v2, "unica_s26u_spoof_apps"
++
++    invoke-static {p1}, Lio/mesalabs/unica/spoof/S26SpoofApps;->encode(Ljava/util/Set;)Ljava/lang/String;
++
++    move-result-object v3
++
++    invoke-static {v1, v2, v3}, Landroid/provider/Settings$Secure;->putString(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_1f
++
++    .line 173
++    invoke-direct {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->saved()Ljava/util/Set;
++
++    move-result-object v1
++
++    invoke-interface {v1, p1}, Ljava/util/Set;->equals(Ljava/lang/Object;)Z
++
++    move-result p1
++
++    if-eqz p1, :cond_1f
++
++    .line 175
++    monitor-exit v0
++
++    .line 176
++    return-void
++
++    .line 174
++    :cond_1f
++    new-instance p1, Ljava/lang/IllegalStateException;
++
++    const-string v1, "The app choice could not be saved"
++
++    invoke-direct {p1, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
++
++    throw p1
++
++    .line 175
++    :catchall_27
++    move-exception p1
++
++    monitor-exit v0
++    :try_end_29
++    .catchall {:try_start_3 .. :try_end_29} :catchall_27
++
++    throw p1
++.end method
++
++.method private saved()Ljava/util/Set;
++    .registers 3
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "()",
++            "Ljava/util/Set<",
++            "Ljava/lang/String;",
++            ">;"
++        }
++    .end annotation
++
++    .line 48
++    invoke-virtual {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v0
++
++    const-string v1, "unica_s26u_spoof_apps"
++
++    invoke-static {v0, v1}, Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-static {v0}, Lio/mesalabs/unica/spoof/S26SpoofApps;->parse(Ljava/lang/String;)Ljava/util/Set;
++
++    move-result-object v0
++
++    return-object v0
++.end method
++
++.method private spoofOn()Z
++    .registers 7
++
++    .line 52
++    const/4 v0, 0x0
++
++    :try_start_1
++    const-string v1, "true"
++
++    const-string v2, "android.os.SystemProperties"
++
++    invoke-static {v2}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
++
++    move-result-object v2
++
++    const-string v3, "get"
++
++    const/4 v4, 0x1
++
++    new-array v4, v4, [Ljava/lang/Class;
++
++    const-class v5, Ljava/lang/String;
++
++    aput-object v5, v4, v0
++
++    invoke-virtual {v2, v3, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v2
++
++    const-string v3, "persist.sys.unica.galaxy_store_spoof"
++
++    filled-new-array {v3}, [Ljava/lang/Object;
++
++    move-result-object v3
++
++    .line 53
++    const/4 v4, 0x0
++
++    invoke-virtual {v2, v4, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v2
++
++    .line 52
++    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++    :try_end_25
++    .catch Ljava/lang/ReflectiveOperationException; {:try_start_1 .. :try_end_25} :catch_26
++
++    return v0
++
++    .line 54
++    :catch_26
++    move-exception v1
++
++    return v0
++.end method
++
++
++# virtual methods
++.method synthetic lambda$choose$0$io-mesalabs-unica-spoof-ui-S26SpoofAppsActivity(Ljava/lang/String;)V
++    .registers 4
++
++    .line 194
++    :try_start_0
++    invoke-static {p0, p1}, Lio/mesalabs/unica/spoof/ui/SpoofRestarter;->restart(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++    :try_end_4
++    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_4} :catch_5
++
++    .line 195
++    goto :goto_8
++
++    :catch_5
++    move-exception v0
++
++    const-string v0, "Saved. Could not close the app; the choice applies after it restarts."
++
++    .line 196
++    :goto_8
++    nop
++
++    .line 197
++    new-instance v1, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$12;
++
++    invoke-direct {v1, p0, p1, v0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$12;-><init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;Ljava/lang/String;Ljava/lang/String;)V
++
++    invoke-virtual {p0, v1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->runOnUiThread(Ljava/lang/Runnable;)V
++
++    .line 202
++    return-void
++.end method
++
++.method synthetic lambda$choose$1$io-mesalabs-unica-spoof-ui-S26SpoofAppsActivity(Ljava/lang/String;Ljava/lang/String;)V
++    .registers 4
++
++    .line 198
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->busy:Ljava/util/Set;
++
++    invoke-interface {v0, p1}, Ljava/util/Set;->remove(Ljava/lang/Object;)Z
++
++    .line 199
++    invoke-virtual {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->isDestroyed()Z
++
++    move-result p1
++
++    if-eqz p1, :cond_c
++
++    return-void
++
++    .line 200
++    :cond_c
++    invoke-direct {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->refresh()V
++
++    const/4 p1, 0x1
++
++    invoke-static {p0, p2, p1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
++
++    move-result-object p1
++
++    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
++
++    .line 201
++    return-void
++.end method
++
++.method synthetic lambda$loadApps$0$io-mesalabs-unica-spoof-ui-S26SpoofAppsActivity(Ljava/util/Set;I)V
++    .registers 9
++
++    .line 122
++    new-instance v0, Ljava/util/ArrayList;
++
++    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
++
++    .line 124
++    :try_start_5
++    invoke-virtual {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->getPackageManager()Landroid/content/pm/PackageManager;
++
++    move-result-object v1
++
++    .line 125
++    const/16 v2, 0x200
++
++    invoke-virtual {v1, v2}, Landroid/content/pm/PackageManager;->getInstalledApplications(I)Ljava/util/List;
++
++    move-result-object v2
++
++    invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
++
++    move-result-object v2
++
++    :goto_13
++    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v3
++
++    if-eqz v3, :cond_47
++
++    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v3
++
++    check-cast v3, Landroid/content/pm/ApplicationInfo;
++
++    .line 126
++    iget v4, v3, Landroid/content/pm/ApplicationInfo;->flags:I
++
++    const/high16 v5, 0x800000
++
++    and-int/2addr v4, v5
++
++    if-nez v4, :cond_27
++
++    goto :goto_13
++
++    .line 128
++    :cond_27
++    const-string v4, "android"
++
++    iget-object v5, v3, Landroid/content/pm/ApplicationInfo;->packageName:Ljava/lang/String;
++
++    invoke-virtual {v4, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v4
++    :try_end_2f
++    .catch Ljava/lang/RuntimeException; {:try_start_5 .. :try_end_2f} :catch_55
++
++    if-eqz v4, :cond_32
++
++    goto :goto_13
++
++    .line 130
++    :cond_32
++    :try_start_32
++    invoke-virtual {v1, v3}, Landroid/content/pm/PackageManager;->getApplicationLabel(Landroid/content/pm/ApplicationInfo;)Ljava/lang/CharSequence;
++
++    move-result-object v4
++
++    invoke-interface {v4}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
++
++    move-result-object v4
++    :try_end_3a
++    .catch Ljava/lang/RuntimeException; {:try_start_32 .. :try_end_3a} :catch_3b
++
++    goto :goto_3e
++
++    :catch_3b
++    move-exception v4
++
++    :try_start_3c
++    iget-object v4, v3, Landroid/content/pm/ApplicationInfo;->packageName:Ljava/lang/String;
++
++    .line 131
++    :goto_3e
++    new-instance v5, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;
++
++    invoke-direct {v5, v3, v4}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$App;-><init>(Landroid/content/pm/ApplicationInfo;Ljava/lang/String;)V
++
++    invoke-interface {v0, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
++
++    .line 132
++    goto :goto_13
++
++    .line 135
++    :cond_47
++    invoke-static {}, Ljava/text/Collator;->getInstance()Ljava/text/Collator;
++
++    move-result-object v1
++
++    .line 136
++    new-instance v2, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$7;
++
++    invoke-direct {v2, p1, v1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$7;-><init>(Ljava/util/Set;Ljava/text/Collator;)V
++
++    invoke-interface {v0, v2}, Ljava/util/List;->sort(Ljava/util/Comparator;)V
++    :try_end_53
++    .catch Ljava/lang/RuntimeException; {:try_start_3c .. :try_end_53} :catch_55
++
++    .line 141
++    const/4 p1, 0x0
++
++    goto :goto_6d
++
++    :catch_55
++    move-exception p1
++
++    new-instance v1, Ljava/lang/StringBuilder;
++
++    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v2, "Cannot load apps: "
++
++    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    invoke-virtual {p1}, Ljava/lang/RuntimeException;->getMessage()Ljava/lang/String;
++
++    move-result-object p1
++
++    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p1
++
++    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p1
++
++    .line 142
++    :goto_6d
++    nop
++
++    .line 143
++    new-instance v1, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$8;
++
++    invoke-direct {v1, p0, p2, p1, v0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$8;-><init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;ILjava/lang/String;Ljava/util/List;)V
++
++    invoke-virtual {p0, v1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->runOnUiThread(Ljava/lang/Runnable;)V
++
++    .line 148
++    return-void
++.end method
++
++.method synthetic lambda$loadApps$2$io-mesalabs-unica-spoof-ui-S26SpoofAppsActivity(ILjava/lang/String;Ljava/util/List;)V
++    .registers 5
++
++    .line 144
++    invoke-virtual {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->isDestroyed()Z
++
++    move-result v0
++
++    if-nez v0, :cond_21
++
++    iget v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->loadGeneration:I
++
++    if-eq p1, v0, :cond_b
++
++    goto :goto_21
++
++    .line 145
++    :cond_b
++    if-eqz p2, :cond_13
++
++    iget-object p1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->status:Landroid/widget/TextView;
++
++    invoke-virtual {p1, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
++
++    return-void
++
++    .line 146
++    :cond_13
++    iget-object p1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->apps:Ljava/util/List;
++
++    invoke-interface {p1}, Ljava/util/List;->clear()V
++
++    iget-object p1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->apps:Ljava/util/List;
++
++    invoke-interface {p1, p3}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
++
++    invoke-direct {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->refresh()V
++
++    .line 147
++    return-void
++
++    .line 144
++    :cond_21
++    :goto_21
++    return-void
++.end method
++
++.method synthetic lambda$onCreate$0$io-mesalabs-unica-spoof-ui-S26SpoofAppsActivity(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
++    .registers 9
++
++    .line 65
++    invoke-static {}, Landroid/view/WindowInsets$Type;->systemBars()I
++
++    move-result v0
++
++    invoke-static {}, Landroid/view/WindowInsets$Type;->displayCutout()I
++
++    move-result v1
++
++    or-int/2addr v0, v1
++
++    invoke-virtual {p2, v0}, Landroid/view/WindowInsets;->getInsets(I)Landroid/graphics/Insets;
++
++    move-result-object v0
++
++    .line 66
++    invoke-static {}, Landroid/view/WindowInsets$Type;->ime()I
++
++    move-result v1
++
++    invoke-virtual {p2, v1}, Landroid/view/WindowInsets;->getInsets(I)Landroid/graphics/Insets;
++
++    move-result-object v1
++
++    .line 67
++    iget v2, v0, Landroid/graphics/Insets;->left:I
++
++    const/16 v3, 0xc
++
++    invoke-direct {p0, v3}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++
++    move-result v4
++
++    add-int/2addr v2, v4
++
++    iget v4, v0, Landroid/graphics/Insets;->top:I
++
++    iget v5, v0, Landroid/graphics/Insets;->right:I
++
++    invoke-direct {p0, v3}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++
++    move-result v3
++
++    add-int/2addr v5, v3
++
++    iget v0, v0, Landroid/graphics/Insets;->bottom:I
++
++    iget v1, v1, Landroid/graphics/Insets;->bottom:I
++
++    invoke-static {v0, v1}, Ljava/lang/Math;->max(II)I
++
++    move-result v0
++
++    invoke-virtual {p1, v2, v4, v5, v0}, Landroid/view/View;->setPadding(IIII)V
++
++    .line 68
++    return-object p2
++.end method
++
++.method synthetic lambda$onCreate$1$io-mesalabs-unica-spoof-ui-S26SpoofAppsActivity(Landroid/view/View;)V
++    .registers 2
++
++    .line 74
++    invoke-virtual {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->finish()V
++
++    return-void
++.end method
++
++.method synthetic lambda$onCreate$2$io-mesalabs-unica-spoof-ui-S26SpoofAppsActivity(Landroid/view/View;)V
++    .registers 2
++
++    .line 81
++    invoke-direct {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->resetDefaults()V
++
++    return-void
++.end method
++
++.method synthetic lambda$resetDefaults$0$io-mesalabs-unica-spoof-ui-S26SpoofAppsActivity(Ljava/util/Set;)V
++    .registers 3
++
++    .line 221
++    const/4 v0, 0x0
++
++    :try_start_1
++    invoke-static {p0, p1, v0}, Lio/mesalabs/unica/spoof/ui/SpoofRestarter;->kill(Landroid/content/Context;Ljava/util/Collection;Z)I
++    :try_end_4
++    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_4} :catch_5
++
++    goto :goto_6
++
++    :catch_5
++    move-exception p1
++
++    .line 222
++    :goto_6
++    new-instance p1, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$0;
++
++    invoke-direct {p1, p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$0;-><init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)V
++
++    invoke-virtual {p0, p1}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->runOnUiThread(Ljava/lang/Runnable;)V
++
++    .line 224
++    return-void
++.end method
++
++.method synthetic lambda$resetDefaults$1$io-mesalabs-unica-spoof-ui-S26SpoofAppsActivity()V
++    .registers 3
++
++    .line 222
++    invoke-virtual {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->isDestroyed()Z
++
++    move-result v0
++
++    if-nez v0, :cond_10
++
++    const-string v0, "Default apps restored. Changed apps were closed; reopen them to apply."
++
++    const/4 v1, 0x1
++
++    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
++
++    move-result-object v0
++
++    .line 223
++    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
++
++    :cond_10
++    return-void
++.end method
++
++.method public onCreate(Landroid/os/Bundle;)V
++    .registers 18
++
++    .line 57
++    move-object/from16 v0, p0
++
++    move-object/from16 v1, p1
++
++    invoke-super/range {p0 .. p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
++
++    .line 58
++    new-instance v2, Lio/mesalabs/unica/m3e/M3;
++
++    invoke-direct {v2, v0}, Lio/mesalabs/unica/m3e/M3;-><init>(Landroid/app/Activity;)V
++
++    iput-object v2, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v2, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++
++    invoke-virtual {v2}, Lio/mesalabs/unica/m3e/M3;->applyWindow()V
++
++    .line 59
++    invoke-virtual {v0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->getActionBar()Landroid/app/ActionBar;
++
++    move-result-object v2
++
++    if-eqz v2, :cond_20
++
++    invoke-virtual {v0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->getActionBar()Landroid/app/ActionBar;
++
++    move-result-object v2
++
++    invoke-virtual {v2}, Landroid/app/ActionBar;->hide()V
++
++    .line 60
++    :cond_20
++    invoke-virtual {v0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->getWindow()Landroid/view/Window;
++
++    move-result-object v2
++
++    const/4 v3, 0x0
++
++    invoke-virtual {v2, v3}, Landroid/view/Window;->setDecorFitsSystemWindows(Z)V
++
++    .line 61
++    invoke-virtual {v0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->getWindow()Landroid/view/Window;
++
++    move-result-object v2
++
++    const/16 v4, 0x10
++
++    invoke-virtual {v2, v4}, Landroid/view/Window;->setSoftInputMode(I)V
++
++    .line 62
++    new-instance v2, Landroid/widget/LinearLayout;
++
++    invoke-direct {v2, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
++
++    const/4 v5, 0x1
++
++    invoke-virtual {v2, v5}, Landroid/widget/LinearLayout;->setOrientation(I)V
++
++    .line 63
++    const/16 v6, 0xc
++
++    invoke-direct {v0, v6}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++
++    move-result v7
++
++    invoke-direct {v0, v6}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++
++    move-result v8
++
++    invoke-virtual {v2, v7, v3, v8, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
++
++    invoke-virtual {v0, v2}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->setContentView(Landroid/view/View;)V
++
++    .line 64
++    new-instance v7, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$4;
++
++    invoke-direct {v7, v0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$4;-><init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)V
++
++    invoke-virtual {v2, v7}, Landroid/widget/LinearLayout;->setOnApplyWindowInsetsListener(Landroid/view/View$OnApplyWindowInsetsListener;)V
++
++    .line 70
++    new-instance v7, Landroid/widget/LinearLayout;
++
++    invoke-direct {v7, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
++
++    invoke-virtual {v7, v4}, Landroid/widget/LinearLayout;->setGravity(I)V
++
++    .line 71
++    const/16 v8, 0x40
++
++    invoke-direct {v0, v8}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++
++    move-result v8
++
++    invoke-virtual {v7, v8}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
++
++    .line 72
++    iget-object v8, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++
++    invoke-virtual {v0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->getResources()Landroid/content/res/Resources;
++
++    move-result-object v9
++
++    invoke-virtual {v9}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
++
++    move-result-object v9
++
++    invoke-virtual {v9}, Landroid/content/res/Configuration;->getLayoutDirection()I
++
++    move-result v9
++
++    if-ne v9, v5, :cond_76
++
++    const-string v9, "\u203a"
++
++    goto :goto_78
++
++    :cond_76
++    const-string v9, "\u2039"
++
++    :goto_78
++    iget-object v10, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++
++    iget v10, v10, Lio/mesalabs/unica/m3e/M3;->on:I
++
++    const/high16 v11, 0x42100000    # 36.0f
++
++    invoke-virtual {v8, v9, v11, v10, v3}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v8
++
++    .line 73
++    const/16 v9, 0x11
++
++    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setGravity(I)V
++
++    const-string v10, "Navigate up"
++
++    invoke-virtual {v8, v10}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
++
++    invoke-virtual {v8, v5}, Landroid/widget/TextView;->setFocusable(Z)V
++
++    .line 74
++    iget-object v10, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v11, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++
++    iget v11, v11, Lio/mesalabs/unica/m3e/M3;->page:I
++
++    const/high16 v12, 0x41c00000    # 24.0f
++
++    invoke-virtual {v10, v11, v12, v3}, Lio/mesalabs/unica/m3e/M3;->pressable(IFZ)Landroid/graphics/drawable/Drawable;
++
++    move-result-object v10
++
++    invoke-virtual {v8, v10}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
++
++    new-instance v10, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$5;
++
++    invoke-direct {v10, v0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$5;-><init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)V
++
++    invoke-virtual {v8, v10}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
++
++    .line 75
++    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
++
++    const/16 v11, 0x30
++
++    invoke-direct {v0, v11}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++
++    move-result v13
++
++    invoke-direct {v0, v11}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++
++    move-result v14
++
++    invoke-direct {v10, v13, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
++
++    invoke-virtual {v7, v8, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    .line 76
++    iget-object v8, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v10, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++
++    iget v10, v10, Lio/mesalabs/unica/m3e/M3;->on:I
++
++    const-string v13, "S26 Ultra spoof apps"
++
++    invoke-virtual {v8, v13, v12, v10, v5}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v8
++
++    invoke-virtual {v8, v5}, Landroid/widget/TextView;->setAccessibilityHeading(Z)V
++
++    .line 77
++    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
++
++    const/4 v13, -0x2
++
++    const/high16 v14, 0x3f800000    # 1.0f
++
++    invoke-direct {v10, v3, v13, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
++
++    invoke-virtual {v7, v8, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    .line 78
++    iget-object v8, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v10, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++
++    iget v10, v10, Lio/mesalabs/unica/m3e/M3;->primary:I
++
++    const-string v15, "Reset"
++
++    const/high16 v14, 0x41700000    # 15.0f
++
++    invoke-virtual {v8, v15, v14, v10, v5}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v8
++
++    .line 79
++    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setGravity(I)V
++
++    const-string v10, "Reset to default apps"
++
++    invoke-virtual {v8, v10}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
++
++    invoke-virtual {v8, v5}, Landroid/widget/TextView;->setFocusable(Z)V
++
++    .line 80
++    const/16 v10, 0xe
++
++    invoke-direct {v0, v10}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++
++    move-result v14
++
++    invoke-direct {v0, v10}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++
++    move-result v10
++
++    invoke-virtual {v8, v14, v3, v10, v3}, Landroid/widget/TextView;->setPaddingRelative(IIII)V
++
++    .line 81
++    iget-object v10, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v14, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++
++    iget v14, v14, Lio/mesalabs/unica/m3e/M3;->page:I
++
++    const/high16 v15, 0x41a00000    # 20.0f
++
++    invoke-virtual {v10, v14, v15, v3}, Lio/mesalabs/unica/m3e/M3;->pressable(IFZ)Landroid/graphics/drawable/Drawable;
++
++    move-result-object v10
++
++    invoke-virtual {v8, v10}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
++
++    new-instance v10, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$6;
++
++    invoke-direct {v10, v0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$6;-><init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)V
++
++    invoke-virtual {v8, v10}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
++
++    .line 82
++    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
++
++    invoke-direct {v0, v11}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++
++    move-result v11
++
++    invoke-direct {v10, v13, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
++
++    invoke-virtual {v7, v8, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    .line 83
++    invoke-virtual {v2, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    .line 84
++    iget-object v7, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v8, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++
++    iget v8, v8, Lio/mesalabs/unica/m3e/M3;->onVar:I
++
++    const-string v10, "Loading apps\u2026"
++
++    const/high16 v11, 0x41600000    # 14.0f
++
++    invoke-virtual {v7, v10, v11, v8, v3}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v7
++
++    iput-object v7, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->status:Landroid/widget/TextView;
++
++    .line 85
++    iget-object v7, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->status:Landroid/widget/TextView;
++
++    invoke-direct {v0, v6}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++
++    move-result v8
++
++    const/4 v10, 0x4
++
++    invoke-direct {v0, v10}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++
++    move-result v11
++
++    invoke-direct {v0, v6}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++
++    move-result v14
++
++    const/16 v15, 0x8
++
++    invoke-direct {v0, v15}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++
++    move-result v10
++
++    invoke-virtual {v7, v8, v11, v14, v10}, Landroid/widget/TextView;->setPadding(IIII)V
++
++    iget-object v7, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->status:Landroid/widget/TextView;
++
++    invoke-virtual {v2, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    .line 86
++    new-instance v7, Landroid/widget/EditText;
++
++    invoke-direct {v7, v0}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
++
++    iput-object v7, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->search:Landroid/widget/EditText;
++
++    iget-object v7, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->search:Landroid/widget/EditText;
++
++    invoke-virtual {v7, v5}, Landroid/widget/EditText;->setSingleLine(Z)V
++
++    iget-object v7, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->search:Landroid/widget/EditText;
++
++    const/high16 v8, 0x41880000    # 17.0f
++
++    invoke-virtual {v7, v8}, Landroid/widget/EditText;->setTextSize(F)V
++
++    .line 87
++    iget-object v7, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->search:Landroid/widget/EditText;
++
++    iget-object v10, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++
++    iget v10, v10, Lio/mesalabs/unica/m3e/M3;->on:I
++
++    invoke-virtual {v7, v10}, Landroid/widget/EditText;->setTextColor(I)V
++
++    iget-object v7, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->search:Landroid/widget/EditText;
++
++    iget-object v10, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++
++    iget v10, v10, Lio/mesalabs/unica/m3e/M3;->onVar:I
++
++    invoke-virtual {v7, v10}, Landroid/widget/EditText;->setHintTextColor(I)V
++
++    .line 88
++    iget-object v7, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->search:Landroid/widget/EditText;
++
++    const-string v10, "Search apps or package names"
++
++    invoke-virtual {v7, v10}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
++
++    iget-object v7, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->search:Landroid/widget/EditText;
++
++    invoke-virtual {v7, v10}, Landroid/widget/EditText;->setContentDescription(Ljava/lang/CharSequence;)V
++
++    .line 89
++    iget-object v7, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->search:Landroid/widget/EditText;
++
++    invoke-virtual {v7, v5}, Landroid/widget/EditText;->setInputType(I)V
++
++    .line 90
++    iget-object v7, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->search:Landroid/widget/EditText;
++
++    const/4 v10, 0x6
++
++    invoke-virtual {v7, v10}, Landroid/widget/EditText;->setImeOptions(I)V
++
++    .line 91
++    iget-object v7, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->search:Landroid/widget/EditText;
++
++    const/16 v10, 0x14
++
++    invoke-direct {v0, v10}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++
++    move-result v11
++
++    invoke-direct {v0, v6}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++
++    move-result v14
++
++    invoke-direct {v0, v10}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++
++    move-result v10
++
++    invoke-direct {v0, v6}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++
++    move-result v5
++
++    invoke-virtual {v7, v11, v14, v10, v5}, Landroid/widget/EditText;->setPaddingRelative(IIII)V
++
++    .line 92
++    iget-object v5, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->search:Landroid/widget/EditText;
++
++    iget-object v7, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v10, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++
++    iget v10, v10, Lio/mesalabs/unica/m3e/M3;->row:I
++
++    invoke-virtual {v7, v10, v12, v3}, Lio/mesalabs/unica/m3e/M3;->pressable(IFZ)Landroid/graphics/drawable/Drawable;
++
++    move-result-object v7
++
++    invoke-virtual {v5, v7}, Landroid/widget/EditText;->setBackground(Landroid/graphics/drawable/Drawable;)V
++
++    iget-object v5, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->search:Landroid/widget/EditText;
++
++    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
++
++    const/4 v10, -0x1
++
++    invoke-direct {v7, v10, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
++
++    invoke-virtual {v2, v5, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    .line 93
++    iget-object v5, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v7, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++
++    iget v7, v7, Lio/mesalabs/unica/m3e/M3;->onVar:I
++
++    const-string v11, ""
++
++    const/high16 v12, 0x41500000    # 13.0f
++
++    invoke-virtual {v5, v11, v12, v7, v3}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v5
++
++    iput-object v5, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->count:Landroid/widget/TextView;
++
++    iget-object v5, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->count:Landroid/widget/TextView;
++
++    invoke-direct {v0, v6}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++
++    move-result v7
++
++    invoke-direct {v0, v6}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++
++    move-result v12
++
++    invoke-direct {v0, v6}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++
++    move-result v6
++
++    invoke-direct {v0, v15}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++
++    move-result v13
++
++    invoke-virtual {v5, v7, v12, v6, v13}, Landroid/widget/TextView;->setPadding(IIII)V
++
++    iget-object v5, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->count:Landroid/widget/TextView;
++
++    invoke-virtual {v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    .line 94
++    new-instance v5, Landroid/widget/ListView;
++
++    invoke-direct {v5, v0}, Landroid/widget/ListView;-><init>(Landroid/content/Context;)V
++
++    new-instance v6, Landroid/graphics/drawable/ColorDrawable;
++
++    invoke-direct {v6, v3}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
++
++    invoke-virtual {v5, v6}, Landroid/widget/ListView;->setDivider(Landroid/graphics/drawable/Drawable;)V
++
++    .line 95
++    const/4 v6, 0x3
++
++    invoke-direct {v0, v6}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++
++    move-result v6
++
++    invoke-virtual {v5, v6}, Landroid/widget/ListView;->setDividerHeight(I)V
++
++    invoke-virtual {v5, v3}, Landroid/widget/ListView;->setClipToPadding(Z)V
++
++    invoke-direct {v0, v4}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->dp(I)I
++
++    move-result v4
++
++    invoke-virtual {v5, v3, v3, v3, v4}, Landroid/widget/ListView;->setPadding(IIII)V
++
++    .line 96
++    new-instance v4, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;
++
++    const/4 v6, 0x0
++
++    invoke-direct {v4, v0, v6}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;-><init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$1;)V
++
++    iput-object v4, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->adapter:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;
++
++    iget-object v4, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->adapter:Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$Rows;
++
++    invoke-virtual {v5, v4}, Landroid/widget/ListView;->setAdapter(Landroid/widget/ListAdapter;)V
++
++    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
++
++    const/high16 v6, 0x3f800000    # 1.0f
++
++    invoke-direct {v4, v10, v3, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
++
++    invoke-virtual {v2, v5, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    .line 97
++    iget-object v4, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++
++    iget-object v6, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++
++    iget v6, v6, Lio/mesalabs/unica/m3e/M3;->onVar:I
++
++    const-string v7, "No matching apps"
++
++    invoke-virtual {v4, v7, v8, v6, v3}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v4
++
++    invoke-virtual {v4, v9}, Landroid/widget/TextView;->setGravity(I)V
++
++    .line 98
++    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    invoke-virtual {v5, v4}, Landroid/widget/ListView;->setEmptyView(Landroid/view/View;)V
++
++    .line 99
++    iget-object v2, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->search:Landroid/widget/EditText;
++
++    new-instance v4, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$3;
++
++    invoke-direct {v4, v0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity$3;-><init>(Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;)V
++
++    invoke-virtual {v2, v4}, Landroid/widget/EditText;->addTextChangedListener(Landroid/text/TextWatcher;)V
++
++    .line 104
++    if-eqz v1, :cond_244
++
++    iget-object v2, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->search:Landroid/widget/EditText;
++
++    const-string v4, "query"
++
++    invoke-virtual {v1, v4, v11}, Landroid/os/Bundle;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v1
++
++    invoke-virtual {v2, v1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
++
++    .line 105
++    :cond_244
++    invoke-virtual {v0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v1
++
++    const-string v2, "unica_s26u_spoof_apps"
++
++    invoke-static {v2}, Landroid/provider/Settings$Secure;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
++
++    move-result-object v2
++
++    iget-object v4, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->observer:Landroid/database/ContentObserver;
++
++    invoke-virtual {v1, v2, v3, v4}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
++
++    .line 106
++    new-instance v1, Landroid/content/IntentFilter;
++
++    const-string v2, "android.intent.action.PACKAGE_ADDED"
++
++    invoke-direct {v1, v2}, Landroid/content/IntentFilter;-><init>(Ljava/lang/String;)V
++
++    .line 107
++    const-string v2, "android.intent.action.PACKAGE_REMOVED"
++
++    invoke-virtual {v1, v2}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
++
++    const-string v2, "android.intent.action.PACKAGE_CHANGED"
++
++    invoke-virtual {v1, v2}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
++
++    const-string v2, "package"
++
++    invoke-virtual {v1, v2}, Landroid/content/IntentFilter;->addDataScheme(Ljava/lang/String;)V
++
++    .line 108
++    iget-object v2, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->packageChanges:Landroid/content/BroadcastReceiver;
++
++    const/4 v3, 0x4
++
++    invoke-virtual {v0, v2, v1, v3}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;I)Landroid/content/Intent;
++
++    const/4 v1, 0x1
++
++    iput-boolean v1, v0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->registered:Z
++
++    .line 109
++    invoke-direct {v0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->refresh()V
++
++    invoke-direct {v0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->loadApps()V
++
++    .line 110
++    return-void
++.end method
++
++.method protected onDestroy()V
++    .registers 3
++
++    .line 114
++    invoke-virtual {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v0
++
++    iget-object v1, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->observer:Landroid/database/ContentObserver;
++
++    invoke-virtual {v0, v1}, Landroid/content/ContentResolver;->unregisterContentObserver(Landroid/database/ContentObserver;)V
++
++    .line 115
++    iget-boolean v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->registered:Z
++
++    if-eqz v0, :cond_12
++
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->packageChanges:Landroid/content/BroadcastReceiver;
++
++    invoke-virtual {p0, v0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
++
++    .line 116
++    :cond_12
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->worker:Ljava/util/concurrent/ExecutorService;
++
++    invoke-interface {v0}, Ljava/util/concurrent/ExecutorService;->shutdown()V
++
++    invoke-super {p0}, Landroid/app/Activity;->onDestroy()V
++
++    .line 117
++    return-void
++.end method
++
++.method protected onResume()V
++    .registers 2
++
++    .line 111
++    invoke-super {p0}, Landroid/app/Activity;->onResume()V
++
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++
++    if-eqz v0, :cond_f
++
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->kit:Lio/mesalabs/unica/m3e/M3;
++
++    invoke-virtual {v0}, Lio/mesalabs/unica/m3e/M3;->applyWindow()V
++
++    invoke-direct {p0}, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->refresh()V
++
++    :cond_f
++    return-void
++.end method
++
++.method protected onSaveInstanceState(Landroid/os/Bundle;)V
++    .registers 4
++
++    .line 112
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/S26SpoofAppsActivity;->search:Landroid/widget/EditText;
++
++    invoke-virtual {v0}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
++
++    move-result-object v0
++
++    invoke-interface {v0}, Landroid/text/Editable;->toString()Ljava/lang/String;
++
++    move-result-object v0
++
++    const-string v1, "query"
++
++    invoke-virtual {p1, v1, v0}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
++
++    invoke-super {p0, p1}, Landroid/app/Activity;->onSaveInstanceState(Landroid/os/Bundle;)V
++
++    return-void
++.end method
+diff --git a/smali_classes4/io/mesalabs/unica/spoof/ui/SpoofRestarter$0.smali b/smali_classes4/io/mesalabs/unica/spoof/ui/SpoofRestarter$0.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/spoof/ui/SpoofRestarter$0.smali
+@@ -0,0 +1,44 @@
++.class public final synthetic Lio/mesalabs/unica/spoof/ui/SpoofRestarter$0;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/spoof/ui/SpoofRestarter;"
++    method = "lambda$restartSelectedAsync$0"
++    proto = "(Landroid/content/Context;)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Landroid/content/Context;
++
++
++# direct methods
++.method public synthetic constructor <init>(Landroid/content/Context;)V
++    .registers 2
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/spoof/ui/SpoofRestarter$0;->f$0:Landroid/content/Context;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()V
++    .registers 2
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/spoof/ui/SpoofRestarter$0;->f$0:Landroid/content/Context;
++
++    invoke-static {v0}, Lio/mesalabs/unica/spoof/ui/SpoofRestarter;->lambda$restartSelectedAsync$0(Landroid/content/Context;)V
++
++    return-void
++.end method
+diff --git a/smali_classes4/io/mesalabs/unica/spoof/ui/SpoofRestarter.smali b/smali_classes4/io/mesalabs/unica/spoof/ui/SpoofRestarter.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/spoof/ui/SpoofRestarter.smali
+@@ -0,0 +1,558 @@
++.class public final Lio/mesalabs/unica/spoof/ui/SpoofRestarter;
++.super Ljava/lang/Object;
++.source "SpoofRestarter.java"
++
++
++# static fields
++.field private static final TAG:Ljava/lang/String; = "UnicaS26Spoof"
++
++
++# direct methods
++.method private constructor <init>()V
++    .registers 1
++
++    .line 26
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++.method static kill(Landroid/content/Context;Ljava/util/Collection;Z)I
++    .registers 12
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "(",
++            "Landroid/content/Context;",
++            "Ljava/util/Collection<",
++            "Ljava/lang/String;",
++            ">;Z)I"
++        }
++    .end annotation
++
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/Exception;
++        }
++    .end annotation
++
++    .line 54
++    invoke-static {}, Landroid/os/Process;->myUid()I
++
++    move-result v0
++
++    const v1, 0x186a0
++
++    rem-int/2addr v0, v1
++
++    const/16 v1, 0x3e8
++
++    if-ne v0, v1, :cond_132
++
++    .line 56
++    invoke-interface {p1}, Ljava/util/Collection;->isEmpty()Z
++
++    move-result v0
++
++    const/4 v1, 0x0
++
++    if-eqz v0, :cond_14
++
++    return v1
++
++    .line 57
++    :cond_14
++    const-class v0, Landroid/app/ActivityManager;
++
++    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
++
++    move-result-object p0
++
++    check-cast p0, Landroid/app/ActivityManager;
++
++    .line 58
++    invoke-virtual {p0}, Landroid/app/ActivityManager;->getRunningAppProcesses()Ljava/util/List;
++
++    move-result-object v0
++
++    .line 59
++    if-eqz v0, :cond_12a
++
++    .line 60
++    new-instance v2, Ljava/util/ArrayList;
++
++    invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
++
++    .line 61
++    new-instance v3, Ljava/util/HashSet;
++
++    invoke-direct {v3}, Ljava/util/HashSet;-><init>()V
++
++    .line 62
++    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
++
++    move-result-object v0
++
++    :cond_30
++    :goto_30
++    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v4
++
++    const/4 v5, 0x1
++
++    if-eqz v4, :cond_8f
++
++    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v4
++
++    check-cast v4, Landroid/app/ActivityManager$RunningAppProcessInfo;
++
++    .line 63
++    iget v6, v4, Landroid/app/ActivityManager$RunningAppProcessInfo;->pid:I
++
++    if-le v6, v5, :cond_30
++
++    iget-object v5, v4, Landroid/app/ActivityManager$RunningAppProcessInfo;->pkgList:[Ljava/lang/String;
++
++    if-eqz v5, :cond_30
++
++    iget v5, v4, Landroid/app/ActivityManager$RunningAppProcessInfo;->pid:I
++
++    invoke-static {}, Landroid/os/Process;->myPid()I
++
++    move-result v6
++
++    if-ne v5, v6, :cond_4e
++
++    goto :goto_30
++
++    .line 64
++    :cond_4e
++    const-string v5, "system"
++
++    iget-object v6, v4, Landroid/app/ActivityManager$RunningAppProcessInfo;->processName:Ljava/lang/String;
++
++    invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v5
++
++    if-nez v5, :cond_30
++
++    const-string v5, "system_server"
++
++    iget-object v6, v4, Landroid/app/ActivityManager$RunningAppProcessInfo;->processName:Ljava/lang/String;
++
++    invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v5
++
++    if-nez v5, :cond_30
++
++    iget-object v5, v4, Landroid/app/ActivityManager$RunningAppProcessInfo;->processName:Ljava/lang/String;
++
++    .line 65
++    const-string v6, "android"
++
++    invoke-virtual {v6, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v5
++
++    if-eqz v5, :cond_6d
++
++    goto :goto_30
++
++    .line 66
++    :cond_6d
++    iget-object v5, v4, Landroid/app/ActivityManager$RunningAppProcessInfo;->pkgList:[Ljava/lang/String;
++
++    array-length v6, v5
++
++    move v7, v1
++
++    :goto_71
++    if-ge v7, v6, :cond_8e
++
++    aget-object v8, v5, v7
++
++    invoke-interface {p1, v8}, Ljava/util/Collection;->contains(Ljava/lang/Object;)Z
++
++    move-result v8
++
++    if-eqz v8, :cond_8b
++
++    .line 67
++    iget v5, v4, Landroid/app/ActivityManager$RunningAppProcessInfo;->pid:I
++
++    invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++
++    move-result-object v5
++
++    invoke-interface {v3, v5}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
++
++    move-result v5
++
++    if-eqz v5, :cond_8e
++
++    invoke-interface {v2, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
++
++    goto :goto_8e
++
++    .line 66
++    :cond_8b
++    add-int/lit8 v7, v7, 0x1
++
++    goto :goto_71
++
++    .line 70
++    :cond_8e
++    :goto_8e
++    goto :goto_30
++
++    .line 71
++    :cond_8f
++    invoke-interface {v2}, Ljava/util/List;->isEmpty()Z
++
++    move-result p1
++
++    if-eqz p1, :cond_96
++
++    return v1
++
++    .line 72
++    :cond_96
++    const-class p1, Landroid/app/ActivityManager;
++
++    const-string v0, "getService"
++
++    new-array v4, v1, [Ljava/lang/Class;
++
++    invoke-virtual {p1, v0, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object p1
++
++    const/4 v0, 0x0
++
++    new-array v4, v1, [Ljava/lang/Object;
++
++    invoke-virtual {p1, v0, v4}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object p1
++
++    .line 73
++    const-string v0, "android.app.IActivityManager"
++
++    invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
++
++    move-result-object v0
++
++    const/4 v4, 0x2
++
++    new-array v4, v4, [Ljava/lang/Class;
++
++    const-class v6, Ljava/lang/String;
++
++    aput-object v6, v4, v1
++
++    sget-object v6, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
++
++    aput-object v6, v4, v5
++
++    .line 74
++    const-string v6, "killApplicationProcess"
++
++    invoke-virtual {v0, v6, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v0
++
++    .line 75
++    invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
++
++    move-result-object v4
++
++    :goto_c2
++    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v6
++
++    if-eqz v6, :cond_de
++
++    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v6
++
++    check-cast v6, Landroid/app/ActivityManager$RunningAppProcessInfo;
++
++    .line 76
++    iget-object v7, v6, Landroid/app/ActivityManager$RunningAppProcessInfo;->processName:Ljava/lang/String;
++
++    iget v6, v6, Landroid/app/ActivityManager$RunningAppProcessInfo;->uid:I
++
++    invoke-static {v6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++
++    move-result-object v6
++
++    filled-new-array {v7, v6}, [Ljava/lang/Object;
++
++    move-result-object v6
++
++    invoke-virtual {v0, p1, v6}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    goto :goto_c2
++
++    .line 77
++    :cond_de
++    if-nez p2, :cond_e5
++
++    invoke-interface {v2}, Ljava/util/List;->size()I
++
++    move-result p0
++
++    return p0
++
++    .line 79
++    :cond_e5
++    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
++
++    move-result-wide p1
++
++    const-wide/16 v6, 0xbb8
++
++    add-long/2addr p1, v6
++
++    .line 80
++    :goto_ec
++    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
++
++    move-result-wide v6
++
++    cmp-long v0, v6, p1
++
++    if-gez v0, :cond_128
++
++    .line 81
++    const-wide/16 v6, 0x64
++
++    invoke-static {v6, v7}, Landroid/os/SystemClock;->sleep(J)V
++
++    .line 82
++    invoke-virtual {p0}, Landroid/app/ActivityManager;->getRunningAppProcesses()Ljava/util/List;
++
++    move-result-object v0
++
++    .line 83
++    if-nez v0, :cond_100
++
++    goto :goto_128
++
++    .line 84
++    :cond_100
++    nop
++
++    .line 85
++    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
++
++    move-result-object v0
++
++    :cond_105
++    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v4
++
++    if-eqz v4, :cond_11f
++
++    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v4
++
++    check-cast v4, Landroid/app/ActivityManager$RunningAppProcessInfo;
++
++    .line 86
++    iget v4, v4, Landroid/app/ActivityManager$RunningAppProcessInfo;->pid:I
++
++    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++
++    move-result-object v4
++
++    invoke-interface {v3, v4}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
++
++    move-result v4
++
++    if-eqz v4, :cond_105
++
++    move v0, v5
++
++    goto :goto_120
++
++    .line 85
++    :cond_11f
++    move v0, v1
++
++    .line 87
++    :goto_120
++    if-nez v0, :cond_127
++
++    invoke-interface {v2}, Ljava/util/List;->size()I
++
++    move-result p0
++
++    return p0
++
++    .line 88
++    :cond_127
++    goto :goto_ec
++
++    .line 89
++    :cond_128
++    :goto_128
++    const/4 p0, -0x1
++
++    return p0
++
++    .line 59
++    :cond_12a
++    new-instance p0, Ljava/lang/IllegalStateException;
++
++    const-string p1, "Running app processes are unavailable"
++
++    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
++
++    throw p0
++
++    .line 55
++    :cond_132
++    new-instance p0, Ljava/lang/SecurityException;
++
++    const-string p1, "Settings does not have the system UID"
++
++    invoke-direct {p0, p1}, Ljava/lang/SecurityException;-><init>(Ljava/lang/String;)V
++
++    throw p0
++.end method
++
++.method static synthetic lambda$restartSelectedAsync$0(Landroid/content/Context;)V
++    .registers 3
++
++    .line 33
++    nop
++
++    .line 34
++    :try_start_1
++    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v0
++
++    const-string v1, "unica_s26u_spoof_apps"
++
++    invoke-static {v0, v1}, Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++
++    .line 33
++    invoke-static {v0}, Lio/mesalabs/unica/spoof/S26SpoofApps;->parse(Ljava/lang/String;)Ljava/util/Set;
++
++    move-result-object v0
++
++    .line 35
++    const/4 v1, 0x0
++
++    invoke-static {p0, v0, v1}, Lio/mesalabs/unica/spoof/ui/SpoofRestarter;->kill(Landroid/content/Context;Ljava/util/Collection;Z)I
++    :try_end_13
++    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_13} :catch_14
++
++    .line 38
++    goto :goto_1c
++
++    .line 36
++    :catch_14
++    move-exception p0
++
++    .line 37
++    const-string v0, "UnicaS26Spoof"
++
++    const-string v1, "Cannot close selected apps"
++
++    invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++
++    .line 39
++    :goto_1c
++    return-void
++.end method
++
++.method static restart(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
++    .registers 3
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/Exception;
++        }
++    .end annotation
++
++    .line 44
++    new-instance v0, Ljava/util/HashSet;
++
++    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
++
++    .line 45
++    invoke-interface {v0, p1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
++
++    .line 46
++    const/4 p1, 0x1
++
++    invoke-static {p0, v0, p1}, Lio/mesalabs/unica/spoof/ui/SpoofRestarter;->kill(Landroid/content/Context;Ljava/util/Collection;Z)I
++
++    move-result p0
++
++    .line 47
++    if-gez p0, :cond_12
++
++    const-string p0, "Saved. The app has not closed yet; this choice applies after it restarts."
++
++    return-object p0
++
++    .line 48
++    :cond_12
++    if-nez p0, :cond_17
++
++    const-string p0, "Saved. This choice applies when the app next opens."
++
++    return-object p0
++
++    .line 49
++    :cond_17
++    const-string p0, "Saved. Running app processes were closed; the next launch uses this choice."
++
++    return-object p0
++.end method
++
++.method public static restartSelectedAsync(Landroid/content/Context;)V
++    .registers 3
++
++    .line 30
++    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_a
++
++    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
++
++    move-result-object p0
++
++    .line 31
++    :cond_a
++    new-instance v0, Ljava/lang/Thread;
++
++    new-instance v1, Lio/mesalabs/unica/spoof/ui/SpoofRestarter$0;
++
++    invoke-direct {v1, p0}, Lio/mesalabs/unica/spoof/ui/SpoofRestarter$0;-><init>(Landroid/content/Context;)V
++
++    const-string p0, "UnicaS26SpoofRestart"
++
++    invoke-direct {v0, v1, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
++
++    .line 39
++    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
++
++    .line 40
++    return-void
++.end method

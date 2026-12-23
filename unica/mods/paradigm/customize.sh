@@ -247,15 +247,22 @@ ADD_TO_WORK_DIR "m3qxxx" "system" "system/lib64/libaudiosaplus_sec_legacy.so" 0 
 ADD_TO_WORK_DIR "m3qxxx" "system" "system/lib64/lib_SoundAlive_play_plus_ver900.so" 0 0 644 "u:object_r:system_lib_file:s0"
 ADD_TO_WORK_DIR "m3qxxx" "system" "system/lib64/lib_soundaliveresampler.so" 0 0 644 "u:object_r:system_lib_file:s0"
 ADD_TO_WORK_DIR "m3qxxx" "system" "system/priv-app/AudioMirroring/AudioMirroring.apk" 0 0 644 "u:object_r:system_file:s0"
-# AudioMirroring 4.2 (One UI 9.5 beta 2) requests REMOTE_DISPLAY_PROVIDER,
-# REGISTER_MEDIA_RESOURCE_OBSERVER and ACCESS_LOCAL_NETWORK. The S23U allowlist
-# lacks them and privapp permissions are enforced, so ship the matching XMLs.
-ADD_TO_WORK_DIR "m3qxxx" "system" "system/etc/permissions/privapp-permissions-com.samsung.android.audiomirroring.xml" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "m3qxxx" "system" "system/etc/default-permissions/default-permissions-com.samsung.android.audiomirroring.xml" 0 0 644 "u:object_r:system_file:s0"
+# Keep AudioMirroring 4.1.00.5 (One UI 9.0, SDK 37.0). 4.2.x (One UI 9.5) uses
+# the SDK 37.2 MediaRouter2 API (MediaRoute2Info.Builder.setRoutingType,
+# onCreateSession(SessionCreationParams)) and drops onCreateSystemRoutingSession,
+# so on the S23U SDK 37.0 framework it crash-loops with NoSuchMethodError as soon
+# as a Cast route appears and can never start a session. The 4.2-only
+# privapp/default-permission XMLs are therefore not shipped; stock S23U's
+# privapp-permissions-com.samsung.android.audiomirroring.xml covers 4.1.
 ADD_TO_WORK_DIR "m3qxxx" "system" "system/bin/audiomirroring" 0 2000 755 "u:object_r:audiomirroring_exec:s0"
 ADD_TO_WORK_DIR "m3qxxx" "system" "system/lib64/libaudiomirroring.so" 0 0 644 "u:object_r:system_lib_file:s0"
 ADD_TO_WORK_DIR "m3qxxx" "system" "system/lib64/libaudiomirroring_jni.audiomirroring.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
 ADD_TO_WORK_DIR "m3qxxx" "system" "system/lib64/libaudiomirroringservice.so" 0 0 644 "u:object_r:system_lib_file:s0"
+# NOTE: unica/mods/portrom-audio runs later and replaces part of this stack
+# with the S25 Ultra port (audioserver, libaudioflinger, libcorefx, SoundAlive
+# and SoundBooster EQ libraries, stage_policy.conf, speaker curves in the stock
+# policy manager) and removes the two orphaned vendor eraser/TFLite libraries.
+# If the firmware no longer matches, it skips and this S26U stack stays.
 # Use the S26U One UI 9 Audio Eraser engine, while retaining the
 # stock S23U libaudiopolicymanagerdefault.so for working SSC/A2DP routing. Keep
 # vendor libsecaudioinfo.so stock as its S26U counterpart breaks eSIM on dm3q.

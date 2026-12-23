@@ -8,23 +8,22 @@ Subject: [PATCH] Make mock location authentic with UN1CA toggle
  1 file changed, 24 insertions(+), 1 deletion(-)
 
 diff --git a/smali_classes2/com/android/server/location/provider/MockableLocationProvider.smali b/smali_classes2/com/android/server/location/provider/MockableLocationProvider.smali
-index aaa000001..bbb000001 100644
+index 8daea083..ae9d9e57 100644
 --- a/smali_classes2/com/android/server/location/provider/MockableLocationProvider.smali
 +++ b/smali_classes2/com/android/server/location/provider/MockableLocationProvider.smali
-@@ -444,7 +444,7 @@
-
+@@ -463,7 +463,7 @@
+ .end method
+ 
  .method public final setMockProviderLocation(Landroid/location/Location;)V
 -    .locals 3
 +    .locals 6
-
+ 
      iget-object v0, p0, Lcom/android/server/location/provider/MockableLocationProvider;->mOwnerLock:Ljava/lang/Object;
-
-     monitor-enter v0
-
-@@ -468,6 +468,30 @@
-
+ 
+@@ -488,6 +488,29 @@
+ 
      invoke-virtual {v1, p1}, Landroid/location/Location;->setIsFromMockProvider(Z)V
-
+ 
 +    invoke-static {}, Landroid/app/ActivityThread;->currentApplication()Landroid/app/Application;
 +
 +    move-result-object v3
@@ -48,7 +47,6 @@ index aaa000001..bbb000001 100644
 +    invoke-virtual {v1, v5}, Landroid/location/Location;->setIsFromMockProvider(Z)V
 +
 +    :cond_unica_mock_skip
-+
      iput-object v1, p0, Lcom/android/server/location/provider/MockLocationProvider;->mLocation:Landroid/location/Location;
      :try_end_0
      .catchall {:try_start_0 .. :try_end_0} :catchall_0

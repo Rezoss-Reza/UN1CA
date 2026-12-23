@@ -1,0 +1,431 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: UN1CA <unica@local>
+Subject: [PATCH] Add per-user app list for the S26 Ultra spoof
+
+Generated from settings/s26spoof/java.
+
+diff --git a/smali_classes7/io/mesalabs/unica/spoof/S26SpoofApps.smali b/smali_classes7/io/mesalabs/unica/spoof/S26SpoofApps.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes7/io/mesalabs/unica/spoof/S26SpoofApps.smali
+@@ -0,0 +1,420 @@
++.class public final Lio/mesalabs/unica/spoof/S26SpoofApps;
++.super Ljava/lang/Object;
++.source "S26SpoofApps.java"
++
++
++# static fields
++.field private static final DEFAULTS:Ljava/util/Set;
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "Ljava/util/Set<",
++            "Ljava/lang/String;",
++            ">;"
++        }
++    .end annotation
++.end field
++
++.field public static final KEY:Ljava/lang/String; = "unica_s26u_spoof_apps"
++
++.field public static final PROP:Ljava/lang/String; = "persist.sys.unica.galaxy_store_spoof"
++
++.field private static volatile sTarget:I
++
++
++# direct methods
++.method static constructor <clinit>()V
++    .registers 7
++
++    .line 25
++    new-instance v0, Ljava/util/HashSet;
++
++    const-string v5, "com.samsung.android.aicore"
++
++    const-string v6, "com.samsung.android.scloud"
++
++    const-string v1, "com.sec.android.app.samsungapps"
++
++    const-string v2, "com.samsung.android.smartsuggestions"
++
++    const-string v3, "com.samsung.android.intellivoiceservice"
++
++    const-string v4, "com.osp.app.signin"
++
++    filled-new-array/range {v1 .. v6}, [Ljava/lang/String;
++
++    move-result-object v1
++
++    invoke-static {v1}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
++
++    move-result-object v1
++
++    invoke-direct {v0, v1}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
++
++    invoke-static {v0}, Ljava/util/Collections;->unmodifiableSet(Ljava/util/Set;)Ljava/util/Set;
++
++    move-result-object v0
++
++    sput-object v0, Lio/mesalabs/unica/spoof/S26SpoofApps;->DEFAULTS:Ljava/util/Set;
++
++    .line 33
++    const/4 v0, -0x1
++
++    sput v0, Lio/mesalabs/unica/spoof/S26SpoofApps;->sTarget:I
++
++    return-void
++.end method
++
++.method private constructor <init>()V
++    .registers 1
++
++    .line 35
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++.method public static defaults()Ljava/util/Set;
++    .registers 2
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "()",
++            "Ljava/util/Set<",
++            "Ljava/lang/String;",
++            ">;"
++        }
++    .end annotation
++
++    .line 37
++    new-instance v0, Ljava/util/TreeSet;
++
++    sget-object v1, Lio/mesalabs/unica/spoof/S26SpoofApps;->DEFAULTS:Ljava/util/Set;
++
++    invoke-direct {v0, v1}, Ljava/util/TreeSet;-><init>(Ljava/util/Collection;)V
++
++    return-object v0
++.end method
++
++.method public static encode(Ljava/util/Set;)Ljava/lang/String;
++    .registers 4
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "(",
++            "Ljava/util/Set<",
++            "Ljava/lang/String;",
++            ">;)",
++            "Ljava/lang/String;"
++        }
++    .end annotation
++
++    .line 54
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++
++    .line 55
++    new-instance v1, Ljava/util/TreeSet;
++
++    invoke-direct {v1, p0}, Ljava/util/TreeSet;-><init>(Ljava/util/Collection;)V
++
++    invoke-virtual {v1}, Ljava/util/TreeSet;->iterator()Ljava/util/Iterator;
++
++    move-result-object p0
++
++    :goto_e
++    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v1
++
++    if-eqz v1, :cond_30
++
++    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v1
++
++    check-cast v1, Ljava/lang/String;
++
++    .line 56
++    invoke-static {v1}, Lio/mesalabs/unica/spoof/S26SpoofApps;->validPackage(Ljava/lang/String;)Z
++
++    move-result v2
++
++    if-nez v2, :cond_21
++
++    goto :goto_e
++
++    .line 57
++    :cond_21
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
++
++    move-result v2
++
++    if-eqz v2, :cond_2c
++
++    const/16 v2, 0xa
++
++    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
++
++    .line 58
++    :cond_2c
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    .line 59
++    goto :goto_e
++
++    .line 60
++    :cond_30
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    return-object p0
++.end method
++
++.method public static isDefault(Ljava/lang/String;)Z
++    .registers 2
++
++    .line 39
++    if-eqz p0, :cond_c
++
++    sget-object v0, Lio/mesalabs/unica/spoof/S26SpoofApps;->DEFAULTS:Ljava/util/Set;
++
++    invoke-interface {v0, p0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
++
++    move-result p0
++
++    if-eqz p0, :cond_c
++
++    const/4 p0, 0x1
++
++    goto :goto_d
++
++    :cond_c
++    const/4 p0, 0x0
++
++    :goto_d
++    return p0
++.end method
++
++.method public static isEnabledFor(Ljava/lang/String;)Z
++    .registers 3
++
++    .line 80
++    const/4 v0, 0x0
++
++    if-nez p0, :cond_4
++
++    return v0
++
++    .line 81
++    :cond_4
++    sget v1, Lio/mesalabs/unica/spoof/S26SpoofApps;->sTarget:I
++
++    .line 82
++    if-nez v1, :cond_9
++
++    return v0
++
++    .line 83
++    :cond_9
++    if-gez v1, :cond_14
++
++    sget-object v1, Lio/mesalabs/unica/spoof/S26SpoofApps;->DEFAULTS:Ljava/util/Set;
++
++    invoke-interface {v1, p0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
++
++    move-result p0
++
++    if-nez p0, :cond_14
++
++    return v0
++
++    .line 85
++    :cond_14
++    :try_start_14
++    const-string p0, "persist.sys.unica.galaxy_store_spoof"
++
++    invoke-static {p0, v0}, Landroid/os/SystemProperties;->getBoolean(Ljava/lang/String;Z)Z
++
++    move-result p0
++    :try_end_1a
++    .catch Ljava/lang/RuntimeException; {:try_start_14 .. :try_end_1a} :catch_1b
++
++    return p0
++
++    .line 86
++    :catch_1b
++    move-exception p0
++
++    .line 87
++    return v0
++.end method
++
++.method public static onAppInit(Landroid/content/Context;)V
++    .registers 4
++
++    .line 65
++    if-nez p0, :cond_3
++
++    return-void
++
++    .line 67
++    :cond_3
++    :try_start_3
++    const-string v0, "persist.sys.unica.galaxy_store_spoof"
++
++    const/4 v1, 0x0
++
++    invoke-static {v0, v1}, Landroid/os/SystemProperties;->getBoolean(Ljava/lang/String;Z)Z
++
++    move-result v0
++
++    if-nez v0, :cond_d
++
++    return-void
++
++    .line 68
++    :cond_d
++    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v0
++
++    const-string v2, "unica_s26u_spoof_apps"
++
++    invoke-static {v0, v2}, Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++
++    .line 69
++    invoke-static {v0}, Lio/mesalabs/unica/spoof/S26SpoofApps;->parse(Ljava/lang/String;)Ljava/util/Set;
++
++    move-result-object v0
++
++    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-interface {v0, p0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
++
++    move-result p0
++
++    if-eqz p0, :cond_26
++
++    const/4 v1, 0x1
++
++    :cond_26
++    sput v1, Lio/mesalabs/unica/spoof/S26SpoofApps;->sTarget:I
++    :try_end_28
++    .catch Ljava/lang/RuntimeException; {:try_start_3 .. :try_end_28} :catch_29
++
++    .line 72
++    goto :goto_2a
++
++    .line 70
++    :catch_29
++    move-exception p0
++
++    .line 73
++    :goto_2a
++    return-void
++.end method
++
++.method public static parse(Ljava/lang/String;)Ljava/util/Set;
++    .registers 6
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "(",
++            "Ljava/lang/String;",
++            ")",
++            "Ljava/util/Set<",
++            "Ljava/lang/String;",
++            ">;"
++        }
++    .end annotation
++
++    .line 47
++    if-nez p0, :cond_7
++
++    invoke-static {}, Lio/mesalabs/unica/spoof/S26SpoofApps;->defaults()Ljava/util/Set;
++
++    move-result-object p0
++
++    return-object p0
++
++    .line 48
++    :cond_7
++    new-instance v0, Ljava/util/TreeSet;
++
++    invoke-direct {v0}, Ljava/util/TreeSet;-><init>()V
++
++    .line 49
++    const-string v1, "[\\r\\n]+"
++
++    invoke-virtual {p0, v1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
++
++    move-result-object p0
++
++    array-length v1, p0
++
++    const/4 v2, 0x0
++
++    :goto_14
++    if-ge v2, v1, :cond_24
++
++    aget-object v3, p0, v2
++
++    invoke-virtual {v3}, Ljava/lang/String;->trim()Ljava/lang/String;
++
++    move-result-object v3
++
++    invoke-static {v3}, Lio/mesalabs/unica/spoof/S26SpoofApps;->validPackage(Ljava/lang/String;)Z
++
++    move-result v4
++
++    if-eqz v4, :cond_21
++
++    invoke-interface {v0, v3}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
++
++    :cond_21
++    add-int/lit8 v2, v2, 0x1
++
++    goto :goto_14
++
++    .line 50
++    :cond_24
++    return-object v0
++.end method
++
++.method public static validPackage(Ljava/lang/String;)Z
++    .registers 3
++
++    .line 42
++    if-eqz p0, :cond_14
++
++    invoke-virtual {p0}, Ljava/lang/String;->length()I
++
++    move-result v0
++
++    const/16 v1, 0xff
++
++    if-gt v0, v1, :cond_14
++
++    .line 43
++    const-string v0, "[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*"
++
++    invoke-virtual {p0, v0}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
++
++    move-result p0
++
++    if-eqz p0, :cond_14
++
++    const/4 p0, 0x1
++
++    goto :goto_15
++
++    :cond_14
++    const/4 p0, 0x0
++
++    .line 42
++    :goto_15
++    return p0
++.end method

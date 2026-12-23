@@ -1,5 +1,5 @@
 id=portrom-audio
 name=PortROM Audio
 author=PortROM By Lindir Music
-description=Optional PortROM V1.0.2 sounds and combined adaptive26 speaker processing, selected independently in UN1CA Settings after reboot.
+description=Native PortROM V1.0.2 sounds, S25 Ultra (SM-S938B) audio stack with S25 speaker curves, speaker tuning stages 1-2, and LHDC V5 A2DP source. Always on, no Settings switch.
 telegram=https://t.me/LindirContactTG

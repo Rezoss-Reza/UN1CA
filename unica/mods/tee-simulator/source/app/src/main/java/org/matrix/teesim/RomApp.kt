@@ -54,8 +54,13 @@ object RomApp {
     fun main(args: Array<String>) {
         require(args.size == 1)
         require(android.os.Process.myUid() == 0) { "ROM daemon requires uid 0" }
-        // Fail before probes, persistence or injection when a standalone backend owns this boot.
-        StartupGuard.check()
+        // Before probes, persistence or injection: if an enabled standalone backend owns this boot,
+        // stay idle (alive, doing nothing) instead of exiting, so init does not restart-loop us and
+        // the module keeps its keystore hook uncontested until the next reboot.
+        if (StartupGuard.blockedByCompetingInjector()) {
+            SystemLogger.info("RomApp: an enabled standalone TEE injector owns this boot; ROM staying idle")
+            java.util.concurrent.CountDownLatch(1).await()
+        }
         ServiceManager.waitForService("package")
         Looper.prepareMainLooper()
         val thread = ActivityThread.systemMain()
@@ -209,7 +214,9 @@ object RomApp {
             if (name == null) name = profiles.getJSONObject(0).optString("keybox")
             if (name.isNullOrEmpty() || name == "current") return
             val target = boxes.optString(name, "")
-            if (target.isEmpty() || target == currentXml) return
+            // readSetting() trims its output, so compare trimmed: an imported keybox usually
+            // ends with a newline, and an untrimmed compare rewrote (and logged) it every refresh.
+            if (target.isEmpty() || target.trim() == currentXml) return
             writeSetting(SETTING, target)
             SystemLogger.info("mirrored ROM-current to active profile keybox '$name'")
         } catch (e: Exception) {
@@ -238,11 +245,6 @@ object RomApp {
             put("strongBoxAvailable", h.strongBoxAvailable)
             put("attestVersionTee", h.effectiveInt("attestationVersion", Harvester.effectiveAttestation(h).second))
             put("attestVersionStrongBox", h.strongBoxAttestationVersion)
-            // No StrongBox keybox is provisioned for this ROM, so a StrongBox request would be
-            // signed by the TEE keybox: issuer=TEE but record=StrongBox, which no real hardware
-            // produces and Wallet/Integrity reject. Present StrongBox as unavailable to target
-            // apps so they fall back to the TEE path (a590a63 strongBoxForceBroken).
-            put("strongBoxForceBroken", true)
         }
         // Keep prior signers in memory when disabled so existing simulator blobs remain usable.
         val profiles = JSONArray(cachedProfiles.toString())

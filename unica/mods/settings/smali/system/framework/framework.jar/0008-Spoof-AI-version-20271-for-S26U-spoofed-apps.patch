@@ -1,0 +1,94 @@
+From 13aa85878dcfaedaf7c6cae023662d1940ec2fc3 Mon Sep 17 00:00:00 2001
+From: UN1CA <noreply@unica.local>
+Date: Sun, 20 Dec 2026 16:00:00 +0100
+Subject: [PATCH] Spoof AI version (20271) for S26U-spoofed apps
+
+---
+ .../android/feature/SemFloatingFeature.smali  | 15 ++++++-
+ .../mesalabs/unica/FloatingFeatureHooks.smali | 40 +++++++++++++++++++
+ 2 files changed, 54 insertions(+), 1 deletion(-)
+
+diff --git a/smali_classes6/com/samsung/android/feature/SemFloatingFeature.smali b/smali_classes6/com/samsung/android/feature/SemFloatingFeature.smali
+index 776d0a6..e1e17a1 100644
+--- a/smali_classes6/com/samsung/android/feature/SemFloatingFeature.smali
++++ b/smali_classes6/com/samsung/android/feature/SemFloatingFeature.smali
+@@ -543,7 +543,7 @@
+ .end method
+ 
+ .method public whitelist getInt(Ljava/lang/String;)I
+-    .locals 1
++    .locals 2
+ 
+     const/4 v0, -0x1
+ 
+@@ -556,6 +556,19 @@
+     return v0
+ 
+     :cond_0
++    invoke-static {p1}, Lio/mesalabs/unica/FloatingFeatureHooks;->onGetInt(Ljava/lang/String;)Ljava/lang/Integer;
++
++    move-result-object v1
++
++    if-eqz v1, :cond_unica_int
++
++    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
++
++    move-result p0
++
++    return p0
++
++    :cond_unica_int
+     iget-object p0, p0, Lcom/samsung/android/feature/SemFloatingFeature;->mFeatureList:Ljava/util/Hashtable;
+ 
+     invoke-virtual {p0, p1}, Ljava/util/Hashtable;->get(Ljava/lang/Object;)Ljava/lang/Object;
+diff --git a/smali_classes6/io/mesalabs/unica/FloatingFeatureHooks.smali b/smali_classes6/io/mesalabs/unica/FloatingFeatureHooks.smali
+index 1905b95..3133b71 100644
+--- a/smali_classes6/io/mesalabs/unica/FloatingFeatureHooks.smali
++++ b/smali_classes6/io/mesalabs/unica/FloatingFeatureHooks.smali
+@@ -304,3 +304,43 @@
+     :cond_5
+     return-object v0
+ .end method
++
++.method public static blacklist onGetInt(Ljava/lang/String;)Ljava/lang/Integer;
++    .locals 1
++
++    const-string v0, "SEC_FLOATING_FEATURE_COMMON_CONFIG_AI_VERSION"
++
++    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-nez v0, :cond_0
++
++    const/4 p0, 0x0
++
++    return-object p0
++
++    :cond_0
++    invoke-static {}, Landroid/app/ActivityThread;->currentPackageName()Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-static {v0}, Lio/mesalabs/unica/spoof/S26SpoofApps;->isEnabledFor(Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-nez v0, :cond_1
++
++    const/4 p0, 0x0
++
++    return-object p0
++
++    :cond_1
++    const/16 v0, 0x4f2f
++
++    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++
++    move-result-object p0
++
++    return-object p0
++.end method
+-- 
+2.43.0
+

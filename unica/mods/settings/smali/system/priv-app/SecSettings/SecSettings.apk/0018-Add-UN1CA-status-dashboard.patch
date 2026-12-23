@@ -4310,7 +4310,7 @@ diff --git a/smali_classes4/io/mesalabs/unica/dashboard/QuickTogglesController.s
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/dashboard/QuickTogglesController.smali
-@@ -0,0 +1,2212 @@
+@@ -0,0 +1,2198 @@
 +.class public final Lio/mesalabs/unica/dashboard/QuickTogglesController;
 +.super Lio/mesalabs/unica/dashboard/DashController;
 +.source "QuickTogglesController.java"
@@ -4361,7 +4361,7 @@ new file mode 100644
 +
 +# direct methods
 +.method static constructor <clinit>()V
-+    .registers 18
++    .registers 17
 +
 +    .line 34
 +    const-string v0, "content://com.llsl.viper4android.unica"
@@ -4372,7 +4372,7 @@ new file mode 100644
 +
 +    sput-object v0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->VIPER:Landroid/net/Uri;
 +
-+    .line 42
++    .line 43
 +    const-string v0, "unica_dash_toggle_blur"
 +
 +    const-string v1, "ic_unica_dash_blur"
@@ -4457,20 +4457,6 @@ new file mode 100644
 +
 +    move-result-object v10
 +
-+    const-string v0, "unica_dash_toggle_portrom"
-+
-+    const-string v1, "ic_unica_dash_music"
-+
-+    const-string v2, "portrom"
-+
-+    const-string v3, "io.mesalabs.unica.portrom.PortRomAudioPreferenceController"
-+
-+    const-string v4, "unica_portrom_audio"
-+
-+    filled-new-array {v2, v3, v4, v0, v1}, [Ljava/lang/String;
-+
-+    move-result-object v11
-+
 +    const-string v0, "unica_dash_toggle_secure_ss"
 +
 +    const-string v1, "ic_unica_dash_lock"
@@ -4483,7 +4469,7 @@ new file mode 100644
 +
 +    filled-new-array {v2, v3, v4, v0, v1}, [Ljava/lang/String;
 +
-+    move-result-object v12
++    move-result-object v11
 +
 +    const-string v0, "unica_dash_toggle_ss_detection"
 +
@@ -4497,7 +4483,7 @@ new file mode 100644
 +
 +    filled-new-array {v2, v3, v4, v0, v1}, [Ljava/lang/String;
 +
-+    move-result-object v13
++    move-result-object v12
 +
 +    const-string v0, "unica_dash_toggle_mock_location"
 +
@@ -4511,7 +4497,7 @@ new file mode 100644
 +
 +    filled-new-array {v2, v3, v4, v0, v1}, [Ljava/lang/String;
 +
-+    move-result-object v14
++    move-result-object v13
 +
 +    const-string v0, "unica_dash_toggle_store_spoof"
 +
@@ -4525,7 +4511,7 @@ new file mode 100644
 +
 +    filled-new-array {v2, v3, v4, v0, v1}, [Ljava/lang/String;
 +
-+    move-result-object v15
++    move-result-object v14
 +
 +    const-string v0, "unica_dash_toggle_gphotos"
 +
@@ -4539,7 +4525,7 @@ new file mode 100644
 +
 +    filled-new-array {v2, v3, v4, v0, v1}, [Ljava/lang/String;
 +
-+    move-result-object v16
++    move-result-object v15
 +
 +    const-string v0, "unica_dash_toggle_now_nudge"
 +
@@ -4553,9 +4539,9 @@ new file mode 100644
 +
 +    filled-new-array {v2, v3, v4, v0, v1}, [Ljava/lang/String;
 +
-+    move-result-object v17
++    move-result-object v16
 +
-+    filled-new-array/range {v5 .. v17}, [[Ljava/lang/String;
++    filled-new-array/range {v5 .. v16}, [[Ljava/lang/String;
 +
 +    move-result-object v0
 +

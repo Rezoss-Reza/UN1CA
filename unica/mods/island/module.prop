@@ -4,5 +4,5 @@ author=sampple-korea
 description=Native SystemUI status-bar island with a dedicated UN1CA Settings menu.
 upstreamAuthor=sampple-korea
 source=https://github.com/sampple-korea/dynamicisland
-sourceRevision=439f68116d910004505cea2dba65e58e3b1d1b0f
+sourceRevision=5efc58640a5e15960ab1e1828ea666bc59fa8df0
 license=MIT (upstream); GPL-3.0-or-later (native adapter)

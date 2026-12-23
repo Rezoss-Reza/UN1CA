@@ -72,3 +72,5 @@ unica/mods/tee-simulator/source/gradlew.bat binary
 
 # Patch hunks target CRLF upstream sources; keep CR bytes as-is.
 unica/mods/konabess/app-patches/0001-UN1CA-system-app-root-helper.patch -text
+unica/mods/portrom-audio/s25u/kit/reference/target/vendor/etc/audio_policy_volumes.xml -text
+unica/mods/portrom-audio/s25u/payload/system/system/bin/* binary

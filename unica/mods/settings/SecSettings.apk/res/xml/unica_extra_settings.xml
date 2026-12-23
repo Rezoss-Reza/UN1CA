@@ -13,6 +13,7 @@
     <SecSwitchPreference android:title="@string/unica_secure_ss_title" android:key="unica_secure_ss" settings:controller="io.mesalabs.unica.settings.wm.SecureScreenshotPreferenceController" />
     <SecSwitchPreference android:title="@string/unica_ss_detection_title" android:key="unica_ss_detection" settings:controller="io.mesalabs.unica.settings.wm.CaptureDetectionPreferenceController" />
     <SecSwitchPreference android:title="@string/unica_mock_location_title" android:key="unica_mock_location" settings:controller="io.mesalabs.unica.settings.extra.MockLocationPreferenceController" />
+    <SecDropDownPreference android:title="@string/unica_mock_location_app_title" android:key="unica_mock_location_app" android:summary="%s" settings:controller="io.mesalabs.unica.settings.extra.MockLocationAppPreferenceController" />
     <SeslPreferenceCaption android:title="@string/unica_mock_location_summary" android:key="unica_mock_location_caption" />
     <SecPreferenceCategory android:key="unica_dash_adv_ai" android:title="@string/unica_dash_cat_ai" />
     <SecSwitchPreference android:title="@string/unica_now_nudge_experimental_title" android:key="unica_now_nudge_experimental" settings:controller="io.mesalabs.unica.settings.extra.NowNudgeExperimentalPreferenceController" />

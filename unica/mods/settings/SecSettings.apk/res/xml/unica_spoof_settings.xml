@@ -15,7 +15,10 @@
     </SecPreference>
     <SecPreferenceCategory android:key="unica_dash_spoof_apps" android:title="@string/unica_dash_cat_app_spoof" />
     <SecSwitchPreference android:title="@string/unica_games_spoof_title" android:key="unica_games_spoof" settings:controller="io.mesalabs.unica.settings.extra.GamesPropsPreferenceController" />
-    <SecSwitchPreference android:title="@string/unica_galaxy_store_spoof_title" android:key="unica_galaxy_store_spoof" settings:controller="io.mesalabs.unica.settings.extra.GalaxyStoreSpoofPreferenceController" />
+    <SecSwitchPreferenceScreen android:title="@string/unica_galaxy_store_spoof_title" android:key="unica_galaxy_store_spoof" settings:controller="io.mesalabs.unica.settings.extra.GalaxyStoreSpoofPreferenceController">
+        <intent android:targetPackage="com.android.settings" android:targetClass="io.mesalabs.unica.spoof.ui.S26SpoofAppsActivity" />
+    </SecSwitchPreferenceScreen>
+    <SeslPreferenceCaption android:title="@string/unica_galaxy_store_spoof_summary" android:key="unica_galaxy_store_spoof_caption" />
     <SecSwitchPreference android:title="@string/unica_gphotos_title" android:key="unica_gphotos" settings:controller="io.mesalabs.unica.settings.extra.GooglePhotosPreferenceController" />
     <SecPreferenceCategory android:key="unica_design_141126_unica_spoof_settings_2" android:title="@string/unica_dash_cat_privacy" />
     <SecPreference android:title="@string/unica_hma_privacy_title" android:key="unica_hma_privacy" android:summary="@string/unica_hma_privacy_summary" android:fragment="io.mesalabs.unica.settings.spoof.HideDeveloperStatusFragment" />

@@ -37,7 +37,8 @@ public final class QuickTogglesController extends DashController implements Life
      * {id, controller, preference key, label string, icon}. Only controllers whose
      * isChecked/setChecked work without their own row being displayed are listed.
      * Left out on purpose: Relax SDHMS (needs its page to load state first), Adcert,
-     * PIF/Keybox (cast their row), speaker profile, and the "Use with care" switches.
+     * PIF/Keybox (cast their row), and the "Use with care" switches. PortROM audio
+     * and the speaker profile are built into the ROM and have no switch.
      */
     private static final String[][] CATALOG = {
         {"blur", "io.mesalabs.unica.settings.ui.LiveBlurPreferenceController", "unica_native_blur", "unica_dash_toggle_blur", "ic_unica_dash_blur"},
@@ -46,7 +47,6 @@ public final class QuickTogglesController extends DashController implements Life
         {"games", "io.mesalabs.unica.settings.extra.GamesPropsPreferenceController", "unica_games_spoof", "unica_dash_toggle_games", "ic_unica_dash_games"},
         {"vulkan", "io.mesalabs.unica.settings.ui.VulkanPreferenceController", "unica_vulkan", "unica_dash_toggle_vulkan", "ic_unica_dash_gpu"},
         {"boot_sound", "io.mesalabs.unica.settings.ui.BootSoundPreferenceController", "unica_boot_sound", "unica_dash_toggle_boot_sound", "ic_unica_dash_power"},
-        {"portrom", "io.mesalabs.unica.portrom.PortRomAudioPreferenceController", "unica_portrom_audio", "unica_dash_toggle_portrom", "ic_unica_dash_music"},
         {"secure_ss", "io.mesalabs.unica.settings.wm.SecureScreenshotPreferenceController", "unica_secure_ss", "unica_dash_toggle_secure_ss", "ic_unica_dash_lock"},
         {"ss_detection", "io.mesalabs.unica.settings.wm.CaptureDetectionPreferenceController", "unica_ss_detection", "unica_dash_toggle_ss_detection", "ic_unica_dash_eye"},
         {"mock_location", "io.mesalabs.unica.settings.extra.MockLocationPreferenceController", "unica_mock_location", "unica_dash_toggle_mock_location", "ic_unica_dash_location"},

@@ -1,0 +1,38 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: @rezoss_reza <rezoss@local>
+Date: Sun, 20 Dec 2026 08:06:39 +0100
+Subject: [PATCH] Use the call captions language for scam detection
+
+TuiFunctionFeature.getScamDetectionDefaultLanguage returned the first language of
+CscFeature_VoiceCall_ConfigScamDetectionSolution (en-US), so the Scam detection screen
+demanded the en-US language pack and an en-US captions language. For samsung_scam it
+now returns the call captions language (call_transcript_language, same fallback as
+SivsLanguageManager). The verdict comes from the multilingual local Gemma model.
+
+diff --git a/smali/com/samsung/android/app/telephonyui/feature/TuiFunctionFeature.smali b/smali/com/samsung/android/app/telephonyui/feature/TuiFunctionFeature.smali
+--- a/smali/com/samsung/android/app/telephonyui/feature/TuiFunctionFeature.smali
++++ b/smali/com/samsung/android/app/telephonyui/feature/TuiFunctionFeature.smali
+@@ -810,6 +810,21 @@
+ 
+     :cond_1
+     :goto_0
++    if-eqz v0, :rezoss_scam_lang_done
++
++    const-string v2, "samsung_scam"
++
++    invoke-virtual {v0, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result v2
++
++    if-eqz v2, :rezoss_scam_lang_done
++
++    invoke-static {}, Lba/n0;->b()Ljava/lang/String;
++
++    move-result-object v1
++
++    :rezoss_scam_lang_done
+     const-string v2, "getScamDetectionDefaultLanguage CscFeature_VoiceCall_ConfigScamDetectionSolution : %s, defLanguage : %s"
+ 
+     filled-new-array {v0, v1}, [Ljava/lang/Object;
+-- 
+2.43.0

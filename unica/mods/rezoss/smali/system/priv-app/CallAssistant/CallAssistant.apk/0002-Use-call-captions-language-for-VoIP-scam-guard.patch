@@ -1,0 +1,26 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: @rezoss_reza <rezoss@local>
+Date: Sun, 20 Dec 2026 08:06:39 +0100
+Subject: [PATCH] Use the call captions language for VoIP scam guard
+
+VoipScamGuard (tm1.c) disabled itself when call_transcript_language was not in the CSC
+scam language list. Accept any call captions language.
+
+diff --git a/smali/tm1.smali b/smali/tm1.smali
+--- a/smali/tm1.smali
++++ b/smali/tm1.smali
+@@ -125,12 +125,6 @@
+     return-object p0
+ 
+     :cond_4
+-    invoke-interface {v0, p0}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_5
+-
+     return-object p0
+ 
+     :cond_5
+-- 
+2.43.0

@@ -6,38 +6,42 @@ Subject: [PATCH] Allow local SCPM allowlist packages
 Samsung SCPM can overwrite AudioMirroring's private ALLOW_LIST with only
 com.spotify.music. Keep the stock SCPM flow intact, but also accept exact
 packages from Settings.System.unica_scpm_allowlist_packages at runtime.
-Ported to AudioMirroring 4.2.00.4 (One UI 9.5 beta 2): j1/e -> k3/e.
-Ported to AudioMirroring 4.2.00.5 (One UI 9.5 beta 3): k3/e lock i -> j,
-list j -> k, null check e4/i -> v4/h; .locals 5 unchanged.
 ---
+ .../service/MediaRoute2MirroringProviderService.smali          |  2 ++
+ smali/j1/e.smali                                               | 53 +++++++++++++++++
+ 2 files changed, 55 insertions(+)
 
+diff --git a/smali/com/samsung/android/audiomirroring/service/MediaRoute2MirroringProviderService.smali b/smali/com/samsung/android/audiomirroring/service/MediaRoute2MirroringProviderService.smali
+index 1111111..2222222 100644
 --- a/smali/com/samsung/android/audiomirroring/service/MediaRoute2MirroringProviderService.smali
 +++ b/smali/com/samsung/android/audiomirroring/service/MediaRoute2MirroringProviderService.smali
-@@ -2601,6 +2601,8 @@
- 
-     iput-object v0, p0, Lcom/samsung/android/audiomirroring/service/MediaRoute2MirroringProviderService;->h:Landroid/content/Context;
- 
-+    sput-object v0, Lk3/e;->unicaContext:Landroid/content/Context;
+@@ -2769,6 +2769,8 @@
+
+     iput-object v1, p0, Lcom/samsung/android/audiomirroring/service/MediaRoute2MirroringProviderService;->h:Landroid/content/Context;
+
++    sput-object v1, Lj1/e;->h:Landroid/content/Context;
 +
-     new-instance v1, Lj3/i0;
- 
-     iget-object v2, p0, Lcom/samsung/android/audiomirroring/service/MediaRoute2MirroringProviderService;->u:Lkotlinx/coroutines/internal/d;
---- a/smali/k3/e.smali
-+++ b/smali/k3/e.smali
-@@ -26,6 +26,8 @@
- 
- .field public static k:Ljava/util/ArrayList;
- 
-+.field public static unicaContext:Landroid/content/Context;
+     invoke-static {}, LV/a;->k()Ljava/lang/String;
+
+     move-result-object v1
+diff --git a/smali/j1/e.smali b/smali/j1/e.smali
+index 3333333..4444444 100644
+--- a/smali/j1/e.smali
++++ b/smali/j1/e.smali
+@@ -18,6 +18,8 @@
+
+ .field public static g:I
+
++.field public static h:Landroid/content/Context;
 +
- .field public static volatile l:J
- 
- .field public static volatile m:J
-@@ -79,6 +81,57 @@
- 
-     invoke-static {p0, v0}, Lv4/h;->e(Ljava/lang/Object;Ljava/lang/String;)V
- 
-+    sget-object v0, Lk3/e;->unicaContext:Landroid/content/Context;
+
+ # direct methods
+ .method static constructor <clinit>()V
+@@ -61,6 +63,57 @@
+
+     invoke-static {p0, v0}, LD1/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
+
++    sget-object v0, Lj1/e;->h:Landroid/content/Context;
 +
 +    if-eqz v0, :cond_unica_settings_done
 +
@@ -72,7 +76,7 @@ list j -> k, null check e4/i -> v4/h; .locals 5 unchanged.
 +
 +    move-result-object v2
 +
-+    invoke-virtual {v2, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    invoke-static {v2, p0}, LD1/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
 +
 +    move-result v2
 +
@@ -88,6 +92,8 @@ list j -> k, null check e4/i -> v4/h; .locals 5 unchanged.
 +    goto :goto_unica_settings_loop
 +
 +    :cond_unica_settings_done
-     sget-object v0, Lk3/e;->j:Ljava/lang/Object;
- 
-     monitor-enter v0
+     sget-object v0, Lj1/e;->d:Ljava/util/ArrayList;
+
+     invoke-interface {v0}, Ljava/util/List;->size()I
+--
+2.43.0

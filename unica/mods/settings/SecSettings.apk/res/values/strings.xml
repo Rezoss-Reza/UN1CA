@@ -35,6 +35,7 @@
     <string name="unica_dialog_reboot_title">Restart required</string>
     <string name="unica_extra_settings_title">Extra settings</string>
     <string name="unica_galaxy_store_spoof_title">Spoof Apps as S26 Ultra</string>
+    <string name="unica_galaxy_store_spoof_summary">Selected apps see a Galaxy S26 Ultra (SM-S948B) on One UI 9.5. Tap to choose apps; Galaxy Store, Samsung Account and Samsung AI services are selected by default.</string>
     <string name="unica_games_spoof_title">Unlock higher FPS in games</string>
     <string name="unica_gphotos_title">Unlimited storage on Google Photos</string>
     <string name="unica_noti_ai_json_title">Enable NotiAI JSON (need reboot)</string>
@@ -88,7 +89,9 @@
     <string name="unica_menu_item_reboot_recovery_title">Reboot to Recovery</string>
     <string name="unica_menu_item_reboot_title">Reboot</string>
     <string name="unica_menu_reboot_title">Reboot options</string>
-    <string name="unica_mock_location_summary">Blocks GNSS fixes; mock attribution and permissions stay unchanged.</string>
+    <string name="unica_mock_location_summary">Lets the selected app set a fake location without turning on Developer options. Real GPS keeps working whenever no fake location is set.</string>
+    <string name="unica_mock_location_app_title">Mock location app</string>
+    <string name="unica_mock_location_app_none">None</string>
     <string name="unica_mock_location_title">Mock Location</string>
     <string name="unica_native_blur_title">Enable live blur effect</string>
     <string name="unica_pif_custom_title">Import custom PIF props from file</string>

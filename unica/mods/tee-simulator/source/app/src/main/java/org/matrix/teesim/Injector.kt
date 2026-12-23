@@ -121,7 +121,8 @@ class Injector(private val moduleDir: File) {
 
     private fun inject(pid: Int): Boolean {
         return try {
-            StartupGuard.check()
+            // Stand down quietly (no injection) if a standalone injector became active after boot.
+            if (StartupGuard.blockedByCompetingInjector()) return false
             val maps = File("/proc/$pid/maps").readText()
             require(!maps.contains("libteesim_keymint.so") &&
                 !maps.contains("libunica_teesim.so")) { "TEE interceptor already loaded" }

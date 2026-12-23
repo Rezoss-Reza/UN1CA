@@ -17,6 +17,23 @@ inline std::map<std::string,std::string> driverSignatures(const Bytes& b){
   require(syms.sh_link<sections.size()&&syms.sh_entsize==sizeof(Elf64_Sym)&&syms.sh_size%sizeof(Elf64_Sym)==0,"Invalid GPU symbol table");auto strings=sections[syms.sh_link];
   auto symbol=[&](size_t i){require(i<syms.sh_size/sizeof(Elf64_Sym),"Bad GPU relocation symbol");return elfRead<Elf64_Sym>(b,syms.sh_offset+i*sizeof(Elf64_Sym));};
   auto symbolName=[&](const Elf64_Sym& s){require(s.st_name<strings.sh_size,"Invalid GPU symbol name");return strz(b,strings.sh_offset+s.st_name,strings.sh_offset+strings.sh_size);};
+  // Section-relative targets (".text+0xbe278") move whenever unrelated code or
+  // data before them grows in a firmware update. Name them by the function or
+  // object that contains the address instead, so only a real change to the
+  // audited code or to what it references alters the signature.
+  std::vector<Elf64_Sym> anchors;
+  for(size_t i=0;i<syms.sh_size/sizeof(Elf64_Sym);i++){auto s=symbol(i);auto t=ELF64_ST_TYPE(s.st_info);
+   if((t==STT_FUNC||t==STT_OBJECT)&&s.st_size>0&&s.st_shndx<sections.size()&&s.st_name!=0)anchors.push_back(s);}
+  auto anchorName=[&](const Elf64_Sym& s){auto n=symbolName(s);
+   // Drop compiler-numbered local suffixes (".2470"), which renumber between builds.
+   auto d=n.find_last_of('.');if(d!=std::string::npos&&d+1<n.size()&&n.find_first_not_of("0123456789",d+1)==std::string::npos)n.erase(d);return n;};
+  auto signatureSectionTarget=[&](Bytes& sig,const Elf64_Sym& target,int64_t addend){
+   const uint64_t address=target.st_value+uint64_t(addend);const Elf64_Sym* best=nullptr;
+   for(const auto& a:anchors){if(a.st_shndx!=target.st_shndx||a.st_value>address)continue;
+    if(address<a.st_value+a.st_size){best=&a;break;}
+    if(!best||a.st_value>best->st_value)best=&a;}
+   if(!best){signatureNumber(sig,uint64_t(addend));return;}
+   signatureText(sig,"@"+anchorName(*best));signatureNumber(sig,address-best->st_value);};
   for(size_t i=0;i<syms.sh_size/sizeof(Elf64_Sym);i++){
    auto f=symbol(i);auto name=symbolName(f);
    if(name!="adreno_device_probe"&&name!="adreno_of_parse_pwrlevels"&&name!="kgsl_bus_init"&&name!="gen7_build_rpmh_tables")continue;
@@ -30,6 +47,7 @@ inline std::map<std::string,std::string> driverSignatures(const Bytes& b){
      if(target.st_shndx<sections.size()){
       auto data=sections[target.st_shndx];signatureText(signature,sectionName(data));
       if(data.sh_flags&SHF_STRINGS){require(r.r_addend>=0&&target.st_value<data.sh_size&&uint64_t(r.r_addend)<data.sh_size-target.st_value,"Invalid GPU string relocation");signatureText(signature,strz(b,data.sh_offset+target.st_value+r.r_addend,data.sh_offset+data.sh_size));}
+      else if(ELF64_ST_TYPE(target.st_info)==STT_SECTION)signatureSectionTarget(signature,target,r.r_addend);
       else signatureNumber(signature,r.r_addend);
      }else{signatureText(signature,"external");signatureNumber(signature,r.r_addend);}
     }
@@ -39,13 +57,14 @@ inline std::map<std::string,std::string> driverSignatures(const Bytes& b){
 }
 inline void verifyDriver(const Bytes& b){
  // The earlier exact audited module remains supported even if its ELF names
- // were emitted differently. New builds use code + relocation identities.
+ // were emitted differently. New builds use code + relocation identities, with
+ // section-relative targets named by symbol (ZK4 and ZL3 hash the same).
  if(sha(b)=="16cb910e20983d9ff90c8eb11eb075310af50411d45853e7925282ac240f3ecc")return;
  const std::map<std::string,std::string> expected={
-  {"adreno_device_probe","1b87e7b0475d53b218d02dd8862487af2e2632dded563887ddd119cc5a4cb012"},
+  {"adreno_device_probe","046a2ff39790e506243dc886fe83612fb610bd82794e23614fdb287eed804b06"},
   {"adreno_of_parse_pwrlevels","6ac176b1f23c0ed14f360f7bd16ede5ed1caf187e5900268477fe8cb746377a7"},
-  {"kgsl_bus_init","48d4290339ec3139173960e1923c23bf29a22e5d834f64c31d8ee268e45712a2"},
-  {"gen7_build_rpmh_tables","bcb8d646b77d137fdedaf17c6c98740fb3a2388d0f03b126c165989029e298d9"}
+  {"kgsl_bus_init","5bb9ae1451b1e3364ecb95c97bf3833812ae9506d49af41e2b3f6627a21c6129"},
+  {"gen7_build_rpmh_tables","0fb1c2e42191006765870544f4ee72432ef42c44cd0ba47421cd3d7908d78745"}
  };
  const auto actual=driverSignatures(b);
  for(const auto& p:expected)require(actual.at(p.first)==p.second,"GPU table-handling capability changed: "+p.first+". Saved profiles remain available; review this driver change before Apply");

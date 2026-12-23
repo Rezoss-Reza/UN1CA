@@ -6,7 +6,9 @@ Subject: [PATCH] Mirror Privacy Display activate status
 diff --git a/smali_classes2/com/android/server/wm/WindowManagerService.smali b/smali_classes2/com/android/server/wm/WindowManagerService.smali
 --- a/smali_classes2/com/android/server/wm/WindowManagerService.smali
 +++ b/smali_classes2/com/android/server/wm/WindowManagerService.smali
-@@ -31215,6 +31215,10 @@
+@@ -37076,10 +37076,14 @@
+ 
+     const-string/jumbo v4, "pd_main_enabled"
  
      invoke-static {v3, v4, p1}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
  
@@ -14,6 +16,11 @@ diff --git a/smali_classes2/com/android/server/wm/WindowManagerService.smali b/s
 +
 +    invoke-static {v3, v4, p1}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 +
-     :cond_0
+     :cond_rezoss_controller
      iget-object p0, p0, Lcom/android/server/wm/WindowManagerService;->mExt:Lcom/android/server/wm/WindowManagerServiceExt;
  
+     if-eqz p0, :cond_rezoss_restore
+ 
+-- 
+2.51.0
+

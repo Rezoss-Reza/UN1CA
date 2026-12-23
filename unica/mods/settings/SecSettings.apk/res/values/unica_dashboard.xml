@@ -4,7 +4,7 @@
     <string name="unica_dash_look_title">Look &amp; feel</string>
     <string name="unica_dash_look_summary">Dynamic Island, Quick Tiles, fonts, blur</string>
     <string name="unica_dash_sound_title">Sound</string>
-    <string name="unica_dash_sound_summary">ViPER4Android, speaker profile, PortROM audio</string>
+    <string name="unica_dash_sound_summary">ViPER4Android, boot sound</string>
     <string name="unica_dash_battery_title">Battery &amp; performance</string>
     <string name="unica_dash_battery_summary">Battery Saving, power schedule, GPU, SDHMS</string>
     <string name="unica_dash_camera_title">Camera</string>
@@ -87,7 +87,6 @@
     <string name="unica_dash_toggle_games">Games FPS unlock</string>
     <string name="unica_dash_toggle_vulkan">Vulkan renderer</string>
     <string name="unica_dash_toggle_boot_sound">Boot sound</string>
-    <string name="unica_dash_toggle_portrom">PortROM audio</string>
     <string name="unica_dash_toggle_secure_ss">Secure screenshots</string>
     <string name="unica_dash_toggle_ss_detection">Hide screen capture</string>
     <string name="unica_dash_toggle_mock_location">Mock location</string>
