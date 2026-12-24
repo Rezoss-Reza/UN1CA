@@ -10,7 +10,11 @@ features, default OFF) a new eased list is returned (log-ratio space,
 w9.c curve table is never mutated and any failure returns the native
 list. Samsung's UW<->W jump is preserved when present in the native
 list. Settings switch is added after sc.p1.onCreatePreferences leaves
-its synchronized block. No register-count or control-flow changes.
+its synchronized block; it is a self-contained SwitchPreference
+subclass because sc.p1.onResume() replaces every preference's change
+listener with sc.j1 (which rejects unknown keys) and the stock
+SwitchPreference does not sync camera_switch_layout's @id/switch_widget.
+No register-count or control-flow changes.
 Helper classes go in classes5 (package com.rezoss.camera.smoothzoom).
 
 Credits: idea and Camera 17.0.00.43 zoom-path research by AhmdHaris,
@@ -51,7 +55,7 @@ index 31f558d..6c26a86 100644
      :goto_2
 diff --git a/smali_classes5/com/rezoss/camera/smoothzoom/SmoothZoom.smali b/smali_classes5/com/rezoss/camera/smoothzoom/SmoothZoom.smali
 new file mode 100644
-index 0000000..1223196
+index 0000000..4942c89
 --- /dev/null
 +++ b/smali_classes5/com/rezoss/camera/smoothzoom/SmoothZoom.smali
 @@ -0,0 +1,1336 @@
@@ -104,7 +108,7 @@ index 0000000..1223196
 +
 +    const/4 v0, 0x4
 +
-+    .line 44
++    .line 49
 +    new-array v0, v0, [F
 +
 +    fill-array-data v0, :array_0
@@ -127,7 +131,7 @@ index 0000000..1223196
 +.method private constructor <init>()V
 +    .locals 0
 +
-+    .line 57
++    .line 62
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
 +    return-void
@@ -148,14 +152,14 @@ index 0000000..1223196
 +
 +    goto :goto_0
 +
-+    .line 90
++    .line 95
 +    :cond_0
 +    :try_start_0
 +    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 +
 +    move-result-object p0
 +
-+    .line 91
++    .line 96
 +    invoke-static {p0}, Lcom/rezoss/camera/smoothzoom/SmoothZoom;->isEnabled(Landroid/content/Context;)Z
 +
 +    move-result v0
@@ -164,7 +168,7 @@ index 0000000..1223196
 +
 +    goto :goto_0
 +
-+    .line 92
++    .line 97
 +    :cond_1
 +    invoke-static {p0, p1, p2, p3}, Lcom/rezoss/camera/smoothzoom/SmoothZoom;->build(Landroid/content/Context;Ljava/util/ArrayList;II)Ljava/util/ArrayList;
 +
@@ -179,7 +183,7 @@ index 0000000..1223196
 +    :catchall_0
 +    move-exception p0
 +
-+    .line 95
++    .line 100
 +    const-string p2, "RezossSmoothZoom"
 +
 +    const-string p3, "fallback to native curve"
@@ -214,7 +218,7 @@ index 0000000..1223196
 +    :cond_1
 +    const/4 v4, 0x0
 +
-+    .line 196
++    .line 201
 +    aget v5, p0, v4
 +
 +    float-to-double v8, v5
@@ -250,7 +254,7 @@ index 0000000..1223196
 +
 +    if-ge v5, v0, :cond_5
 +
-+    .line 199
++    .line 204
 +    invoke-static/range {v6 .. v11}, Lcom/rezoss/camera/smoothzoom/SmoothZoom;->coord(DDD)D
 +
 +    move-result-wide v0
@@ -263,7 +267,7 @@ index 0000000..1223196
 +
 +    sub-double v0, v0, p1
 +
-+    .line 200
++    .line 205
 +    invoke-static {v0, v1}, Ljava/lang/Math;->abs(D)D
 +
 +    move-result-wide v20
@@ -285,12 +289,12 @@ index 0000000..1223196
 +
 +    move-wide/from16 v6, v26
 +
-+    .line 201
++    .line 206
 +    invoke-static/range {v6 .. v11}, Lcom/rezoss/camera/smoothzoom/SmoothZoom;->slope(DDD)D
 +
 +    move-result-wide v20
 +
-+    .line 202
++    .line 207
 +    invoke-static/range {v20 .. v21}, Ljava/lang/Math;->abs(D)D
 +
 +    move-result-wide v22
@@ -334,14 +338,14 @@ index 0000000..1223196
 +
 +    if-ge v4, v5, :cond_8
 +
-+    .line 209
++    .line 214
 +    invoke-static/range {v6 .. v11}, Lcom/rezoss/camera/smoothzoom/SmoothZoom;->coord(DDD)D
 +
 +    move-result-wide v16
 +
 +    sub-double v20, v16, p1
 +
-+    .line 210
++    .line 215
 +    invoke-static/range {v20 .. v21}, Ljava/lang/Math;->abs(D)D
 +
 +    move-result-wide v20
@@ -379,7 +383,7 @@ index 0000000..1223196
 +    :goto_4
 +    move-wide v10, v6
 +
-+    .line 214
++    .line 219
 +    invoke-static/range {v10 .. v15}, Lcom/rezoss/camera/smoothzoom/SmoothZoom;->coord(DDD)D
 +
 +    move-result-wide v0
@@ -403,7 +407,7 @@ index 0000000..1223196
 +    :cond_0
 +    move v2, v8
 +
-+    .line 104
++    .line 109
 +    :goto_0
 +    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 +
@@ -411,7 +415,7 @@ index 0000000..1223196
 +
 +    if-eqz v2, :cond_1
 +
-+    .line 105
++    .line 110
 +    const-string v3, "rezoss_smooth_zoom_in_ms"
 +
 +    goto :goto_1
@@ -442,7 +446,7 @@ index 0000000..1223196
 +
 +    move-result v3
 +
-+    .line 106
++    .line 111
 +    const-string v4, "rezoss_smooth_zoom_step_ms"
 +
 +    const/16 v5, 0x10
@@ -461,7 +465,7 @@ index 0000000..1223196
 +
 +    if-eqz v2, :cond_3
 +
-+    .line 107
++    .line 112
 +    const-string v2, "rezoss_smooth_zoom_bezier_in"
 +
 +    goto :goto_3
@@ -483,7 +487,7 @@ index 0000000..1223196
 +    :goto_4
 +    add-int/lit8 v5, v2, 0x1
 +
-+    .line 111
++    .line 116
 +    invoke-virtual {p1}, Ljava/util/ArrayList;->size()I
 +
 +    move-result v6
@@ -492,7 +496,7 @@ index 0000000..1223196
 +
 +    if-ge v5, v6, :cond_7
 +
-+    .line 112
++    .line 117
 +    invoke-virtual {p1, v2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 +
 +    move-result-object v2
@@ -501,7 +505,7 @@ index 0000000..1223196
 +
 +    move-result-object v6
 +
-+    .line 113
++    .line 118
 +    instance-of v10, v2, Ll8/w;
 +
 +    if-eqz v10, :cond_6
@@ -512,7 +516,7 @@ index 0000000..1223196
 +
 +    goto :goto_5
 +
-+    .line 114
++    .line 119
 +    :cond_4
 +    check-cast v2, Ll8/w;
 +
@@ -530,7 +534,7 @@ index 0000000..1223196
 +
 +    move-result v6
 +
-+    .line 115
++    .line 120
 +    invoke-static {v2, v6}, Ljava/lang/Math;->min(II)I
 +
 +    move-result v10
@@ -584,7 +588,7 @@ index 0000000..1223196
 +
 +    move-object v4, p0
 +
-+    .line 123
++    .line 128
 +    invoke-static/range {v0 .. v6}, Lcom/rezoss/camera/smoothzoom/SmoothZoom;->generate(IIII[FII)Ljava/util/ArrayList;
 +
 +    move-result-object p0
@@ -597,7 +601,7 @@ index 0000000..1223196
 +
 +    return-object v9
 +
-+    .line 126
++    .line 131
 +    :cond_8
 +    invoke-virtual {p0}, Ljava/util/ArrayList;->size()I
 +
@@ -617,7 +621,7 @@ index 0000000..1223196
 +
 +    if-lez v10, :cond_9
 +
-+    .line 128
++    .line 133
 +    new-instance v9, Ljava/lang/StringBuilder;
 +
 +    const-string v11, " lensJump="
@@ -700,7 +704,7 @@ index 0000000..1223196
 +
 +    move-result-object p1
 +
-+    .line 126
++    .line 131
 +    const-string v0, "RezossSmoothZoom"
 +
 +    invoke-static {v0, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
@@ -782,7 +786,7 @@ index 0000000..1223196
 +    :cond_0
 +    move v6, v4
 +
-+    .line 135
++    .line 140
 +    :goto_0
 +    invoke-static/range {p0 .. p1}, Ljava/lang/Math;->min(II)I
 +
@@ -800,7 +804,7 @@ index 0000000..1223196
 +
 +    div-float/2addr v9, v10
 +
-+    .line 136
++    .line 141
 +    invoke-static {v9}, Ljava/lang/Math;->round(F)I
 +
 +    move-result v9
@@ -813,7 +817,7 @@ index 0000000..1223196
 +
 +    int-to-double v10, v0
 +
-+    .line 137
++    .line 142
 +    invoke-static {v10, v11}, Ljava/lang/Math;->log(D)D
 +
 +    move-result-wide v10
@@ -826,16 +830,16 @@ index 0000000..1223196
 +
 +    add-int/lit8 v14, v9, 0x1
 +
-+    .line 140
++    .line 145
 +    new-array v15, v14, [I
 +
-+    .line 141
++    .line 146
 +    new-array v14, v14, [I
 +
-+    .line 143
++    .line 148
 +    aput v0, v15, v4
 +
-+    .line 144
++    .line 149
 +    aput v4, v14, v4
 +
 +    move v0, v5
@@ -855,7 +859,7 @@ index 0000000..1223196
 +
 +    move-object/from16 v4, p4
 +
-+    .line 148
++    .line 153
 +    invoke-static {v4, v10, v11}, Lcom/rezoss/camera/smoothzoom/SmoothZoom;->bezierY([FD)D
 +
 +    move-result-wide v10
@@ -866,7 +870,7 @@ index 0000000..1223196
 +
 +    add-double v10, v16, v18
 +
-+    .line 149
++    .line 154
 +    invoke-static {v10, v11}, Ljava/lang/Math;->exp(D)D
 +
 +    move-result-wide v10
@@ -899,7 +903,7 @@ index 0000000..1223196
 +    :cond_2
 +    move/from16 v10, p6
 +
-+    .line 151
++    .line 156
 +    :cond_3
 +    :goto_2
 +    invoke-static {v5, v7, v8}, Lcom/rezoss/camera/smoothzoom/SmoothZoom;->clamp(III)I
@@ -908,7 +912,7 @@ index 0000000..1223196
 +
 +    add-int/lit8 v11, v0, -0x1
 +
-+    .line 152
++    .line 157
 +    aget v11, v15, v11
 +
 +    if-eqz v6, :cond_4
@@ -927,7 +931,7 @@ index 0000000..1223196
 +
 +    goto :goto_3
 +
-+    .line 155
++    .line 160
 +    :cond_6
 +    aput v5, v15, v0
 +
@@ -939,7 +943,7 @@ index 0000000..1223196
 +
 +    div-float/2addr v5, v11
 +
-+    .line 156
++    .line 161
 +    invoke-static {v5}, Ljava/lang/Math;->round(F)I
 +
 +    move-result v5
@@ -957,11 +961,11 @@ index 0000000..1223196
 +
 +    goto :goto_1
 +
-+    .line 159
++    .line 164
 +    :cond_7
 +    aput v1, v15, v0
 +
-+    .line 160
++    .line 165
 +    aput v2, v14, v0
 +
 +    add-int/lit8 v1, v0, 0x1
@@ -974,7 +978,7 @@ index 0000000..1223196
 +
 +    return-object v3
 +
-+    .line 166
++    .line 171
 +    :cond_8
 +    new-instance v2, Ljava/util/ArrayList;
 +
@@ -994,7 +998,7 @@ index 0000000..1223196
 +    :cond_9
 +    add-int/lit8 v5, v4, 0x1
 +
-+    .line 168
++    .line 173
 +    aget v5, v14, v5
 +
 +    aget v6, v14, v4
@@ -1008,7 +1012,7 @@ index 0000000..1223196
 +
 +    return-object v3
 +
-+    .line 170
++    .line 175
 +    :cond_a
 +    aget v6, v15, v4
 +
@@ -1024,7 +1028,7 @@ index 0000000..1223196
 +
 +    return-object v3
 +
-+    .line 172
++    .line 177
 +    :cond_b
 +    new-instance v7, Ll8/w;
 +
@@ -1043,7 +1047,7 @@ index 0000000..1223196
 +.method private static globalInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 +    .locals 0
 +
-+    .line 247
++    .line 252
 +    :try_start_0
 +    invoke-static {p0, p1, p2}, Landroid/provider/Settings$Global;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 +
@@ -1060,7 +1064,7 @@ index 0000000..1223196
 +.method private static globalString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
 +    .locals 0
 +
-+    .line 255
++    .line 260
 +    :try_start_0
 +    invoke-static {p0, p1}, Landroid/provider/Settings$Global;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
 +
@@ -1085,7 +1089,7 @@ index 0000000..1223196
 +
 +    return v0
 +
-+    .line 64
++    .line 69
 +    :cond_0
 +    :try_start_0
 +    const-string v1, "rezoss_smooth_zoom"
@@ -1115,7 +1119,7 @@ index 0000000..1223196
 +
 +    mul-float/2addr p0, v0
 +
-+    .line 187
++    .line 192
 +    invoke-static {p0}, Ljava/lang/Math;->round(F)I
 +
 +    move-result p0
@@ -1128,12 +1132,12 @@ index 0000000..1223196
 +
 +    if-nez p0, :cond_0
 +
-+    .line 230
++    .line 235
 +    sget-object p0, Lcom/rezoss/camera/smoothzoom/SmoothZoom;->DEF_BEZIER:[F
 +
 +    return-object p0
 +
-+    .line 232
++    .line 237
 +    :cond_0
 +    :try_start_0
 +    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
@@ -1146,7 +1150,7 @@ index 0000000..1223196
 +
 +    move-result-object p0
 +
-+    .line 233
++    .line 238
 +    array-length v0, p0
 +
 +    const/4 v1, 0x4
@@ -1157,7 +1161,7 @@ index 0000000..1223196
 +
 +    return-object p0
 +
-+    .line 234
++    .line 239
 +    :cond_1
 +    new-array v0, v1, [F
 +
@@ -1166,7 +1170,7 @@ index 0000000..1223196
 +    :goto_0
 +    if-ge v2, v1, :cond_4
 +
-+    .line 236
++    .line 241
 +    aget-object v3, p0, v2
 +
 +    invoke-static {v3}, Ljava/lang/Float;->parseFloat(Ljava/lang/String;)F
@@ -1175,7 +1179,7 @@ index 0000000..1223196
 +
 +    aput v3, v0, v2
 +
-+    .line 237
++    .line 242
 +    invoke-static {v3}, Ljava/lang/Float;->isNaN(F)Z
 +
 +    move-result v3
@@ -1214,7 +1218,7 @@ index 0000000..1223196
 +    :cond_4
 +    return-object v0
 +
-+    .line 241
++    .line 246
 +    :catchall_0
 +    sget-object p0, Lcom/rezoss/camera/smoothzoom/SmoothZoom;->DEF_BEZIER:[F
 +
@@ -1245,7 +1249,7 @@ index 0000000..1223196
 +
 +    if-ge v5, p0, :cond_0
 +
-+    .line 181
++    .line 186
 +    invoke-static {v0}, Ljava/lang/Math;->nextUp(F)F
 +
 +    move-result v0
@@ -1264,7 +1268,7 @@ index 0000000..1223196
 +
 +    if-le v3, p0, :cond_1
 +
-+    .line 182
++    .line 187
 +    invoke-static {v0}, Ljava/lang/Math;->nextDown(F)F
 +
 +    move-result v0
@@ -1291,7 +1295,7 @@ index 0000000..1223196
 +.method static setEnabled(Landroid/content/Context;Z)V
 +    .locals 4
 +
-+    .line 71
++    .line 76
 +    const-string v0, "RezossSmoothZoom"
 +
 +    .line 0
@@ -1301,7 +1305,7 @@ index 0000000..1223196
 +
 +    return-void
 +
-+    .line 73
++    .line 78
 +    :cond_0
 +    :try_start_0
 +    const-string v2, "rezoss_smooth_zoom"
@@ -1316,15 +1320,15 @@ index 0000000..1223196
 +
 +    move-result-object p0
 +
-+    .line 74
++    .line 79
 +    const-string v2, "enabled"
 +
 +    invoke-interface {p0, v2, p1}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 +
-+    .line 75
++    .line 80
 +    invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V
 +
-+    .line 76
++    .line 81
 +    new-instance p0, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {p0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
@@ -1344,7 +1348,7 @@ index 0000000..1223196
 +    :catchall_0
 +    move-exception p0
 +
-+    .line 78
++    .line 83
 +    const-string p1, "setEnabled failed"
 +
 +    invoke-static {v0, p1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
@@ -1391,69 +1395,12 @@ index 0000000..1223196
 +
 +    return-wide v6
 +.end method
-diff --git a/smali_classes5/com/rezoss/camera/smoothzoom/SmoothZoomSettings$1.smali b/smali_classes5/com/rezoss/camera/smoothzoom/SmoothZoomSettings$1.smali
-new file mode 100644
-index 0000000..e1f3a96
---- /dev/null
-+++ b/smali_classes5/com/rezoss/camera/smoothzoom/SmoothZoomSettings$1.smali
-@@ -0,0 +1,51 @@
-+.class Lcom/rezoss/camera/smoothzoom/SmoothZoomSettings$1;
-+.super Ljava/lang/Object;
-+.source "SmoothZoomSettings.java"
-+
-+# interfaces
-+.implements Landroidx/preference/Preference$OnPreferenceChangeListener;
-+
-+
-+# annotations
-+.annotation system Ldalvik/annotation/EnclosingMethod;
-+    value = Lcom/rezoss/camera/smoothzoom/SmoothZoomSettings;->attach(Landroidx/preference/PreferenceFragmentCompat;)V
-+.end annotation
-+
-+.annotation system Ldalvik/annotation/InnerClass;
-+    accessFlags = 0x0
-+    name = null
-+.end annotation
-+
-+
-+# direct methods
-+.method constructor <init>()V
-+    .locals 0
-+
-+    .line 47
-+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-+
-+    return-void
-+.end method
-+
-+
-+# virtual methods
-+.method public onPreferenceChange(Landroidx/preference/Preference;Ljava/lang/Object;)Z
-+    .locals 0
-+
-+    .line 50
-+    invoke-virtual {p1}, Landroidx/preference/Preference;->getContext()Landroid/content/Context;
-+
-+    move-result-object p0
-+
-+    sget-object p1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
-+
-+    invoke-virtual {p1, p2}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
-+
-+    move-result p1
-+
-+    invoke-static {p0, p1}, Lcom/rezoss/camera/smoothzoom/SmoothZoom;->setEnabled(Landroid/content/Context;Z)V
-+
-+    const/4 p0, 0x1
-+
-+    return p0
-+.end method
 diff --git a/smali_classes5/com/rezoss/camera/smoothzoom/SmoothZoomSettings.smali b/smali_classes5/com/rezoss/camera/smoothzoom/SmoothZoomSettings.smali
 new file mode 100644
-index 0000000..4d6177d
+index 0000000..e3e143d
 --- /dev/null
 +++ b/smali_classes5/com/rezoss/camera/smoothzoom/SmoothZoomSettings.smali
-@@ -0,0 +1,151 @@
+@@ -0,0 +1,121 @@
 +.class public final Lcom/rezoss/camera/smoothzoom/SmoothZoomSettings;
 +.super Ljava/lang/Object;
 +.source "SmoothZoomSettings.java"
@@ -1469,23 +1416,23 @@ index 0000000..4d6177d
 +.method private constructor <init>()V
 +    .locals 0
 +
-+    .line 24
++    .line 28
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
 +    return-void
 +.end method
 +
 +.method public static attach(Landroidx/preference/PreferenceFragmentCompat;)V
-+    .locals 7
++    .locals 3
 +
-+    .line 29
++    .line 33
 +    const-string v0, "rezoss_smooth_zoom_switch"
 +
 +    if-nez p0, :cond_0
 +
 +    goto :goto_0
 +
-+    .line 31
++    .line 35
 +    :cond_0
 +    :try_start_0
 +    const-string v1, "dep_useful_features"
@@ -1494,18 +1441,18 @@ index 0000000..4d6177d
 +
 +    move-result-object v1
 +
-+    .line 32
++    .line 36
 +    instance-of v2, v1, Landroidx/preference/PreferenceGroup;
 +
 +    if-nez v2, :cond_1
 +
 +    goto :goto_0
 +
-+    .line 33
++    .line 37
 +    :cond_1
 +    check-cast v1, Landroidx/preference/PreferenceGroup;
 +
-+    .line 34
++    .line 38
 +    invoke-virtual {v1, v0}, Landroidx/preference/PreferenceGroup;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
 +
 +    move-result-object v2
@@ -1514,7 +1461,7 @@ index 0000000..4d6177d
 +
 +    goto :goto_0
 +
-+    .line 36
++    .line 40
 +    :cond_2
 +    invoke-virtual {p0}, Landroidx/preference/PreferenceFragmentCompat;->getContext()Landroid/content/Context;
 +
@@ -1525,68 +1472,38 @@ index 0000000..4d6177d
 +    :goto_0
 +    return-void
 +
-+    .line 39
++    .line 43
 +    :cond_3
-+    new-instance v2, Landroidx/preference/SwitchPreference;
++    new-instance v2, Lcom/rezoss/camera/smoothzoom/SmoothZoomSwitch;
 +
-+    invoke-direct {v2, p0}, Landroidx/preference/SwitchPreference;-><init>(Landroid/content/Context;)V
++    invoke-direct {v2, p0}, Lcom/rezoss/camera/smoothzoom/SmoothZoomSwitch;-><init>(Landroid/content/Context;)V
 +
-+    .line 40
-+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
-+
-+    move-result-object v3
-+
-+    const-string v4, "camera_switch_layout"
-+
-+    const-string v5, "layout"
-+
-+    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
-+
-+    move-result-object v6
-+
-+    invoke-virtual {v3, v4, v5, v6}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
-+
-+    move-result v3
-+
-+    if-eqz v3, :cond_4
-+
-+    .line 41
-+    invoke-virtual {v2, v3}, Landroidx/preference/SwitchPreference;->setLayoutResource(I)V
-+
-+    .line 42
-+    :cond_4
-+    invoke-virtual {v2, v0}, Landroidx/preference/SwitchPreference;->setKey(Ljava/lang/String;)V
++    .line 44
++    invoke-virtual {v2, v0}, Lcom/rezoss/camera/smoothzoom/SmoothZoomSwitch;->setKey(Ljava/lang/String;)V
 +
 +    const/4 v0, 0x0
 +
-+    .line 43
-+    invoke-virtual {v2, v0}, Landroidx/preference/SwitchPreference;->setPersistent(Z)V
-+
-+    .line 44
-+    const-string v0, "Smooth lens zoom"
-+
-+    invoke-virtual {v2, v0}, Landroidx/preference/SwitchPreference;->setTitle(Ljava/lang/CharSequence;)V
-+
 +    .line 45
-+    const-string v0, "Eased zoom animation when switching lenses with the zoom buttons"
-+
-+    invoke-virtual {v2, v0}, Landroidx/preference/SwitchPreference;->setSummary(Ljava/lang/CharSequence;)V
++    invoke-virtual {v2, v0}, Lcom/rezoss/camera/smoothzoom/SmoothZoomSwitch;->setPersistent(Z)V
 +
 +    .line 46
++    const-string v0, "Smooth lens zoom"
++
++    invoke-virtual {v2, v0}, Lcom/rezoss/camera/smoothzoom/SmoothZoomSwitch;->setTitle(Ljava/lang/CharSequence;)V
++
++    .line 47
++    const-string v0, "Eased zoom animation when switching lenses with the zoom buttons"
++
++    invoke-virtual {v2, v0}, Lcom/rezoss/camera/smoothzoom/SmoothZoomSwitch;->setSummary(Ljava/lang/CharSequence;)V
++
++    .line 48
 +    invoke-static {p0}, Lcom/rezoss/camera/smoothzoom/SmoothZoom;->isEnabled(Landroid/content/Context;)Z
 +
 +    move-result p0
 +
-+    invoke-virtual {v2, p0}, Landroidx/preference/SwitchPreference;->setChecked(Z)V
++    invoke-virtual {v2, p0}, Lcom/rezoss/camera/smoothzoom/SmoothZoomSwitch;->setChecked(Z)V
 +
-+    .line 47
-+    new-instance p0, Lcom/rezoss/camera/smoothzoom/SmoothZoomSettings$1;
-+
-+    invoke-direct {p0}, Lcom/rezoss/camera/smoothzoom/SmoothZoomSettings$1;-><init>()V
-+
-+    invoke-virtual {v2, p0}, Landroidx/preference/SwitchPreference;->setOnPreferenceChangeListener(Landroidx/preference/Preference$OnPreferenceChangeListener;)V
-+
-+    .line 54
++    .line 49
 +    invoke-virtual {v1, v2}, Landroidx/preference/PreferenceGroup;->addPreference(Landroidx/preference/Preference;)Z
 +    :try_end_0
 +    .catchall {:try_start_0 .. :try_end_0} :catchall_0
@@ -1596,12 +1513,160 @@ index 0000000..4d6177d
 +    :catchall_0
 +    move-exception p0
 +
-+    .line 56
++    .line 51
 +    const-string v0, "RezossSmoothZoom"
 +
 +    const-string v1, "settings attach failed"
 +
 +    invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 +
++    return-void
++.end method
+diff --git a/smali_classes5/com/rezoss/camera/smoothzoom/SmoothZoomSwitch.smali b/smali_classes5/com/rezoss/camera/smoothzoom/SmoothZoomSwitch.smali
+new file mode 100644
+index 0000000..6d72897
+--- /dev/null
++++ b/smali_classes5/com/rezoss/camera/smoothzoom/SmoothZoomSwitch.smali
+@@ -0,0 +1,142 @@
++.class public Lcom/rezoss/camera/smoothzoom/SmoothZoomSwitch;
++.super Landroidx/preference/SwitchPreference;
++.source "SmoothZoomSwitch.java"
++
++
++# instance fields
++.field private final mSwitchId:I
++
++
++# direct methods
++.method public constructor <init>(Landroid/content/Context;)V
++    .locals 4
++
++    .line 31
++    invoke-direct {p0, p1}, Landroidx/preference/SwitchPreference;-><init>(Landroid/content/Context;)V
++
++    .line 32
++    invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
++
++    move-result-object v0
++
++    const-string v1, "layout"
++
++    invoke-virtual {p1}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
++
++    move-result-object v2
++
++    const-string v3, "camera_switch_layout"
++
++    invoke-virtual {v0, v3, v1, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
++
++    move-result v0
++
++    .line 33
++    invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
++
++    move-result-object v1
++
++    const-string v2, "id"
++
++    invoke-virtual {p1}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
++
++    move-result-object p1
++
++    const-string v3, "switch_widget"
++
++    invoke-virtual {v1, v3, v2, p1}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
++
++    move-result p1
++
++    if-eqz v0, :cond_0
++
++    if-eqz p1, :cond_0
++
++    .line 34
++    invoke-virtual {p0, v0}, Lcom/rezoss/camera/smoothzoom/SmoothZoomSwitch;->setLayoutResource(I)V
++
++    :cond_0
++    if-eqz v0, :cond_1
++
++    goto :goto_0
++
++    :cond_1
++    const/4 p1, 0x0
++
++    .line 35
++    :goto_0
++    iput p1, p0, Lcom/rezoss/camera/smoothzoom/SmoothZoomSwitch;->mSwitchId:I
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public callChangeListener(Ljava/lang/Object;)Z
++    .locals 1
++
++    .line 40
++    invoke-virtual {p0}, Lcom/rezoss/camera/smoothzoom/SmoothZoomSwitch;->getContext()Landroid/content/Context;
++
++    move-result-object p0
++
++    sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
++
++    invoke-virtual {v0, p1}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
++
++    move-result p1
++
++    invoke-static {p0, p1}, Lcom/rezoss/camera/smoothzoom/SmoothZoom;->setEnabled(Landroid/content/Context;Z)V
++
++    const/4 p0, 0x1
++
++    return p0
++.end method
++
++.method public onBindViewHolder(Landroidx/preference/PreferenceViewHolder;)V
++    .locals 1
++
++    .line 46
++    invoke-super {p0, p1}, Landroidx/preference/SwitchPreference;->onBindViewHolder(Landroidx/preference/PreferenceViewHolder;)V
++
++    .line 47
++    iget v0, p0, Lcom/rezoss/camera/smoothzoom/SmoothZoomSwitch;->mSwitchId:I
++
++    if-nez v0, :cond_0
++
++    goto :goto_0
++
++    .line 49
++    :cond_0
++    :try_start_0
++    invoke-virtual {p1, v0}, Landroidx/preference/PreferenceViewHolder;->findViewById(I)Landroid/view/View;
++
++    move-result-object p1
++
++    .line 50
++    instance-of v0, p1, Landroid/widget/CompoundButton;
++
++    if-eqz v0, :cond_1
++
++    .line 51
++    check-cast p1, Landroid/widget/CompoundButton;
++
++    const/4 v0, 0x0
++
++    .line 52
++    invoke-virtual {p1, v0}, Landroid/widget/CompoundButton;->setOnCheckedChangeListener(Landroid/widget/CompoundButton$OnCheckedChangeListener;)V
++
++    .line 53
++    invoke-virtual {p0}, Lcom/rezoss/camera/smoothzoom/SmoothZoomSwitch;->isChecked()Z
++
++    move-result p0
++
++    invoke-virtual {p1, p0}, Landroid/widget/CompoundButton;->setChecked(Z)V
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    :catchall_0
++    :cond_1
++    :goto_0
 +    return-void
 +.end method
