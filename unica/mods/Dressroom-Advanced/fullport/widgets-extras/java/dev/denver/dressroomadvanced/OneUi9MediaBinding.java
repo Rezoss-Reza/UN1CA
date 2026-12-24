@@ -16,7 +16,7 @@ final class OneUi9MediaBinding {
             COORDINATOR = "aod.ag4",
             ANIMATOR_LISTENER = "aod.o8",
             EXPAND_LAMBDA = "aod.n82",
-            PILL_BOUNDS = "aod.di1";
+            PILL_BOUNDS = "aod.nh1"; // AOD 8.9.68.10; 8.9.67.3 used aod.di1.D
 
     private OneUi9MediaBinding() {}
 
@@ -113,8 +113,10 @@ final class OneUi9MediaBinding {
                                                 type, boolean.class, View.class, int.class, int.class)
                                         && NativeContract.hasStaticMethod(
                                                 type, dbItem, String.class),
-                        PILL_BOUNDS, "aod.dp1");
+                        PILL_BOUNDS, "aod.di1", "aod.dp1");
         return NativeContract.findStaticMethod(
-                helper, "D", boolean.class, View.class, int.class, int.class);
+                helper,
+                helper.getName().equals(PILL_BOUNDS) ? "A" : "D",
+                boolean.class, View.class, int.class, int.class);
     }
 }

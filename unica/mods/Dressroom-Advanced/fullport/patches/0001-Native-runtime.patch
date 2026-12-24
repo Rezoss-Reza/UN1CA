@@ -107354,7 +107354,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.end method
 --- /dev/null
 +++ b/smali_classes4/dev/denver/dressroomadvanced/NativeClockRuntime.smali
-@@ -0,0 +1,3637 @@
+@@ -0,0 +1,3639 @@
 +.class public final Ldev/denver/dressroomadvanced/NativeClockRuntime;
 +.super Ljava/lang/Object;
 +.source "NativeClockRuntime.java"
@@ -109199,16 +109199,16 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.end method
 +
 +.method public static lockFont(Landroid/content/Context;Ljava/lang/Object;)Ljava/lang/Object;
-+    .registers 13
++    .registers 14
 +
 +    .line 105
 +    const-string v0, "c"
 +
-+    if-eqz p0, :cond_db
++    if-eqz p0, :cond_dd
 +
 +    if-nez p1, :cond_8
 +
-+    goto/16 :goto_db
++    goto/16 :goto_dd
 +
 +    .line 107
 +    :cond_8
@@ -109340,13 +109340,13 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    .line 116
 +    const/4 v9, 0x0
 +
-+    if-eqz v8, :cond_aa
++    if-eqz v8, :cond_ac
 +
 +    invoke-static {p1, v2}, Ldev/denver/dressroomadvanced/NativeClockRuntime;->nativeStretchFont(Ljava/lang/Object;I)Z
 +
 +    move-result v8
 +
-+    if-eqz v8, :cond_aa
++    if-eqz v8, :cond_ac
 +
 +    .line 117
 +    const-string v8, "u"
@@ -109362,7 +109362,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    check-cast p0, Ljava/lang/String;
 +
 +    .line 118
-+    if-eqz p0, :cond_aa
++    if-eqz p0, :cond_ac
 +
 +    const-string v0, "aod.qn1"
 +
@@ -109370,15 +109370,17 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    move-result-object v0
 +
-+    const-string v1, "Y"
++    const-string v1, "W"
 +
-+    new-array v8, v4, [Ljava/lang/Class;
++    const-class v8, Ljava/util/List;
 +
-+    const-class v10, Ljava/lang/String;
++    new-array v10, v4, [Ljava/lang/Class;
 +
-+    aput-object v10, v8, v3
++    const-class v11, Ljava/lang/String;
 +
-+    invoke-virtual {v0, v1, v8}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++    aput-object v11, v10, v3
++
++    invoke-static {v0, v1, v8, v10}, Ldev/denver/dressroomadvanced/NativeContract;->findStaticMethod(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/Class;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 +
 +    move-result-object v0
 +
@@ -109395,7 +109397,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    check-cast v9, Ljava/util/List;
 +
 +    .line 120
-+    :cond_aa
++    :cond_ac
 +    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 +
 +    move-result-object p0
@@ -109445,20 +109447,20 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    invoke-virtual {p0, v0}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
 +
 +    move-result-object p0
-+    :try_end_d8
-+    .catch Ljava/lang/Exception; {:try_start_8 .. :try_end_d8} :catch_d9
++    :try_end_da
++    .catch Ljava/lang/Exception; {:try_start_8 .. :try_end_da} :catch_db
 +
 +    return-object p0
 +
 +    .line 121
-+    :catch_d9
++    :catch_db
 +    move-exception p0
 +
 +    return-object p1
 +
 +    .line 105
-+    :cond_db
-+    :goto_db
++    :cond_dd
++    :goto_dd
 +    return-object p1
 +.end method
 +
@@ -144048,7 +144050,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.end method
 --- /dev/null
 +++ b/smali_classes4/dev/denver/dressroomadvanced/OneUi9MediaBinding.smali
-@@ -0,0 +1,598 @@
+@@ -0,0 +1,620 @@
 +.class final Ldev/denver/dressroomadvanced/OneUi9MediaBinding;
 +.super Ljava/lang/Object;
 +.source "OneUi9MediaBinding.java"
@@ -144063,7 +144065,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +.field static final HOLDER:Ljava/lang/String; = "aod.fa2"
 +
-+.field static final PILL_BOUNDS:Ljava/lang/String; = "aod.di1"
++.field static final PILL_BOUNDS:Ljava/lang/String; = "aod.nh1"
 +
 +
 +# direct methods
@@ -144579,7 +144581,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +.end method
 +
 +.method static pillBounds(Ljava/lang/ClassLoader;)Ljava/lang/reflect/Method;
-+    .registers 5
++    .registers 6
 +    .annotation system Ldalvik/annotation/Throws;
 +        value = {
 +            Ljava/lang/ReflectiveOperationException;
@@ -144607,7 +144609,9 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +    const-string v3, "aod.dp1"
 +
-+    filled-new-array {v0, v3}, [Ljava/lang/String;
++    const-string v4, "aod.nh1"
++
++    filled-new-array {v4, v0, v3}, [Ljava/lang/String;
 +
 +    move-result-object v0
 +
@@ -144617,31 +144621,51 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    move-result-object p0
 +
 +    .line 117
-+    sget-object v0, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
++    nop
 +
-+    const/4 v2, 0x3
++    .line 119
++    invoke-virtual {p0}, Ljava/lang/Class;->getName()Ljava/lang/String;
 +
-+    new-array v2, v2, [Ljava/lang/Class;
++    move-result-object v0
 +
-+    const-class v3, Landroid/view/View;
++    invoke-virtual {v0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +
-+    aput-object v3, v2, v1
++    move-result v0
++
++    if-eqz v0, :cond_29
++
++    const-string v0, "A"
++
++    goto :goto_2b
++
++    :cond_29
++    const-string v0, "D"
++
++    :goto_2b
++    sget-object v2, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
++
++    const/4 v3, 0x3
++
++    new-array v3, v3, [Ljava/lang/Class;
++
++    const-class v4, Landroid/view/View;
++
++    aput-object v4, v3, v1
 +
 +    const/4 v1, 0x1
 +
-+    sget-object v3, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
++    sget-object v4, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 +
-+    aput-object v3, v2, v1
++    aput-object v4, v3, v1
 +
 +    const/4 v1, 0x2
 +
-+    sget-object v3, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
++    sget-object v4, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 +
-+    aput-object v3, v2, v1
++    aput-object v4, v3, v1
 +
-+    const-string v1, "D"
-+
-+    invoke-static {p0, v1, v0, v2}, Ldev/denver/dressroomadvanced/NativeContract;->findStaticMethod(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/Class;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++    .line 117
++    invoke-static {p0, v0, v2, v3}, Ldev/denver/dressroomadvanced/NativeContract;->findStaticMethod(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/Class;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 +
 +    move-result-object p0
 +

@@ -5,6 +5,13 @@ on post-fs-data
     mkdir /data/misc/unica-teesim 0700 root root
     restorecon_recursive --force /data/misc/unica-teesim
 
+# Start the waiting daemon as soon as the persisted switch is already available. RomApp still
+# waits for the package service before harvesting or injecting, so this advances daemon startup
+# without touching an incompletely initialized framework.
+on post-fs-data && property:persist.sys.unica.keybox=true
+    restorecon_recursive --force /data/misc/unica-teesim
+    start unica-teesim
+
 service unica-teesim /system/bin/sh /system/etc/unica/tee-simulator/daemon.sh
     class late_start
     user root
@@ -29,6 +36,8 @@ on property:persist.sys.unica.keybox=false
     setprop sys.unica.teesim.loaded 0
     setprop sys.unica.teesim.heartbeat 0
 
-on property:persist.sys.unica.keybox=true && property:sys.boot_completed=1
+# If the switch is enabled after post-fs-data, start immediately; RomApp owns the framework/package
+# readiness gate. The boot-completed trigger above remains as a final restored-property fallback.
+on property:persist.sys.unica.keybox=true
     restorecon_recursive --force /data/misc/unica-teesim
     start unica-teesim

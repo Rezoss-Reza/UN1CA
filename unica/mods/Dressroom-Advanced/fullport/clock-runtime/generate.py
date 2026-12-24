@@ -57,7 +57,11 @@ for path in sorted(a.decoded.glob('smali*/com/samsung/android/uniform/widget/clo
     check-cast p1, {font}''')))
 # Adjust the post-normalization result only for the exact saved clock/font/path.
 def norm(s):
- anchor='    invoke-static {v4, v3, v5}, Laod/qn1;->X(ILcom/samsung/android/clockpack/plugins/clock/ClockFontData;Ljava/util/List;)Ljava/util/List;\n\n    move-result-object v4'
+ # The Store AOD renames this static helper per build (8.9.67.3 qn1->X, 8.9.68.10 qn1->U).
+ # Match its exact descriptor and register use instead of the obfuscated name.
+ anchors=re.findall(r'^    invoke-static \{v4, v3, v5\}, Laod/\w+;->\w+\(ILcom/samsung/android/clockpack/plugins/clock/ClockFontData;Ljava/util/List;\)Ljava/util/List;\n\n    move-result-object v4$',s,re.M)
+ if len(anchors)!=1:raise ValueError(('Samsung font-height normalizer call site changed',len(anchors)))
+ anchor=anchors[0]
  return once(s,anchor,anchor+f'\n\n    invoke-static {{v0, v3, v4}}, {B}->normalized(Landroid/view/View;Ljava/lang/Object;Ljava/util/List;)Ljava/util/List;\n\n    move-result-object v4')
 edit(clock,lambda s:method(s,'setFontType('+font+')V',norm))
 edit(clock,lambda s:wrap(s,'setFontType('+font+')V',f'''    invoke-static {{p0, p1}}, {B}->font(Landroid/view/View;Ljava/lang/Object;)Ljava/lang/Object;

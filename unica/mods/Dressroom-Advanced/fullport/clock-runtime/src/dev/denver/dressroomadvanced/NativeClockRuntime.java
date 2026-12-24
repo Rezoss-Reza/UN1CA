@@ -115,7 +115,7 @@ public final class NativeClockRuntime {
             int stretch=((Number)Reflect.call(Reflect.field(settings,"v"),"c")).intValue();
             if(stretch!=0&&nativeStretchFont(original,id)) {
                 String stored=(String)Reflect.call(Reflect.field(settings,"u"),"c");
-                if(stored!=null) heights=(java.util.List<?>)Class.forName("aod.qn1",false,loader).getDeclaredMethod("Y",String.class).invoke(null,stored);
+                if(stored!=null) heights=(java.util.List<?>)NativeContract.findStaticMethod(Class.forName("aod.qn1",false,loader),"W",java.util.List.class,String.class).invoke(null,stored); // 8.9.68.10 W; 8.9.67.3 Y
             }
             return original.getClass().getConstructor(int.class,String.class,Integer.class,Integer.class,java.util.List.class).newInstance(id,path,weight,width,heights);
         }catch(Exception ignored){return original;}

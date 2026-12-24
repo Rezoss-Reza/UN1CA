@@ -295,12 +295,22 @@ def aod(p):
     invoke-virtual {p0, p1}, Lcom/samsung/android/app/facewidget/utils/NowBarCardStackView;->@ORIGINAL@
     move-result v0
     return v0''')
- p.wrapper('aod/di1','D(Landroid/view/View;II)Z','''    invoke-static {p0, p1, p2}, '''+E+'''->pillBounds(Landroid/view/View;II)I
+ # Same contract as OneUi9MediaBinding.pillBounds: the obfuscated helper moves per
+ # Store build (8.9.67.3 di1.D, 8.9.68.10 nh1.A); it also owns String -> LockWidgetDBItem.
+ dbitem='Lcom/samsung/android/app/aodservice/common/provider/DB/LockWidgetDBItem;';pill=[]
+ for path in sorted(p.root.glob('smali*/aod/*.smali')):
+  text=path.read_text()
+  if not re.search(r'^\.method [^\n]*\bstatic\b[^\n]* [\w$]+\(Ljava/lang/String;\)'+re.escape(dbitem)+'$',text,re.M):continue
+  names=re.findall(r'^\.method [^\n]*\bstatic\b[^\n]* ([\w$]+)\(Landroid/view/View;II\)Z$',text,re.M)
+  if len(names)==1:pill.append((path.stem,names[0]))
+ if len(pill)!=1:raise ValueError(('Pill bounds helper ABI',pill))
+ helper,name=pill[0]
+ p.wrapper('aod/'+helper,name+'(Landroid/view/View;II)Z','''    invoke-static {p0, p1, p2}, '''+E+'''->pillBounds(Landroid/view/View;II)I
     move-result v0
     if-ltz v0, :native_pill_bounds
     return v0
     :native_pill_bounds
-    invoke-static {p0, p1, p2}, Laod/di1;->@ORIGINAL@
+    invoke-static {p0, p1, p2}, Laod/'''+helper+''';->@ORIGINAL@
     move-result v0
     return v0''')
  coordinator='aod/ag4';r=p.file(coordinator);text=p.files[r][1]
