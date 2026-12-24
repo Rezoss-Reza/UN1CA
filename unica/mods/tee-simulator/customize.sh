@@ -40,6 +40,9 @@ ADD_TO_WORK_DIR "$MODPATH" "system" "system/etc/unica/tee-simulator/daemon.sh" 0
 python3 "$MODPATH/install_policy.py" "$WORK_DIR" "$MODPATH" || return 1
 APPLY_PATCH "system" "system/framework/framework.jar" \
     "$MODPATH/patches/framework.jar/0001-Keep-keybox-Settings-and-PIF-compatibility.patch"
+# Skip the one-time log access dialog for the system TEE Settings app (diagnostics view).
+APPLY_PATCH "system" "system/framework/services.jar" \
+    "$MODPATH/patches/services.jar/0001-Auto-approve-TEE-Simulator-Settings-log-access.patch"
 
 # Normal-UID WebView frontend; same ROM signing key as SecSettings.
 local_teesim_cert=aosp

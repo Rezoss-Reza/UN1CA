@@ -3,10 +3,14 @@
 """Port the S25 Ultra speaker volume curves into the target policy manager.
 
 Rebuild of the kit's port_speaker_curves.py without fixed offsets or firmware
-hashes. The 12x17 float spkVolume table is located by its rows 6..11, which are
+hashes. The 12x17 float spkVolume table is located by its rows 6..9 and 11, which are
 identical in SM-S918B and SM-S938B. The three fixed-ringtone instructions are
 located by encoding: one scaled LDR inside VolumeCustomizer::createVolumeTables
 and two identical getStreamVolume(speaker, 9, MUSIC) argument sequences.
+
+Kit v2 also lifts five speaker accessibility steps (10..14). That edit is
+applied only when the row still holds the reviewed stock values, and it can be
+added to a library that already carries the v1 curves.
 
 All edits are applied together or not at all. Anything missing or ambiguous
 raises Skip; the caller then keeps the target's stock policy manager.
@@ -22,14 +26,19 @@ ROW = struct.Struct('<17f')
 ROWS = 12
 LENGTH = ROWS * ROW.size
 CHANGED = (2, 3, 4, 5)          # ring, music, alarm, notification
-ANCHOR_ROWS = slice(6 * ROW.size, LENGTH)
 MUSIC, ACCESSIBILITY, STEP = 3, 10, 9
 CREATE_TABLES = b'_ZN7android16VolumeCustomizer18createVolumeTablesEv'
+# Speaker accessibility steps 9..15: reviewed stock values and the v2 tuning of
+# steps 10..14. Step 9 stays, the fixed ringtone default reads it.
+ACC_STOCK = (76.0, 78.0, 80.0, 83.0, 86.0, 91.0, 100.0)
+ACC_TUNED = (76.0, 79.0, 82.0, 85.5, 89.5, 94.75, 100.0)
 
 # Known S23U stock policy manager (S918BXXSAGZK4 and S918BXXSAGZL3 are equal)
 # and the kit's reviewed result for it.
 KNOWN = {'bcfc866410e086855e76cc44955e525adbbbdd1fb50dba559f4bd9196877f0be':
-         '25d199579eebf5f26be00818658810fa7ac47973c2b3f21970e1df5939e8fca5'}
+         'ab2949c45047f392c1e5a5f7ea5b39a94e37f57a62b6e3c54cd903b3f9c5a2a1'}
+# Kit v1 output (curves without the accessibility steps), upgraded in place.
+V1 = '25d199579eebf5f26be00818658810fa7ac47973c2b3f21970e1df5939e8fca5'
 
 
 class Skip(Exception):
@@ -93,12 +102,16 @@ def locate(stock):
     need(b'.data' in sections and b'.text' in sections, 'missing .data/.text')
 
     data = sections[b'.data']
-    anchor = donor[ANCHOR_ROWS]
+    # Rows 6..9 locate the table; row 11 must follow. Row 10 (accessibility)
+    # is tuned by this port and is not part of the anchor.
+    anchor = donor[6 * ROW.size:ACCESSIBILITY * ROW.size]
     start = stock.find(anchor, data[4], data[4] + data[5])
     need(start >= 0 and stock.find(anchor, start + 1, data[4] + data[5]) < 0,
          'speaker table anchor rows not found exactly once')
     table = start - 6 * ROW.size
     need(table >= data[4], 'speaker table outside .data')
+    need(stock[table + 11 * ROW.size:table + LENGTH] == donor[11 * ROW.size:LENGTH],
+         'speaker table row 11 differs')
 
     need(CREATE_TABLES in symbols, 'VolumeCustomizer::createVolumeTables not exported')
     va, size = symbols[CREATE_TABLES]
@@ -132,6 +145,19 @@ def locate(stock):
     return table, loads_[0], [c[0] for c in calls]
 
 
+def _accessibility(out, table, report):
+    """Apply the v2 accessibility steps when the row is still stock."""
+    position = table + ACCESSIBILITY * ROW.size
+    steps = ROW.unpack_from(out, position)[9:16]
+    if steps == ACC_TUNED:
+        report['accessibility'] = 'already applied'
+    elif steps == ACC_STOCK:
+        struct.pack_into('<7f', out, position + 9 * 4, *ACC_TUNED)
+        report['accessibility'] = 'applied'
+    else:
+        report['accessibility'] = 'skipped, unexpected row'
+
+
 def patch(stock):
     """Return (patched library, report). Raises Skip when the target differs."""
     donor = (HERE / 'donor/spk_volume_s25u.bin').read_bytes()
@@ -140,32 +166,37 @@ def patch(stock):
     new = [ROW.unpack_from(donor, r * ROW.size) for r in range(ROWS)]
     accessibility_args = [_word(stock, m) == 0x52800000 | (ACCESSIBILITY << 5) | 3 for m in movs]
     accessibility_load = (_word(stock, ldr) >> 10) & 0xFFF == ACCESSIBILITY * 17 + STEP
-    if all(old[r] == new[r] for r in CHANGED) and accessibility_load and all(accessibility_args):
-        return stock, {'status': 'already applied'}
-    need(not accessibility_load and not any(accessibility_args),
-         'policy manager is partially patched')
-    need(old[MUSIC] == old[ACCESSIBILITY],
-         'accessibility row no longer mirrors the stock music curve')
-    for r in CHANGED:
-        need(old[r][0] == 0 and old[r][16] == 1, 'unexpected speaker row %d endpoints' % r)
-
+    report = {'table_offset': hex(table), 'ring_cache_load': hex(ldr),
+              'fixed_ring_args': [hex(m) for m in movs]}
     out = bytearray(stock)
-    for r in CHANGED:
-        out[table + r * ROW.size:table + (r + 1) * ROW.size] = donor[r * ROW.size:(r + 1) * ROW.size]
-    # The fixed ringtone default reads music step 9. Read the untouched
-    # accessibility row instead so it keeps the stock value (-24 dB on GZK4)
-    # rather than the louder S25 music step.
-    w = _word(stock, ldr)
-    struct.pack_into('<I', out, ldr, (w & ~(0xFFF << 10)) | ((ACCESSIBILITY * 17 + STEP) << 10))
-    for off in movs:
-        struct.pack_into('<I', out, off, 0x52800000 | (ACCESSIBILITY << 5) | 3)  # mov w3, #10
+    if all(old[r] == new[r] for r in CHANGED) and accessibility_load and all(accessibility_args):
+        report['curves'] = 'already applied'
+    else:
+        need(not accessibility_load and not any(accessibility_args),
+             'policy manager is partially patched')
+        need(old[MUSIC] == old[ACCESSIBILITY],
+             'accessibility row no longer mirrors the stock music curve')
+        for r in CHANGED:
+            need(old[r][0] == 0 and old[r][16] == 1, 'unexpected speaker row %d endpoints' % r)
+        for r in CHANGED:
+            out[table + r * ROW.size:table + (r + 1) * ROW.size] = donor[r * ROW.size:(r + 1) * ROW.size]
+        # The fixed ringtone default reads music step 9. Read the accessibility
+        # row (step 9 is never tuned) so it keeps the stock value (-24 dB on
+        # GZK4) rather than the louder S25 music step.
+        w = _word(stock, ldr)
+        struct.pack_into('<I', out, ldr, (w & ~(0xFFF << 10)) | ((ACCESSIBILITY * 17 + STEP) << 10))
+        for off in movs:
+            struct.pack_into('<I', out, off, 0x52800000 | (ACCESSIBILITY << 5) | 3)  # mov w3, #10
+        report['curves'] = 'applied'
+    _accessibility(out, table, report)
     out = bytes(out)
     expected = KNOWN.get(sha(stock))
+    if sha(stock) == V1:
+        expected = next(iter(KNOWN.values()))
     if expected is not None and sha(out) != expected:
         raise ValueError('S25 speaker curves differ from the reviewed kit output')
-    return out, {'table_offset': hex(table), 'ring_cache_load': hex(ldr),
-                 'fixed_ring_args': [hex(m) for m in movs],
-                 'verified_against_kit': expected is not None}
+    report['verified_against_kit'] = expected is not None
+    return out, report
 
 
 if __name__ == '__main__':

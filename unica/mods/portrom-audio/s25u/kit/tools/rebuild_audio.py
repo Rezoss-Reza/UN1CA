@@ -4,7 +4,7 @@
 from pathlib import Path
 import argparse, hashlib, json
 from policy import require, registrations, split_policy
-import routing, port_speaker_curves
+import routing, port_speaker_curves, speaker_eq
 
 ROOT = Path(__file__).resolve().parents[1]
 P = 'system/system/lib64/libaudiopolicymanagerdefault.so'
@@ -46,9 +46,8 @@ def main():
         audio[n] = routing.align_connection(source[n],target[P])
     policy, changes = split_policy(target[S].decode(),source[S].decode())
     require(changes['changed'] == json.loads((ROOT/'reference/CoreFx-edits.json').read_text()), 'Policy edits differ')
-    audio[S] = policy.encode()
-    audio[T] = target[T]
     audio[P] = port_speaker_curves.patch(target[P],source[P])
+    speaker_eq.update(audio, target, policy)
     require({n:sha(b) for n,b in audio.items()} == spec['audio'], 'Audio output mismatch')
     output.mkdir(parents=True,exist_ok=False)
     for n,b in audio.items():
@@ -57,7 +56,7 @@ def main():
         dest.write_bytes(b)
         dest.chmod(int(spec['metadata'][n][4],8))
         require(dest.read_bytes() == (ROOT/'payload'/n).read_bytes(), 'Prebuilt mismatch ' + n)
-    print('Reproduced all 38 S25 audio port files.')
+    print('Reproduced all 40 audio files.')
 
 if __name__ == '__main__':
     main()

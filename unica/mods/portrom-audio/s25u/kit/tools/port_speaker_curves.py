@@ -9,7 +9,9 @@ import struct
 STOCK = "bcfc866410e086855e76cc44955e525adbbbdd1fb50dba559f4bd9196877f0be"
 DONOR = "139748b307caa5c33ee05613bf0e638bb275e386aaa91ea03c5b847a7b1a88de"
 TABLE_ONLY = "060f17b4862c8d98c4659b310ef818be763b745161c47dc4a4ae02532b8699ab"
-FINAL = "25d199579eebf5f26be00818658810fa7ac47973c2b3f21970e1df5939e8fca5"
+MEDIA = "25d199579eebf5f26be00818658810fa7ac47973c2b3f21970e1df5939e8fca5"
+
+FINAL = "ab2949c45047f392c1e5a5f7ea5b39a94e37f57a62b6e3c54cd903b3f9c5a2a1"
 
 # File offsets of the 816-byte spkVolume object in the two pinned ELF files.
 GZK4 = 0x117048
@@ -53,7 +55,7 @@ def patch(stock, donor):
     out[GZK4:GZK4 + LENGTH] = after
     verify(out, TABLE_ONLY, "Speaker table intermediate")
 
-    # Fixed ringtone defaults reuse music step 9. Use the unchanged accessibility
+    # Fixed ringtone defaults reuse music step 9. Use the accessibility
     # row at the same step to keep GZK4's -24 dB value instead of -14.1 dB.
     def word(offset):
         return WORD.unpack_from(stock, offset)[0]
@@ -79,6 +81,11 @@ def patch(stock, donor):
         WORD.pack_into(out, offset, 0x52800143)
 
     check(sum(x != y for x, y in zip(stock, out)) == 81, "Unexpected byte count")
+    verify(out, MEDIA, "Media curve intermediate")
+    position = GZK4 + 10 * ROW.size
+    check(ROW.unpack_from(out, position)[9:16] == (76, 78, 80, 83, 86, 91, 100),
+          "Unexpected speaker accessibility curve")
+    struct.pack_into('<5f', out, position+40, 79, 82, 85.5, 89.5, 94.75)
     verify(out, FINAL, "Patched library")
     return bytes(out)
 

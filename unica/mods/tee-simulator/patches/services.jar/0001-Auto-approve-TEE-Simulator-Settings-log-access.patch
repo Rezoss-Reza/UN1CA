@@ -1,0 +1,63 @@
+From: Rezoss
+Subject: [PATCH] Auto-approve TEE Simulator Settings log access
+
+UN1CA: LogcatManagerService only skips the one-time log access dialog for
+instrumented apps and a platform-signed com.sec.android.easyMover. The ROM
+TEE Simulator Settings app (io.mesalabs.unica.teesettings) is AOSP-platform
+signed, so it never matches that check and gets the dialog every time.
+Approve it like easyMover, but only when the package is a system app
+(FLAG_SYSTEM) whose uid is the requesting client uid. No other package is
+affected; any lookup failure falls back to the stock dialog.
+
+diff --git a/smali_classes2/com/android/server/logcat/LogcatManagerService$LogAccessRequestHandler.smali b/smali_classes2/com/android/server/logcat/LogcatManagerService$LogAccessRequestHandler.smali
+index d5a14d3..b022624 100644
+--- a/smali_classes2/com/android/server/logcat/LogcatManagerService$LogAccessRequestHandler.smali
++++ b/smali_classes2/com/android/server/logcat/LogcatManagerService$LogAccessRequestHandler.smali
+@@ -285,6 +285,47 @@
+ 
+     :catch_0
+     :cond_e
++    if-nez v6, :cond_unica_teesettings_done
++
++    const-string v7, "io.mesalabs.unica.teesettings"
++
++    invoke-virtual {v7, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v8
++
++    if-eqz v8, :cond_unica_teesettings_done
++
++    iget-object v8, p0, Lcom/android/server/logcat/LogcatManagerService;->mContext:Landroid/content/Context;
++
++    invoke-virtual {v8}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
++
++    move-result-object v8
++
++    if-eqz v8, :cond_unica_teesettings_done
++
++    :try_start_unica_teesettings
++    const/4 v9, 0x0
++
++    invoke-virtual {v8, v7, v9}, Landroid/content/pm/PackageManager;->getApplicationInfo(Ljava/lang/String;I)Landroid/content/pm/ApplicationInfo;
++
++    move-result-object v8
++
++    iget v9, v8, Landroid/content/pm/ApplicationInfo;->uid:I
++
++    if-ne v9, v2, :cond_unica_teesettings_done
++
++    iget v9, v8, Landroid/content/pm/ApplicationInfo;->flags:I
++
++    and-int/lit8 v9, v9, 0x1
++    :try_end_unica_teesettings
++    .catch Ljava/lang/Exception; {:try_start_unica_teesettings .. :try_end_unica_teesettings} :catch_unica_teesettings
++
++    if-eqz v9, :cond_unica_teesettings_done
++
++    move v6, v4
++
++    :catch_unica_teesettings
++    :cond_unica_teesettings_done
+     if-nez p1, :cond_11
+ 
+     if-eqz v6, :cond_f

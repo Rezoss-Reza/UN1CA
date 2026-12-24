@@ -29,8 +29,12 @@ def main():
     check(b'S918BXXSAGZK4' in get(w,'system/system/build.prop') or b'S918BXXSAGZK4' in get(w,'vendor/build.prop'),'Check actual GZK4 target')
     for n,h in spec['keep'].items():
         check(digest(get(w,n))==h,'Resolve target difference first: '+n)
-    pm='system/system/lib64/libaudiopolicymanagerdefault.so'
-    check(digest(get(w,pm)) in (spec['target'][pm],spec['audio'][pm]),'Unexpected target policy manager')
+    for n,h in spec['target'].items():
+        if n.endswith('.so') or n.endswith('SoundBoosterParam.txt'):
+            check(digest(get(w,n)) in (h,spec['audio'][n]), 'Review the existing speaker file '+n)
+    engine='system/system/lib64/lib_SAG_EQ_ver2060.so'
+    if (w/engine).exists():
+        check(digest(get(w,engine)) in (spec['donor'][engine],spec['audio'][engine]),'Review the existing EQ engine')
     sets=[('payload','audio')]
     if args.signed_lhdc:sets.append(('LHDC/payload','bluetooth'))
     stage={}

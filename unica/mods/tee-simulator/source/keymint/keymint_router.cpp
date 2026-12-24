@@ -192,24 +192,31 @@ RequestTarget ProfileForRequest(const std::vector<KeyParameter>& params, uid_t c
                                 SecurityLevel level) {
   // Never select a profile for platform/shared/system UIDs, even via an app-id match.
   if (!unica::IsOwnerApp(caller_uid)) return {};
-  // Credential-bound and encryption keys always belong to the hardware backend.
+  // Storage keys (wrapped FBE/metadata keys) always belong to the hardware backend.
+  // Keys bound to user auth, device state or confirmation, and keys with a non-signing purpose,
+  // are "bound": they are routed only when they request attestation (see protected_key below).
+  bool bound_key = false;
   for (const auto& p : params) {
+    if (p.tag == Tag::STORAGE_KEY) return {};
     if (p.tag == Tag::USER_SECURE_ID || p.tag == Tag::USER_AUTH_TYPE ||
         p.tag == Tag::AUTH_TIMEOUT || p.tag == Tag::UNLOCKED_DEVICE_REQUIRED ||
         p.tag == Tag::BOOTLOADER_ONLY || p.tag == Tag::EARLY_BOOT_ONLY ||
         p.tag == Tag::TRUSTED_USER_PRESENCE_REQUIRED ||
-        p.tag == Tag::TRUSTED_CONFIRMATION_REQUIRED || p.tag == Tag::STORAGE_KEY)
-      return {};
+        p.tag == Tag::TRUSTED_CONFIRMATION_REQUIRED)
+      bound_key = true;
     if (p.tag == Tag::PURPOSE && p.value.getTag() == KeyParameterValue::keyPurpose) {
       auto purpose = p.value.get<KeyParameterValue::keyPurpose>();
       if (purpose == KeyPurpose::ENCRYPT || purpose == KeyPurpose::DECRYPT ||
-          purpose == KeyPurpose::WRAP_KEY || purpose == KeyPurpose::AGREE_KEY) return {};
+          purpose == KeyPurpose::WRAP_KEY || purpose == KeyPurpose::AGREE_KEY)
+        bound_key = true;
     }
   }
   // UN1CA: the ROM has one global switch, so scope only attestation requests.
   // UID matching must not move ordinary, unattested app keys into software.
   bool attestation_request = false;
   bool asymmetric = false;
+  bool has_challenge = false;
+  bool attest_key_purpose = false;
   for (const auto& p : params) {
     if (p.tag == Tag::ALGORITHM && p.value.getTag() == KeyParameterValue::algorithm) {
       auto algorithm = p.value.get<KeyParameterValue::algorithm>();
@@ -217,12 +224,24 @@ RequestTarget ProfileForRequest(const std::vector<KeyParameter>& params, uid_t c
     }
     if (p.tag == Tag::ATTESTATION_CHALLENGE &&
         p.value.getTag() == KeyParameterValue::blob &&
-        !p.value.get<KeyParameterValue::blob>().empty()) attestation_request = true;
-    if (p.tag == Tag::PURPOSE && p.value.getTag() == KeyParameterValue::keyPurpose &&
-        p.value.get<KeyParameterValue::keyPurpose>() == KeyPurpose::ATTEST_KEY)
+        !p.value.get<KeyParameterValue::blob>().empty()) {
       attestation_request = true;
+      has_challenge = true;
+    }
+    if (p.tag == Tag::PURPOSE && p.value.getTag() == KeyParameterValue::keyPurpose &&
+        p.value.get<KeyParameterValue::keyPurpose>() == KeyPurpose::ATTEST_KEY) {
+      attestation_request = true;
+      attest_key_purpose = true;
+    }
   }
-  if (!unica::MayAttest(caller_uid, asymmetric, attestation_request, false)) return {};
+  // A bound key is routed only for a challenge-carrying, non-ATTEST_KEY request. Such a request can
+  // only reach PatchAttest (real key blob kept, so the binding/purpose stays enforced by the real
+  // TEE; only the certificate is re-rooted), the real HAL, or an INCOMPATIBLE_PURPOSE refusal —
+  // never a software operational key. Leaving it unpatched would hand a target a real chain showing
+  // the unlocked bootloader next to its keybox-rooted siblings (DroidGuard's fingerprint-bound .B
+  // key); the module (upstream) patches these too. Without a challenge it stays on the real HAL.
+  const bool protected_key = bound_key && (!has_challenge || attest_key_purpose);
+  if (!unica::MayAttest(caller_uid, asymmetric, attestation_request, protected_key)) return {};
   std::lock_guard<std::mutex> lk(g_cfg_mu);
   if (g_profiles.empty()) return {};
   // The Android user the request came from, or -1 when the caller is unknown (no binder transaction

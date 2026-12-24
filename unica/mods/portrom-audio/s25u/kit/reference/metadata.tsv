@@ -11,6 +11,7 @@ system	system/lib64/android.media.audio.common.types-V5-ndk.so	0	0	644	u:object_
 system	system/lib64/android.media.audio.eraser.types-V2-ndk.so	0	0	644	u:object_r:system_lib_file:s0
 system	system/lib64/lib_SAG_EQ_ver2060.so	0	0	644	u:object_r:system_lib_file:s0
 system	system/lib64/lib_SoundAlive_play_plus_ver900.so	0	0	644	u:object_r:system_lib_file:s0
+system	system/lib64/lib_SoundBooster_ver1100.so	0	0	644	u:object_r:system_lib_file:s0
 system	system/lib64/lib_sag_ai_sound_sep_v1.00.so	0	0	644	u:object_r:system_lib_file:s0
 system	system/lib64/lib_sag_ai_sound_sep_v2.00.so	0	0	644	u:object_r:system_lib_file:s0
 system	system/lib64/lib_soundaliveresampler.so	0	0	644	u:object_r:system_lib_file:s0
@@ -27,6 +28,7 @@ system	system/lib64/libmediasndk.mediacore.samsung.so	0	0	644	u:object_r:system_
 system	system/lib64/libmediasndk.so	0	0	644	u:object_r:system_lib_file:s0
 system	system/lib64/libmultisourceseparator.audio.samsung.so	0	0	644	u:object_r:system_lib_file:s0
 system	system/lib64/libmultisourceseparator.so	0	0	644	u:object_r:system_lib_file:s0
+system	system/lib64/libsamsungSoundbooster_plus_legacy.so	0	0	644	u:object_r:system_lib_file:s0
 system	system/lib64/libsbs.so	0	0	644	u:object_r:system_lib_file:s0
 system	system/lib64/libsecaudioinfo.so	0	0	644	u:object_r:system_lib_file:s0
 system	system/lib64/libsoundboostereq_legacy.so	0	0	644	u:object_r:system_lib_file:s0

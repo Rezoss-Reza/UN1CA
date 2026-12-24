@@ -2,16 +2,16 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Stage the native PortROM audio integration for a merged dm3q work tree.
 
-Three independent parts, all built in a new staging directory. The work tree
+Two independent parts, both built in a new staging directory. The work tree
 is only read here; customize.sh installs the result with UN1CA helpers.
 
   1. PortROM V1.0.2 sounds by Lindir Music: 194 replacements, 102 additions
      and the two power sounds, written over /system/media/audio.
-  2. S25 Ultra audio port (s25u/port.py).
-  3. Speaker tuning stages 1 and 2 (speaker.py).
+  2. S25 Ultra audio stack, kit v2, with its default speaker profile
+     (s25u/port.py, files from payload/).
 
-Parts 2 and 3 skip with a warning when the firmware no longer matches their
-structural checks; the ROM then keeps the existing files for that part.
+Part 2 skips with a warning when the firmware no longer matches its
+structural checks; the ROM then keeps the existing audio stack.
 
 Usage:
   prepare.py WORK_DIR NEW_STAGE_DIR REPO_ROOT
@@ -27,7 +27,6 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / 's25u'))
 import port  # noqa: E402
-import speaker  # noqa: E402
 
 AUDIO = 'system/system/media/audio'
 CREDITS = 'system/system/etc/unica/portrom-audio'
@@ -118,14 +117,6 @@ def prepare(work, stage, repo):
     except port.Skip as e:
         warnings.append('S25 Ultra audio port skipped, existing audio stack kept: ' + str(e))
         report['s25u'] = {'status': 'skipped', 'reason': str(e)}
-
-    payload, speaker_report, speaker_warnings = speaker.generate(work)
-    warnings += speaker_warnings
-    for name, data in sorted(payload.items()):
-        part, rel = name.split('/', 1)
-        uid, gid, mode = '0', '0', '644'
-        put(name, data, [part, rel, uid, gid, mode, 'u:object_r:' + speaker.label(name) + ':s0'])
-    report['speaker'] = speaker_report
 
     credits = stage / CREDITS
     (credits / 'changes.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')

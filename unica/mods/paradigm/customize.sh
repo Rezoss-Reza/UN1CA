@@ -259,9 +259,10 @@ ADD_TO_WORK_DIR "m3qxxx" "system" "system/lib64/libaudiomirroring.so" 0 0 644 "u
 ADD_TO_WORK_DIR "m3qxxx" "system" "system/lib64/libaudiomirroring_jni.audiomirroring.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
 ADD_TO_WORK_DIR "m3qxxx" "system" "system/lib64/libaudiomirroringservice.so" 0 0 644 "u:object_r:system_lib_file:s0"
 # NOTE: unica/mods/portrom-audio runs later and replaces part of this stack
-# with the S25 Ultra port (audioserver, libaudioflinger, libcorefx, SoundAlive
-# and SoundBooster EQ libraries, stage_policy.conf, speaker curves in the stock
-# policy manager) and removes the two orphaned vendor eraser/TFLite libraries.
+# with the S25 Ultra port, kit v2 (audioserver, libaudioflinger, libcorefx,
+# SoundAlive and SoundBooster EQ libraries, stage_policy.conf, speaker curves in
+# the stock policy manager and the default speaker profile) and removes the two
+# orphaned vendor eraser/TFLite libraries.
 # If the firmware no longer matches, it skips and this S26U stack stays.
 # Use the S26U One UI 9 Audio Eraser engine, while retaining the
 # stock S23U libaudiopolicymanagerdefault.so for working SSC/A2DP routing. Keep

@@ -292,10 +292,12 @@ else
 fi
 
 # LHDC V5 A2DP source (unica/mods/portrom-audio/lhdc). Runs on the JNI after
-# the VaultKeeper patch. The edit table is per firmware build: an unknown JNI
-# is left untouched and the build continues without LHDC.
+# the VaultKeeper patch. Reviewed firmware builds use their edit table; other
+# builds are ported by content (autoport.py). If neither fits, the JNI is left
+# untouched and the build continues without LHDC.
 _LHDC_DIR="$SRC_DIR/unica/mods/portrom-audio/lhdc"
 _LHDC_APPLIED=false
+_LHDC_SHA=""
 if [[ "$TARGET_CODENAME" == "dm3q" ]] && [ -f "$_LHDC_DIR/lhdc_port.py" ] \
         && [ ! -f "$SRC_DIR/unica/mods/portrom-audio/disable" ]; then
     _LHDC_RC=0
@@ -305,10 +307,17 @@ if [[ "$TARGET_CODENAME" == "dm3q" ]] && [ -f "$_LHDC_DIR/lhdc_port.py" ] \
         0)
             LOG "- Enabling LHDC V5 in apex_payload/lib64/libbluetooth_jni.so"
             _LHDC_APPLIED=true
+            _LHDC_SHA="$(printf '%s\n' "$_LHDC_OUT" | tail -n 1 \
+                | python3 -c 'import json, sys; print(json.load(sys.stdin)["output_sha256"])')" \
+                || ABORT "LHDC V5: unreadable apply report"
+            if [[ "$_LHDC_OUT" == *'"autoport"'* ]]; then
+                LOGW "LHDC V5 auto-ported for an unreviewed Bluetooth JNI; test it with an LHDC receiver"
+                LOGW "and add it with lhdc_port.py export (portrom-audio/lhdc/README.txt)"
+            fi
             ;;
         3)
             LOGW "$_LHDC_OUT"
-            LOGW "LHDC V5 skipped: re-port it for this Bluetooth JNI (portrom-audio/lhdc/README.txt)"
+            LOGW "LHDC V5 skipped: this Bluetooth JNI could not be ported (portrom-audio/lhdc/README.txt)"
             ;;
         *)
             ABORT "$_LHDC_OUT"
@@ -325,10 +334,10 @@ BUILD_APEX "$WORK_DIR/system/system/apex/com.android.bt.apex"
 SIGN_APEX "$WORK_DIR/system/system/apex/com.android.bt.apex"
 
 if $_LHDC_APPLIED; then
-    python3 -B "$_LHDC_DIR/lhdc_port.py" verify-apex "$WORK_DIR/system/system/apex/com.android.bt.apex" > /dev/null \
+    python3 -B "$_LHDC_DIR/lhdc_port.py" verify-apex "$WORK_DIR/system/system/apex/com.android.bt.apex" "$_LHDC_SHA" > /dev/null \
         || ABORT "LHDC V5 missing from the signed com.android.bt.apex"
 fi
-unset _LHDC_DIR _LHDC_APPLIED
+unset _LHDC_DIR _LHDC_APPLIED _LHDC_SHA
 
 rm -rf "$TMP_DIR"
 

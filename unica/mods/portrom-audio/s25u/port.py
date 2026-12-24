@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Build the S25 Ultra (SM-S938B S938BXXSEDZL1) audio port for a merged dm3q tree.
+"""Install the S25 Ultra (SM-S938B S938BXXSEDZL1) audio stack, kit v2, on dm3q.
 
-Firmware-independent replacement for the kit's GZK4-pinned stage.py and
-rebuild_audio.py. Inputs come from the merged work tree, this folder and
-prebuilts/samsung/m3qxxx. Nothing in the work tree is changed here.
+The developer's 40 reviewed files live in portrom-audio/payload. Nothing in
+the work tree is changed here; the caller installs what build() returns.
 
-  * 35 unmodified DZL1 files: s25u/payload, or m3qxxx when byte-identical.
-    They are checked against the kit's DZL1 hashes (repository integrity).
-  * audioserver and libaudioflinger.so: DZL1 originals, with the device
-    connection key aligned to the target policy manager (routing.py).
-  * stage_policy.conf: the DZL1 split SoundBooster/SoundBooster EQ placement
-    and voice-call selector merged into the target policy (policy.py).
-  * libaudiopolicymanagerdefault.so: S25 ring/music/alarm/notification
-    speaker curves on the target library (curves.py). Optional.
+  * Matching target (the five tuned inputs equal the kit's GZK4 inputs, as on
+    S918BXXSAGZK4 and S918BXXSAGZL3): payload/ is installed byte for byte.
+  * Any other target: the 33 target-independent payload files are installed
+    as they are, and the seven target-dependent files are rebuilt from the
+    target by content (curves.py, tuning.py, policy.py, routing.py):
+      libaudiopolicymanagerdefault.so   S25 speaker curves + accessibility steps
+      audioserver, libaudioflinger.so   DZL1 originals, connection key aligned
+      stage_policy.conf                 DZL1 split placement + speaker routes
+      SoundBoosterParam.txt             calibration + 20 EQ rows
+      lib_SoundBooster_ver1100.so       media bank map (system, 64-bit)
+      libsamsungSoundbooster_plus_legacy.so   level detector row
+    On the known target both paths give identical bytes (tests/run.py).
   * floating_feature.xml (system and vendor): the three audio features.
 
 A target that does not match structurally raises Skip, and the caller keeps
@@ -25,31 +28,33 @@ from pathlib import Path
 import sys
 
 HERE = Path(__file__).resolve().parent
+PAYLOAD = HERE.parent / 'payload'
 sys.path.insert(0, str(HERE))
 import audio_features  # noqa: E402
 import curves  # noqa: E402
 import policy  # noqa: E402
 import routing  # noqa: E402
+import tuning  # noqa: E402
 
 KIT = json.loads((HERE / 'kit/manifest.json').read_text())
 PM = 'system/system/lib64/libaudiopolicymanagerdefault.so'
 SP = 'system/system/etc/stage_policy.conf'
 CONF = 'system/system/etc/audio_effects_common.conf'
+PARAM = 'vendor/etc/SoundBoosterParam.txt'
+BOOSTER = 'system/system/lib64/lib_SoundBooster_ver1100.so'
+WRAPPER = 'system/system/lib64/libsamsungSoundbooster_plus_legacy.so'
 ALIGN = ('system/system/bin/audioserver', 'system/system/lib64/libaudioflinger.so')
-# Board files the port relies on. Presence only; their content stays stock or
-# is handled by other stages (speaker.py patches lib_SoundBooster_ver1100.so).
+DEPENDENT = (PM, SP, PARAM, BOOSTER, WRAPPER) + ALIGN
+# Board files the port relies on. Presence only.
 BOARD = (
     'system/system/lib64/libaudiopolicy.so',
     'system/system/lib64/libaudiopolicycomponents.so',
     'system/system/lib64/libaudiopolicyenginedefault.so',
     'system/system/lib64/libcallaudio.so',
-    'system/system/lib64/libsamsungSoundbooster_plus_legacy.so',
-    'system/system/lib64/lib_SoundBooster_ver1100.so',
     'vendor/lib64/hw/audio.primary.kalama.so',
     'vendor/lib64/libar-pal.so',
     'vendor/lib64/lib_SoundAlive_AlbumArt_ver105.so',
     'vendor/lib64/libsecaudioinfo.so',
-    'vendor/etc/SoundBoosterParam.txt',
 )
 
 
@@ -71,24 +76,76 @@ def read(path):
     return None
 
 
-def donor_file(repo, name):
-    data = read(HERE / 'payload' / name)
-    if data is None:
-        part, rel = name.split('/', 1)
-        prebuilt = repo / 'prebuilts/samsung/m3qxxx'
-        data = read(prebuilt / 'system' / rel.split('/', 1)[1] if part == 'system'
-                    else prebuilt / 'vendor' / rel)
-    if data is None or sha(data) != KIT['donor'][name]:
-        raise ValueError('S25U donor file missing or changed: ' + name)
+def payload():
+    """The developer's 40 files, checked against the kit manifest."""
+    files = {}
+    for name, digest in KIT['audio'].items():
+        data = read(PAYLOAD / name)
+        if data is None or sha(data) != digest:
+            raise ValueError('S25U payload file missing or changed: ' + name)
+        files[name] = data
+    found = {str(p.relative_to(PAYLOAD)) for p in PAYLOAD.rglob('*') if p.is_file()}
+    if found != set(KIT['audio']):
+        raise ValueError('Unexpected files in payload/: ' + ', '.join(sorted(found ^ set(KIT['audio']))))
+    return files
+
+
+def donor(name):
+    data = (HERE / 'donor' / name).read_bytes()
+    if sha(data) != KIT['donor'][name]:
+        raise ValueError('S25U donor original changed: ' + name)
     return data
 
 
-def build(work, repo):
+def rebuild(work, files, report, warnings):
+    """Rebuild the target-dependent files from a non-matching target."""
+    stock_pm = (work / PM).read_bytes()
+    try:
+        files[PM], report['speaker_curves'] = curves.patch(stock_pm)
+    except curves.Skip as e:
+        files[PM] = stock_pm
+        warnings.append('S25 speaker curves skipped, stock policy manager kept: ' + str(e))
+    try:
+        for name in ALIGN:
+            files[name] = routing.align_connection(donor(name), files[PM])
+    except ValueError as e:
+        raise Skip('device-connection callback: ' + str(e))
+
+    try:
+        merged, changes = policy.split_policy((work / SP).read_text(),
+                                              (HERE / 'donor/stage_policy.conf').read_text())
+    except (ValueError, KeyError, StopIteration) as e:
+        raise Skip('stage_policy.conf: ' + str(e))
+    report['stage_policy'] = changes['changed']
+
+    tuned = {}
+    try:
+        tuned[SP] = tuning.routes(merged)
+        tuned[PARAM] = tuning.eq_table((work / PARAM).read_bytes())
+        tuned[BOOSTER] = tuning.selector((work / BOOSTER).read_bytes(), tuning.BOOSTER_END)
+        if files[PM] is stock_pm:
+            tuned[WRAPPER] = (work / WRAPPER).read_bytes()
+        else:
+            table = curves.locate(files[PM])[0]
+            music = table + curves.MUSIC * curves.ROW.size
+            tuned[WRAPPER] = tuning.detector((work / WRAPPER).read_bytes(),
+                                             stock_pm[table:table + curves.LENGTH],
+                                             files[PM][music:music + curves.ROW.size])
+        files.update(tuned)
+        report['speaker_profile'] = 'rebuilt'
+    except tuning.Skip as e:
+        files[SP] = merged.encode()
+        for name in (PARAM, BOOSTER, WRAPPER):
+            files[name] = (work / name).read_bytes()
+        warnings.append('S25 speaker profile skipped, target calibration kept: ' + str(e))
+
+
+def build(work, repo=None, force_rebuild=False):
     """Return {'files': {name: bytes}, 'remove': [name], 'report': {}, 'warnings': []}."""
-    work, repo = Path(work), Path(repo)
+    work = Path(work)
     warnings, report = [], {}
 
-    missing = [n for n in BOARD + (PM, SP, CONF) if read(work / n) is None]
+    missing = [n for n in BOARD + DEPENDENT[:5] + (CONF,) if read(work / n) is None]
     if missing:
         raise Skip('target audio files missing: ' + ', '.join(missing))
 
@@ -99,45 +156,21 @@ def build(work, repo):
     if effects != json.loads((HERE / 'kit/reference/effects.json').read_text()):
         raise Skip('effect library registrations differ from the S25 port')
 
-    files = {}
-    for name in KIT['donor']:
-        if name not in (PM, SP, CONF):
-            files[name] = donor_file(repo, name)
-
-    stock_pm = (work / PM).read_bytes()
-    try:
-        files[PM], report['speaker_curves'] = curves.patch(stock_pm)
-    except curves.Skip as e:
-        files[PM] = stock_pm
-        warnings.append('S25 speaker curves skipped, stock policy manager kept: ' + str(e))
-    try:
-        for name in ALIGN:
-            files[name] = routing.align_connection(files[name], files[PM])
-    except ValueError as e:
-        raise Skip('device-connection callback: ' + str(e))
-
-    target_policy = (work / SP).read_bytes()
-    try:
-        merged, changes = policy.split_policy(target_policy.decode(),
-                                              (HERE / 'donor/stage_policy.conf').read_text())
-    except (ValueError, KeyError, StopIteration) as e:
-        raise Skip('stage_policy.conf: ' + str(e))
-    files[SP] = merged.encode()
-    report['stage_policy'] = changes['changed']
-    if sha(target_policy) == KIT['target'][SP] and sha(files[SP]) != KIT['audio'][SP]:
-        raise ValueError('Merged stage policy differs from the reviewed kit output')
+    files = payload()
+    inputs = {n: sha((work / n).read_bytes()) for n in KIT['target']}
+    installed = {n: KIT['audio'][n] for n in KIT['target']}
+    if not force_rebuild and inputs in (KIT['target'], installed):
+        report['mode'] = 'payload (reviewed target inputs)'
+    else:
+        report['mode'] = 'rebuilt for this target'
+        report['changed_inputs'] = sorted(n for n in inputs if inputs[n] != KIT['target'][n])
+        rebuild(work, files, report, warnings)
 
     for name, features in audio_features.FEATURES.items():
         try:
             files[name] = audio_features.transform((work / name).read_bytes(), features)
         except (ValueError, OSError) as e:
             raise Skip(name + ': ' + str(e))
-
-    # The kit's reviewed outputs, where the inputs are the known S23U stock.
-    if sha(stock_pm) in curves.KNOWN:
-        for name in ALIGN + (PM,):
-            if sha(files[name]) != KIT['audio'][name]:
-                raise ValueError(name + ' differs from the reviewed kit output')
 
     remove = []
     for name, digest in KIT['remove_if_exact'].items():

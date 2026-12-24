@@ -2,9 +2,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 SKIPUNZIP=1
 
-# Native PortROM audio: PortROM V1.0.2 sounds, the S25 Ultra audio port and
-# speaker tuning stages 1-2 are written into the ROM images. There is no
-# Settings switch, init bind mount or persist property any more.
+# Native PortROM audio: PortROM V1.0.2 sounds and the S25 Ultra audio stack
+# (kit v2, payload/, with its default speaker profile) are written into the
+# ROM images. There is no Settings switch, init bind mount or persist property.
 # Runs after paradigm's audio import block (alphabetical module order).
 if [[ "$TARGET_CODENAME" == "dm3q" && "$TARGET_PLATFORM_SDK_VERSION" == "37" ]]; then
     PORTROM_STAGE="$(mktemp -d /tmp/unica-portrom-stage.XXXXXX)" || return 1

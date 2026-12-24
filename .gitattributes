@@ -74,3 +74,6 @@ unica/mods/tee-simulator/source/gradlew.bat binary
 unica/mods/konabess/app-patches/0001-UN1CA-system-app-root-helper.patch -text
 unica/mods/portrom-audio/s25u/kit/reference/target/vendor/etc/audio_policy_volumes.xml -text
 unica/mods/portrom-audio/s25u/payload/system/system/bin/* binary
+unica/mods/portrom-audio/payload/system/system/bin/* binary
+unica/mods/portrom-audio/s25u/donor/system/system/bin/* binary
+*.sorione binary
